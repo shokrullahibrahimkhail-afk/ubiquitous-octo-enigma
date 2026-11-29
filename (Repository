@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فرم شماره‌گیر و درختی مستقل چت‌های واتس‌اپ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* پالت رنگی سرمه‌ای و طلایی برای ظاهر حرفه‌ای و سازگار با راست‌به‌چپ */
+    :root {
+      --navy-dark: #081526;
+      --navy: #0f294a;
+      --navy-light: #1c4478;
+      --gold: #c6922d;
+      --gold-hover: #ab7b1e;
+      --gold-soft: #fdf6e6;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --text: #132033;
+      --muted: #596980;
+      --border: #d5dde7;
+      --tree-line: #94a3b8;
+      --bubble-in: #f5f8fc;
+      --bubble-out: #e8f5ec;
+      --success: #0f766e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Vazirmatn", Tahoma, "Segoe UI", Arial, sans-serif;
+      direction: rtl;
+      text-align: right;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ظرف واحد و مستقل کل فرم بدون وابستگی به گوگل درایو */
+    .app-shell {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* هدر بالایی سرمه‌ای و طلایی */
+    .top-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 58%, var(--navy-light) 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(8, 21, 38, 0.16);
+    }
+
+    .top-header h1 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .top-header p {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    /* پنل شماره‌گیر و انتخاب شماره دریافت‌کننده */
+    .dialer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(15, 41, 74, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dialer-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dialer-input-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1 1 320px;
+    }
+
+    .dial-input {
+      flex: 1 1 200px;
+      min-width: 180px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--navy);
+      border-radius: 12px;
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      background: #f9fbfe;
+      outline: none;
+      direction: ltr;
+      text-align: left;
+      letter-spacing: 0.6px;
+      min-height: 44px;
+    }
+
+    .dial-input:focus {
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(198, 146, 45, 0.25);
+      border-color: var(--gold);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-light);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: var(--gold-hover);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f4f7fb;
+    }
+
+    /* دکمه‌های سریع برای شماره‌های موجود */
+    .quick-numbers-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quick-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .quick-num-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafd;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      direction: ltr;
+      unicode-bidi: isolate;
+      transition: all 0.15s ease;
+    }
+
+    .quick-num-chip:hover {
+      border-color: var(--navy);
+      background: #eef3f9;
+    }
+
+    .quick-num-chip.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 3px 10px rgba(15, 41, 74, 0.22);
+    }
+
+    /* صفحه‌کلید عددی دایر (اختیاری و جمع‌وجور) */
+    .dialpad-drawer {
+      display: none;
+      background: #f8fafd;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .dialpad-drawer.open {
+      display: block;
+    }
+
+    .dialpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(60px, 1fr));
+      gap: 8px;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .dial-key {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy-dark);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.12s ease, transform 0.1s ease;
+    }
+
+    .dial-key:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .dial-key:active {
+      transform: scale(0.96);
+    }
+
+    /* کارت‌های آمار فوری برای شماره دایر‌شده */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: #f8fafd;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--navy);
+      border-radius: 14px;
+      padding: 11px 14px;
+    }
+
+    .stat-box.gold-accent {
+      border-right-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .stat-title {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-top: 2px;
+    }
+
+    /* نوار فیلتر رسانه، جستجو و پیمایش صفحه به صفحه */
+    .filter-nav-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 12px rgba(15, 41, 74, 0.05);
+    }
+
+    .bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1 1 auto;
+    }
+
+    .search-input,
+    .type-select {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      background: #f9fbfe;
+      color: var(--text);
+      outline: none;
+      min-height: 40px;
+    }
+
+    .search-input {
+      min-width: 180px;
+      flex: 1 1 190px;
+    }
+
+    .search-input:focus,
+    .type-select:focus {
+      border-color: var(--navy);
+      background: #ffffff;
+    }
+
+    .page-badge {
+      background: var(--gold-soft);
+      border: 1px solid #e6c16c;
+      color: #7c5206;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* پنل افزودن پیام یا شماره ارسال‌کننده برای شماره دایر‌شده */
+    .composer-panel {
+      display: none;
+      background: var(--card);
+      border: 1.5px dashed var(--navy-light);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(15, 41, 74, 0.06);
+    }
+
+    .composer-panel.open {
+      display: block;
+    }
+
+    .composer-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .composer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .composer-input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      background: #f9fbfe;
+      color: var(--text);
+      outline: none;
+      min-height: 40px;
+    }
+
+    .composer-input:focus {
+      border-color: var(--navy);
+      background: #ffffff;
+    }
+
+    /* ساختار درختی T-شکل زیر شماره دایر‌شده */
+    .tree-stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 41, 74, 0.06);
+    }
+
+    .dialed-root-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .dialed-root-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dialed-number-badge {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy-light));
+      color: #ffffff;
+      padding: 7px 15px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-right: 4px solid var(--gold);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* شاخه T-شکل اصلی زیر شماره دایر‌شده */
+    .t-tree-root {
+      margin-top: 14px;
+      padding-right: 16px;
+    }
+
+    .t-messages-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 5px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* ستون عمودی شاخه‌های ارسال‌کنندگان زیر "پیام‌ها" */
+    .senders-tree-list {
+      list-style: none;
+      position: relative;
+      padding-right: 24px;
+      border-right: 2px solid var(--tree-line);
+      margin-right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sender-branch-item {
+      position: relative;
+      background: #fbfcfe;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    /* خط افقی اتصال T-شکل به هر ارسال‌کننده */
+    .sender-branch-item::before {
+      content: "";
+      position: absolute;
+      right: -24px;
+      top: 22px;
+      width: 24px;
+      height: 2px;
+      background: var(--tree-line);
+    }
+
+    .sender-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .sender-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sender-phone-tag {
+      background: var(--navy-light);
+      color: #ffffff;
+      padding: 4px 11px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .sender-name-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .sender-count-pill {
+      background: var(--gold-soft);
+      color: #7c5206;
+      border: 1px solid #e7c270;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* شاخه‌های شماره‌گذاری‌شده 1، 2، 3، 3، 3... برای پیام‌های هر ارسال‌کننده */
+    .numbered-messages-tree {
+      list-style: none;
+      position: relative;
+      padding-right: 22px;
+      border-right: 2px solid #cbd5e1;
+      margin-right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .numbered-msg-row {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .numbered-msg-row::before {
+      content: "";
+      position: absolute;
+      right: -22px;
+      top: 17px;
+      width: 22px;
+      height: 2px;
+      background: #cbd5e1;
+    }
+
+    .branch-num-circle {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 7px;
+      border-radius: 9px;
+      background: var(--gold);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .msg-bubble-card {
+      flex: 1 1 auto;
+      border-radius: 13px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .msg-in {
+      background: var(--bubble-in);
+    }
+
+    .msg-out {
+      background: var(--bubble-out);
+      border-color: #b7dfc5;
+    }
+
+    .msg-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .msg-type-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .badge-text { background: #dbeafe; color: #1e40af; }
+    .badge-image { background: #dcfce7; color: #166534; }
+    .badge-video { background: #fef3c7; color: #92400e; }
+    .badge-audio { background: #f3e8ff; color: #6b21a8; }
+
+    .msg-body-text {
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    /* تصویر با کلیک برای بزرگ‌نمایی */
+    .img-attachment-box {
+      margin-top: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px;
+    }
+
+    .msg-image-thumb {
+      display: block;
+      max-width: 100%;
+      width: auto;
+      max-height: 250px;
+      border-radius: 10px;
+      cursor: zoom-in;
+      object-fit: cover;
+    }
+
+    .attachment-caption {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ویدیو: با کلیک روی کادر ویدیو، پنجره پخش باز و ویدیو نمایش داده می‌شود */
+    .video-clickable-box {
+      position: relative;
+      margin-top: 8px;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: var(--navy-dark);
+      max-width: 440px;
+      box-shadow: 0 4px 14px rgba(8, 21, 38, 0.14);
+    }
+
+    .video-cover-img {
+      display: block;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      opacity: 0.85;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .video-clickable-box:hover .video-cover-img {
+      transform: scale(1.02);
+      opacity: 0.94;
+    }
+
+    .video-overlay-cta {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(8, 21, 38, 0.44);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .play-btn-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    /* صوت / ویس با پخش‌کننده داخلی */
+    .audio-attachment-box {
+      margin-top: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 8px;
+      height: 38px;
+    }
+
+    /* نوار پیمایش صفحه به صفحه در پایین */
+    .bottom-pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* مودال نمایش و پخش ویدیو یا بزرگ‌نمایی تصویر */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 16, 29, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 18px;
+      max-width: 740px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-head {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .modal-close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .modal-body {
+      padding: 16px;
+      background: var(--navy-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-video,
+    .modal-image {
+      width: 100%;
+      max-height: 68vh;
+      border-radius: 12px;
+      background: #000000;
+      object-fit: contain;
+    }
+
+    .modal-caption {
+      color: #e2e8f0;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    /* نوار پیام وضعیت غیرمسدودکننده (جایگزین alert) */
+    .status-toast {
+      display: none;
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-right: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-toast.visible {
+      display: flex;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 600px) {
+      .app-shell {
+        padding: 10px;
+      }
+
+      .tree-stage,
+      .dialer-card {
+        padding: 13px;
+      }
+
+      .video-cover-img {
+        height: 175px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- اپلیکیشن وب مستقل تک‌فایل بدون وابستگی به گوگل درایو -->
+  <div class="app-shell" id="whatsappDialerTreeApp">
+
+    <header class="top-header">
+      <h1>فرم شماره‌گیر و درختی مستقل چت‌های واتس‌اپ</h1>
+      <p>شماره خود را دایر کنید تا چت‌های ورودی، تعداد شماره‌های پیام‌دهنده و شاخه‌های پیام (1، 2، 3، 3، 3...) با متن، عکس، ویدیو و صوت نمایش داده شوند</p>
+    </header>
+
+    <!-- بخش شماره‌گیر و انتخاب شماره دریافت‌کننده -->
+    <section class="dialer-card" aria-label="شماره‌گیر و انتخاب شماره">
+      <div class="dialer-top-row">
+        <div class="dialer-input-wrap">
+          <input
+            type="tel"
+            id="dialNumberInput"
+            class="dial-input"
+            placeholder="شماره را وارد یا دایر کنید (مثلاً 0792928897)"
+            aria-label="ورود یا دایر کردن شماره"
+          />
+          <button type="button" class="btn btn-gold" id="dialGoBtn">دایر و کشیدن چت‌ها</button>
+          <button type="button" class="btn btn-outline" id="toggleDialpadBtn">صفحه‌کلید دایر</button>
+          <button type="button" class="btn btn-primary" id="toggleComposerBtn">+ افزودن پیام / شماره</button>
+        </div>
+      </div>
+
+      <!-- دکمه‌های سریع برای جابه‌جایی بین شماره‌ها -->
+      <div class="quick-numbers-row" id="quickNumbersRow">
+        <span class="quick-label">شماره‌های آماده:</span>
+      </div>
+
+      <!-- صفحه‌کلید عددی قابل باز و بسته شدن -->
+      <div class="dialpad-drawer" id="dialpadDrawer" aria-label="صفحه‌کلید شماره‌گیر">
+        <div class="dialpad-grid">
+          <button type="button" class="dial-key" data-digit="1">1</button>
+          <button type="button" class="dial-key" data-digit="2">2</button>
+          <button type="button" class="dial-key" data-digit="3">3</button>
+          <button type="button" class="dial-key" data-digit="4">4</button>
+          <button type="button" class="dial-key" data-digit="5">5</button>
+          <button type="button" class="dial-key" data-digit="6">6</button>
+          <button type="button" class="dial-key" data-digit="7">7</button>
+          <button type="button" class="dial-key" data-digit="8">8</button>
+          <button type="button" class="dial-key" data-digit="9">9</button>
+          <button type="button" class="dial-key" id="dialBackspaceBtn" title="پاک کردن آخرین رقم">⌫</button>
+          <button type="button" class="dial-key" data-digit="0">0</button>
+          <button type="button" class="dial-key" id="dialConfirmKey" style="background: var(--navy); color: #fff;">✆</button>
+        </div>
+      </div>
+
+      <!-- آمار فوری برای شماره دایر‌شده -->
+      <div class="stats-strip" id="dialedStatsStrip">
+        <div class="stat-box gold-accent">
+          <div class="stat-title">کل پیام‌ها / چت‌های ورودی این شماره</div>
+          <div class="stat-value" id="statIncomingCount">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-title">تعداد شماره‌های ارسال‌کننده پیام</div>
+          <div class="stat-value" id="statUniqueSenders">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-title">تعداد رسانه‌ها (تصویر، ویدیو، صوت)</div>
+          <div class="stat-value" id="statMediaCount">0</div>
+        </div>
+      </div>
+
+      <!-- پیام اطلاع‌رسانی غیرمسدودکننده داخل صفحه -->
+      <div class="status-toast" id="statusToast" role="status" aria-live="polite">
+        <span id="statusToastText"></span>
+        <button type="button" class="modal-close-btn" id="closeToastBtn">بستن</button>
+      </div>
+    </section>
+
+    <!-- پنل افزودن پیام جدید یا شماره ارسال‌کننده جدید به شماره دایر‌شده -->
+    <section class="composer-panel" id="composerPanel" aria-label="افزودن پیام یا شماره جدید">
+      <div class="composer-title">افزودن پیام یا شماره ارسال‌کننده جدید برای شماره دایر‌شده</div>
+      <div class="composer-grid">
+        <input
+          type="text"
+          id="newSenderPhone"
+          class="composer-input"
+          dir="ltr"
+          placeholder="شماره ارسال‌کننده (مثلاً 0771122334)"
+        />
+        <input
+          type="text"
+          id="newSenderName"
+          class="composer-input"
+          placeholder="نام ارسال‌کننده (اختیاری)"
+        />
+        <input
+          type="text"
+          id="newBranchNum"
+          class="composer-input"
+          placeholder="شماره شاخه (مثلاً 1، 2، 3 یا خالی)"
+        />
+        <select id="newMsgType" class="composer-input">
+          <option value="text">متن</option>
+          <option value="image">تصویر (URL یا پیش‌نمایش خودکار)</option>
+          <option value="video">ویدیو (URL ویدیو MP4)</option>
+          <option value="audio">صوت / ویس (URL صوت)</option>
+        </select>
+        <input
+          type="text"
+          id="newMsgText"
+          class="composer-input"
+          placeholder="متن پیام یا توضیح رسانه..."
+        />
+        <input
+          type="text"
+          id="newMsgUrl"
+          class="composer-input"
+          placeholder="لینک فایل رسانه‌ای (اختیاری)"
+        />
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;">
+        <button type="button" class="btn btn-outline" id="resetSampleDataBtn">بازنشانی به داده‌های نمونه</button>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-gold" id="saveNewMessageBtn">ذخیره در حافظه مرورگر</button>
+          <button type="button" class="btn btn-outline" id="closeComposerBtn">بستن</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- نوار فیلتر نوع رسانه، جستجو و پیمایش صفحه به صفحه -->
+    <section class="filter-nav-bar" aria-label="فیلتر و پیمایش صفحه به صفحه">
+      <div class="bar-group">
+        <input
+          type="search"
+          id="searchInDialedInput"
+          class="search-input"
+          placeholder="جستجو در شماره‌های پیام‌دهنده یا متن پیام‌ها..."
+        />
+        <select id="mediaTypeFilter" class="type-select" aria-label="فیلتر نوع رسانه">
+          <option value="all">همه موارد (متن، تصویر، ویدیو، صوت)</option>
+          <option value="video">فقط ویدیو</option>
+          <option value="image">فقط تصویر</option>
+          <option value="audio">فقط صوت / ویس</option>
+          <option value="text">فقط متن</option>
+        </select>
+      </div>
+
+      <div class="bar-group" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-outline" id="prevPageBtn">صفحه قبل</button>
+        <span class="page-badge" id="pageIndicator">صفحه ۱ از ۱</span>
+        <button type="button" class="btn btn-primary" id="nextPageBtn">صفحه بعد</button>
+      </div>
+    </section>
+
+    <!-- بخش اصلی نمایش درخت T-شکل زیر شماره دایر‌شده -->
+    <main class="tree-stage" id="treeStage">
+      <div class="dialed-root-banner">
+        <div class="dialed-root-title-wrap">
+          <span style="font-weight: 700; color: var(--navy);">شماره دایر‌شده:</span>
+          <span class="dialed-number-badge" id="activeDialedNumberDisplay">0792928897</span>
+          <span class="sender-count-pill" id="activeDialedSummaryPill">در حال بارگذاری...</span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline" id="expandSendersBtn">باز کردن شاخه‌ها</button>
+          <button type="button" class="btn btn-outline" id="collapseSendersBtn">بستن شاخه‌ها</button>
+        </div>
+      </div>
+
+      <div class="t-tree-root" id="tTreeRoot"></div>
+
+      <div class="bottom-pagination">
+        <button type="button" class="btn btn-outline" id="bottomPrevBtn">◀ صفحه قبلی</button>
+        <span class="page-badge" id="bottomPageIndicator">صفحه ۱ از ۱</span>
+        <button type="button" class="btn btn-primary" id="bottomNextBtn">صفحه بعدی ▶</button>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- مودال مستقل پخش ویدیو یا بزرگ‌نمایی تصویر هنگام کلیک -->
+  <div class="modal-backdrop" id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title" id="modalTitle">نمایش رسانه</span>
+        <button type="button" class="modal-close-btn" id="closeModalBtn">بستن ✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "whatsapp_dialer_tree_data_v1";
+
+    /**
+     * تولید فایل صوتی کوتاه WAV در حافظه مرورگر تا پخش‌کننده صوت بدون نیاز به فایل خارجی کار کند
+     */
+    function createLocalWavDataUrl(freq = 520, durationSec = 1.4) {
+      try {
+        const sampleRate = 8000;
+        const numSamples = Math.floor(sampleRate * durationSec);
+        const buffer = new ArrayBuffer(44 + numSamples * 2);
+        const view = new DataView(buffer);
+
+        function writeStr(offset, str) {
+          for (let i = 0; i < str.length; i++) {
+            view.setUint8(offset + i, str.charCodeAt(i));
+          }
+        }
+
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + numSamples * 2, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, numSamples * 2, true);
+
+        for (let i = 0; i < numSamples; i++) {
+          const t = i / sampleRate;
+          const envelope = Math.min(1, t * 8) * Math.max(0, 1 - t / durationSec);
+          const wave = Math.sin(2 * Math.PI * freq * t) * 0.25 * envelope;
+          view.setInt16(44 + i * 2, Math.floor(wave * 32767), true);
+        }
+
+        const bytes = new Uint8Array(buffer);
+        let binary = "";
+        for (let i = 0; i < bytes.byteLength; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return "data:audio/wav;base64," + btoa(binary);
+      } catch (err) {
+        console.error("خطا در تولید فایل صوتی نمونه:", err);
+        return "";
+      }
+    }
+
+    /**
+     * تولید تصویر SVG محلی برای پیش‌نمایش سریع و بدون خطای شبکه
+     */
+    function createSvgPreview(title, subtitle, bg1, bg2, accent) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="360" fill="url(#g)"/>
+          <circle cx="525" cy="84" r="46" fill="${accent}" opacity="0.28"/>
+          <path d="M0 265 Q170 195 330 255 T640 230 L640 360 L0 360 Z" fill="#081526" opacity="0.58"/>
+          <rect x="32" y="32" width="576" height="296" rx="16" fill="none" stroke="${accent}" stroke-width="2" opacity="0.7"/>
+          <text x="56" y="136" fill="#ffffff" font-family="Tahoma, Arial, sans-serif" font-size="27" font-weight="bold">${title}</text>
+          <text x="56" y="176" fill="#e2e8f0" font-family="Tahoma, Arial, sans-serif" font-size="18">${subtitle}</text>
+        </svg>
+      `.trim();
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const sampleAudioUrl = createLocalWavDataUrl(540, 1.5);
+    const sampleVideoOne = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
+    const sampleVideoTwo = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4";
+
+    /**
+     * داده‌های نمونه بر اساس شماره دریافت‌کننده (مثلاً 0792928897)
+     * زیر هر شماره دریافت‌کننده، لیست شماره‌های ارسال‌کننده و پیام‌های شماره‌گذاری‌شده (1، 2، 3، 3، 3...) قرار دارد.
+     */
+    function buildDefaultReceiverData() {
+      return {
+        "0792928897": {
+          label: "خط اصلی 0792928897",
+          senders: [
+            {
+              senderPhone: "0701112233",
+              senderName: "مشتری ۱",
+              collapsed: false,
+              messages: [
+                {
+                  branchNum: "1",
+                  direction: "in",
+                  time: "۰۹:۰۵",
+                  type: "text",
+                  text: "سلام، پیام اول متنی ارسال‌شده به شماره 0792928897."
+                },
+                {
+                  branchNum: "2",
+                  direction: "in",
+                  time: "۰۹:۰۸",
+                  type: "image",
+                  text: "عکس ارسالی در شاخه ۲ (برای بزرگ‌نمایی روی تصویر کلیک کنید)",
+                  mediaUrl: createSvgPreview("تصویر شاخه ۲", "ارسالی به 0792928897", "#134e4a", "#0f294a", "#fbbf24")
+                },
+                {
+                  branchNum: "3",
+                  direction: "in",
+                  time: "۰۹:۱۲",
+                  type: "video",
+                  text: "ویدیو در شاخه ۳ — روی کادر ویدیو کلیک کنید تا پخش شود",
+                  poster: createSvgPreview("ویدیو شاخه ۳", "برای پخش ویدیو کلیک کنید", "#0f294a", "#1c4478", "#c6922d"),
+                  mediaUrl: sampleVideoOne
+                },
+                {
+                  branchNum: "3",
+                  direction: "in",
+                  time: "۰۹:۱۵",
+                  type: "audio",
+                  text: "پیام صوتی / ویس در شاخه ۳",
+                  mediaUrl: sampleAudioUrl
+                },
+                {
+                  branchNum: "3",
+                  direction: "out",
+                  time: "۰۹:۱۸",
+                  type: "text",
+                  text: "پاسخ ثبت‌شده برای شاخه ۳."
+                }
+              ]
+            },
+            {
+              senderPhone: "0785556677",
+              senderName: "مشتری ۲",
+              collapsed: false,
+              messages: [
+                {
+                  branchNum: "1",
+                  direction: "in",
+                  time: "۱۰:۲۰",
+                  type: "video",
+                  text: "ویدیوی بازدید ارسالی توسط 0785556677 (کلیک کنید تا پخش شود)",
+                  poster: createSvgPreview("ویدیوی بازدید", "کلیک کنید تا ویدیو نشان داده شود", "#312e81", "#0f294a", "#f59e0b"),
+                  mediaUrl: sampleVideoTwo
+                },
+                {
+                  branchNum: "2",
+                  direction: "in",
+                  time: "۱۰:۲۴",
+                  type: "audio",
+                  text: "ویس توضیح جزئیات سفارش",
+                  mediaUrl: sampleAudioUrl
+                }
+              ]
+            }
+          ]
+        },
+        "0788441122": {
+          label: "خط دوم 0788441122",
+          senders: [
+            {
+              senderPhone: "0799887766",
+              senderName: "مشتری ۳",
+              collapsed: false,
+              messages: [
+                {
+                  branchNum: "1",
+                  direction: "in",
+                  time: "۱۱:۳۰",
+                  type: "image",
+                  text: "تصویر سند/کروکی ارسالی به 0788441122",
+                  mediaUrl: createSvgPreview("تصویر 0788441122", "برای بزرگ‌نمایی کلیک کنید", "#1e3a8a", "#081526", "#c6922d")
+                },
+                {
+                  branchNum: "2",
+                  direction: "in",
+                  time: "۱۱:۳۵",
+                  type: "text",
+                  text: "لطفاً زمان هماهنگی را برای این مورد اعلام فرمایید."
+                }
+              ]
+            }
+          ]
+        }
+      };
+    }
+
+    function loadInitialStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && Object.keys(parsed).length > 0) {
+            return parsed;
+          }
+        }
+      } catch (err) {
+        console.error("خطا در خواندن حافظه محلی:", err);
+      }
+      return buildDefaultReceiverData();
+    }
+
+    function saveStoreToLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(receiverStore));
+      } catch (err) {
+        console.error("خطا در ذخیره در حافظه محلی:", err);
+      }
+    }
+
+    function normalizePhone(numStr) {
+      return String(numStr || "").trim().replace(/\s+/g, "");
+    }
+
+    let receiverStore = loadInitialStore();
+    let activeReceiverNumber = Object.keys(receiverStore)[0] || "0792928897";
+    let currentPage = 1;
+    const SENDERS_PER_PAGE = 2;
+
+    // عناصر رابط کاربری
+    const dialNumberInput = document.getElementById("dialNumberInput");
+    const dialGoBtn = document.getElementById("dialGoBtn");
+    const toggleDialpadBtn = document.getElementById("toggleDialpadBtn");
+    const dialpadDrawer = document.getElementById("dialpadDrawer");
+    const dialBackspaceBtn = document.getElementById("dialBackspaceBtn");
+    const dialConfirmKey = document.getElementById("dialConfirmKey");
+    const quickNumbersRow = document.getElementById("quickNumbersRow");
+
+    const statIncomingCount = document.getElementById("statIncomingCount");
+    const statUniqueSenders = document.getElementById("statUniqueSenders");
+    const statMediaCount = document.getElementById("statMediaCount");
+
+    const statusToast = document.getElementById("statusToast");
+    const statusToastText = document.getElementById("statusToastText");
+    const closeToastBtn = document.getElementById("closeToastBtn");
+
+    const toggleComposerBtn = document.getElementById("toggleComposerBtn");
+    const composerPanel = document.getElementById("composerPanel");
+    const closeComposerBtn = document.getElementById("closeComposerBtn");
+    const saveNewMessageBtn = document.getElementById("saveNewMessageBtn");
+    const resetSampleDataBtn = document.getElementById("resetSampleDataBtn");
+
+    const searchInDialedInput = document.getElementById("searchInDialedInput");
+    const mediaTypeFilter = document.getElementById("mediaTypeFilter");
+
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+    const bottomPrevBtn = document.getElementById("bottomPrevBtn");
+    const bottomNextBtn = document.getElementById("bottomNextBtn");
+    const pageIndicator = document.getElementById("pageIndicator");
+    const bottomPageIndicator = document.getElementById("bottomPageIndicator");
+
+    const activeDialedNumberDisplay = document.getElementById("activeDialedNumberDisplay");
+    const activeDialedSummaryPill = document.getElementById("activeDialedSummaryPill");
+    const expandSendersBtn = document.getElementById("expandSendersBtn");
+    const collapseSendersBtn = document.getElementById("collapseSendersBtn");
+    const tTreeRoot = document.getElementById("tTreeRoot");
+
+    const mediaModal = document.getElementById("mediaModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function showToast(msg) {
+      statusToastText.textContent = msg;
+      statusToast.classList.add("visible");
+    }
+
+    function hideToast() {
+      statusToast.classList.remove("visible");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
+    }
+
+    function getBadgeClass(type) {
+      if (type === "image") return "badge-image";
+      if (type === "video") return "badge-video";
+      if (type === "audio") return "badge-audio";
+      return "badge-text";
+    }
+
+    function getBadgeLabel(type) {
+      if (type === "image") return "تصویر";
+      if (type === "video") return "ویدیو (کلیک کنید)";
+      if (type === "audio") return "صوت / ویس";
+      return "متن";
+    }
+
+    /**
+     * باز کردن مودال پخش ویدیو و اجرای خودکار هنگام کلیک روی ویدیو
+     */
+    function openVideoPlayerModal(title, videoUrl, caption) {
+      modalTitle.textContent = title || "پخش ویدیو";
+      modalBody.innerHTML = `
+        <video class="modal-video" src="${escapeAttr(videoUrl)}" controls autoplay playsinline></video>
+        ${caption ? `<div class="modal-caption">${escapeHtml(caption)}</div>` : ""}
+      `;
+      mediaModal.classList.add("open");
+      const vid = modalBody.querySelector("video");
+      if (vid) {
+        vid.play().catch(() => {});
+      }
+    }
+
+    /**
+     * باز کردن مودال بزرگ‌نمایی تصویر هنگام کلیک روی تصویر
+     */
+    function openImageZoomModal(title, imgUrl, caption) {
+      modalTitle.textContent = title || "نمایش تصویر";
+      modalBody.innerHTML = `
+        <img class="modal-image" src="${escapeAttr(imgUrl)}" alt="${escapeAttr(title)}" />
+        ${caption ? `<div class="modal-caption">${escapeHtml(caption)}</div>` : ""}
+      `;
+      mediaModal.classList.add("open");
+    }
+
+    function closeMediaModal() {
+      const vid = modalBody.querySelector("video");
+      if (vid) {
+        vid.pause();
+        vid.src = "";
+      }
+      mediaModal.classList.remove("open");
+      modalBody.innerHTML = "";
+    }
+
+    /**
+     * دایر کردن شماره و کشیدن چت‌های مرتبط با آن شماره
+     */
+    function dialPhoneNumber(rawNum) {
+      const cleaned = normalizePhone(rawNum);
+      if (!cleaned) {
+        showToast("لطفاً یک شماره تلفن وارد یا دایر کنید.");
+        return;
+      }
+
+      if (!receiverStore[cleaned]) {
+        receiverStore[cleaned] = {
+          label: `شماره ${cleaned}`,
+          senders: []
+        };
+        saveStoreToLocal();
+        showToast(`شماره ${cleaned} دایر شد. هنوز پیامی برای آن ثبت نشده است؛ با دکمه «+ افزودن پیام / شماره» می‌توانید پیام اضافه کنید.`);
+      } else {
+        hideToast();
+      }
+
+      activeReceiverNumber = cleaned;
+      dialNumberInput.value = cleaned;
+      currentPage = 1;
+      renderAll();
+    }
+
+    /**
+     * رندر دکمه‌های سریع شماره‌های موجود
+     */
+    function renderQuickNumbers() {
+      const numbers = Object.keys(receiverStore);
+      quickNumbersRow.innerHTML = `<span class="quick-label">شماره‌های موجود:</span>`;
+
+      numbers.forEach((num) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `quick-num-chip ${num === activeReceiverNumber ? "active" : ""}`;
+        btn.textContent = num;
+        btn.addEventListener("click", () => dialPhoneNumber(num));
+        quickNumbersRow.appendChild(btn);
+      });
+    }
+
+    /**
+     * دریافت لیست ارسال‌کنندگان و پیام‌های فیلترشده برای شماره دایر‌شده فعلی
+     */
+    function getFilteredSendersForActiveNumber() {
+      const record = receiverStore[activeReceiverNumber];
+      if (!record || !Array.isArray(record.senders)) return [];
+
+      const q = searchInDialedInput.value.trim().toLowerCase();
+      const selectedType = mediaTypeFilter.value;
+
+      return record.senders
+        .map((senderObj) => {
+          const senderMatches =
+            String(senderObj.senderPhone || "").toLowerCase().includes(q) ||
+            String(senderObj.senderName || "").toLowerCase().includes(q);
+
+          const matchingMessages = (senderObj.messages || []).filter((msg) => {
+            const typeOk = selectedType === "all" || msg.type === selectedType;
+            const searchOk =
+              !q ||
+              senderMatches ||
+              String(msg.branchNum || "").toLowerCase().includes(q) ||
+              String(msg.text || "").toLowerCase().includes(q);
+            return typeOk && searchOk;
+          });
+
+          if (matchingMessages.length === 0) return null;
+
+          return {
+            ...senderObj,
+            messages: matchingMessages
+          };
+        })
+        .filter(Boolean);
+    }
+
+    /**
+     * به‌روزرسانی آمار بالای صفحه برای شماره دایر‌شده
+     */
+    function renderStats(filteredSenders) {
+      const record = receiverStore[activeReceiverNumber] || { senders: [] };
+      const allSenders = record.senders || [];
+
+      let totalAllMessages = 0;
+      let totalMedia = 0;
+
+      allSenders.forEach((s) => {
+        const msgs = s.messages || [];
+        totalAllMessages += msgs.length;
+        msgs.forEach((m) => {
+          if (m.type === "image" || m.type === "video" || m.type === "audio") {
+            totalMedia += 1;
+          }
+        });
+      });
+
+      statIncomingCount.textContent = String(totalAllMessages);
+      statUniqueSenders.textContent = String(allSenders.length);
+      statMediaCount.textContent = String(totalMedia);
+
+      const visibleMsgCount = filteredSenders.reduce((sum, s) => sum + s.messages.length, 0);
+      activeDialedNumberDisplay.textContent = activeReceiverNumber;
+      activeDialedSummaryPill.textContent = `${allSenders.length} شماره پیام‌دهنده • ${totalAllMessages} پیام کل (${visibleMsgCount} نمایش داده‌شده)`;
+    }
+
+    /**
+     * باز یا بسته کردن شاخه یک ارسال‌کننده خاص
+     */
+    function toggleSenderCollapse(senderPhone) {
+      const record = receiverStore[activeReceiverNumber];
+      if (!record) return;
+      const found = record.senders.find((s) => s.senderPhone === senderPhone);
+      if (found) {
+        found.collapsed = !found.collapsed;
+        saveStoreToLocal();
+        renderTreeSection();
+      }
+    }
+
+    /**
+     * رندر بخش درختی T-شکل و پیمایش صفحه به صفحه
+     */
+    function renderTreeSection() {
+      try {
+        const filteredSenders = getFilteredSendersForActiveNumber();
+        renderStats(filteredSenders);
+
+        const totalPages = Math.max(1, Math.ceil(filteredSenders.length / SENDERS_PER_PAGE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        const pageText = filteredSenders.length === 0
+          ? "صفحه ۰ از ۰"
+          : `صفحه ${currentPage} از ${totalPages}`;
+
+        pageIndicator.textContent = pageText;
+        bottomPageIndicator.textContent = pageText;
+
+        const hasPrev = filteredSenders.length > 0 && currentPage > 1;
+        const hasNext = filteredSenders.length > 0 && currentPage < totalPages;
+
+        prevPageBtn.disabled = !hasPrev;
+        bottomPrevBtn.disabled = !hasPrev;
+        nextPageBtn.disabled = !hasNext;
+        bottomNextBtn.disabled = !hasNext;
+
+        tTreeRoot.innerHTML = "";
+
+        if (filteredSenders.length === 0) {
+          tTreeRoot.innerHTML = `
+            <div class="empty-state">
+              هیچ چت یا پیامی برای شماره <strong>${escapeHtml(activeReceiverNumber)}</strong> با فیلتر فعلی یافت نشد.
+            </div>
+          `;
+          return;
+        }
+
+        const startIdx = (currentPage - 1) * SENDERS_PER_PAGE;
+        const pageSenders = filteredSenders.slice(startIdx, startIdx + SENDERS_PER_PAGE);
+
+        const messagesRootLabel = document.createElement("div");
+        messagesRootLabel.className = "t-messages-node";
+        messagesRootLabel.textContent = "پیام‌ها";
+        tTreeRoot.appendChild(messagesRootLabel);
+
+        const sendersUl = document.createElement("ul");
+        sendersUl.className = "senders-tree-list";
+
+        pageSenders.forEach((senderObj) => {
+          const liSender = document.createElement("li");
+          liSender.className = "sender-branch-item";
+
+          const senderHead = document.createElement("div");
+          senderHead.className = "sender-header";
+          senderHead.innerHTML = `
+            <div class="sender-identity">
+              <span class="sender-phone-tag">${escapeHtml(senderObj.senderPhone)}</span>
+              <span class="sender-name-text">${escapeHtml(senderObj.senderName || "ارسال‌کننده")}</span>
+              <span class="sender-count-pill">${senderObj.messages.length} پیام در شاخه</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline"
+              style="min-height: 34px; padding: 5px 10px; font-size: 0.78rem;"
+              onclick="toggleSenderCollapse('${escapeAttr(senderObj.senderPhone)}')"
+            >
+              ${senderObj.collapsed ? "باز کردن شاخه ▾" : "بستن شاخه ▴"}
+            </button>
+          `;
+          liSender.appendChild(senderHead);
+
+          if (!senderObj.collapsed) {
+            const msgUl = document.createElement("ul");
+            msgUl.className = "numbered-messages-tree";
+
+            senderObj.messages.forEach((msg, idx) => {
+              const rowLi = document.createElement("li");
+              rowLi.className = "numbered-msg-row";
+
+              const branchLabel = msg.branchNum || String(idx + 1);
+              const numCircle = document.createElement("div");
+              numCircle.className = "branch-num-circle";
+              numCircle.textContent = branchLabel;
+              rowLi.appendChild(numCircle);
+
+              const bubble = document.createElement("div");
+              bubble.className = `msg-bubble-card ${msg.direction === "out" ? "msg-out" : "msg-in"}`;
+
+              const meta = document.createElement("div");
+              meta.className = "msg-meta";
+              meta.innerHTML = `
+                <span><strong>${escapeHtml(senderObj.senderPhone)}</strong> (${msg.direction === "out" ? "خروجی" : "ورودی"})</span>
+                <span>
+                  <span class="msg-type-badge ${getBadgeClass(msg.type)}">${getBadgeLabel(msg.type)}</span>
+                  <span style="margin-right: 6px;">${escapeHtml(msg.time || "")}</span>
+                </span>
+              `;
+              bubble.appendChild(meta);
+
+              if (msg.type === "text") {
+                const p = document.createElement("div");
+                p.className = "msg-body-text";
+                p.textContent = msg.text || "";
+                bubble.appendChild(p);
+              } else if (msg.type === "image") {
+                const box = document.createElement("div");
+                box.className = "img-attachment-box";
+                const imgEl = document.createElement("img");
+                imgEl.className = "msg-image-thumb";
+                imgEl.src =
+                  msg.mediaUrl ||
+                  createSvgPreview("تصویر پیام", msg.text || "پیش‌نمایش تصویر", "#134e4a", "#0f294a", "#fbbf24");
+                imgEl.alt = msg.text || "تصویر";
+                imgEl.addEventListener("click", () => {
+                  openImageZoomModal(
+                    `${senderObj.senderPhone} → ${activeReceiverNumber} (شاخه ${branchLabel})`,
+                    imgEl.src,
+                    msg.text || ""
+                  );
+                });
+                box.appendChild(imgEl);
+
+                if (msg.text) {
+                  const cap = document.createElement("div");
+                  cap.className = "attachment-caption";
+                  cap.textContent = msg.text;
+                  box.appendChild(cap);
+                }
+                bubble.appendChild(box);
+              } else if (msg.type === "video") {
+                const vBox = document.createElement("div");
+                vBox.className = "video-clickable-box";
+                vBox.title = "برای باز شدن و پخش ویدیو کلیک کنید";
+
+                const posterSrc =
+                  msg.poster ||
+                  createSvgPreview("ویدیوی واتس‌اپ", "برای پخش کلیک کنید", "#0f294a", "#1c4478", "#c6922d");
+
+                vBox.innerHTML = `
+                  <img class="video-cover-img" src="${escapeAttr(posterSrc)}" alt="پیش‌نمایش ویدیو" />
+                  <div class="video-overlay-cta">
+                    <div class="play-btn-circle">▶</div>
+                    <span>کلیک کنید تا ویدیو نشان داده شود</span>
+                  </div>
+                `;
+
+                vBox.addEventListener("click", () => {
+                  openVideoPlayerModal(
+                    `ویدیو از ${senderObj.senderPhone} به ${activeReceiverNumber} (شاخه ${branchLabel})`,
+                    msg.mediaUrl || sampleVideoOne,
+                    msg.text || "ویدیوی چت واتس‌اپ"
+                  );
+                });
+
+                bubble.appendChild(vBox);
+
+                if (msg.text) {
+                  const cap = document.createElement("div");
+                  cap.className = "attachment-caption";
+                  cap.textContent = msg.text;
+                  bubble.appendChild(cap);
+                }
+              } else if (msg.type === "audio") {
+                const aBox = document.createElement("div");
+                aBox.className = "audio-attachment-box";
+                aBox.innerHTML = `
+                  <div class="msg-body-text">${escapeHtml(msg.text || "پیام صوتی / ویس")}</div>
+                  <audio controls preload="metadata" src="${escapeAttr(msg.mediaUrl || sampleAudioUrl)}"></audio>
+                `;
+                bubble.appendChild(aBox);
+              }
+
+              rowLi.appendChild(bubble);
+              msgUl.appendChild(rowLi);
+            });
+
+            liSender.appendChild(msgUl);
+          }
+
+          sendersUl.appendChild(liSender);
+        });
+
+        tTreeRoot.appendChild(sendersUl);
+      } catch (err) {
+        console.error("خطا در نمایش درخت پیام‌ها:", err);
+        tTreeRoot.innerHTML = `<div class="empty-state">خطایی هنگام نمایش شاخه‌های پیام رخ داد.</div>`;
+      }
+    }
+
+    function renderAll() {
+      renderQuickNumbers();
+      renderTreeSection();
+    }
+
+    // رویدادهای شماره‌گیر و صفحه‌کلید
+    dialGoBtn.addEventListener("click", () => dialPhoneNumber(dialNumberInput.value));
+    dialNumberInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        dialPhoneNumber(dialNumberInput.value);
+      }
+    });
+
+    toggleDialpadBtn.addEventListener("click", () => {
+      dialpadDrawer.classList.toggle("open");
+    });
+
+    dialpadDrawer.querySelectorAll("[data-digit]").forEach((keyBtn) => {
+      keyBtn.addEventListener("click", () => {
+        dialNumberInput.value += keyBtn.getAttribute("data-digit") || "";
+        dialNumberInput.focus();
+      });
+    });
+
+    dialBackspaceBtn.addEventListener("click", () => {
+      dialNumberInput.value = dialNumberInput.value.slice(0, -1);
+      dialNumberInput.focus();
+    });
+
+    dialConfirmKey.addEventListener("click", () => {
+      dialPhoneNumber(dialNumberInput.value);
+    });
+
+    closeToastBtn.addEventListener("click", hideToast);
+
+    // رویدادهای باز/بسته کردن شاخه‌های ارسال‌کنندگان
+    expandSendersBtn.addEventListener("click", () => {
+      const record = receiverStore[activeReceiverNumber];
+      if (!record) return;
+      record.senders.forEach((s) => { s.collapsed = false; });
+      saveStoreToLocal();
+      renderTreeSection();
+    });
+
+    collapseSendersBtn.addEventListener("click", () => {
+      const record = receiverStore[activeReceiverNumber];
+      if (!record) return;
+      record.senders.forEach((s) => { s.collapsed = true; });
+      saveStoreToLocal();
+      renderTreeSection();
+    });
+
+    // رویدادهای پیمایش صفحه به صفحه
+    function goPrevPage() {
+      if (currentPage > 1) {
+        currentPage -= 1;
+        renderTreeSection();
+      }
+    }
+
+    function goNextPage() {
+      const totalPages = Math.max(1, Math.ceil(getFilteredSendersForActiveNumber().length / SENDERS_PER_PAGE));
+      if (currentPage < totalPages) {
+        currentPage += 1;
+        renderTreeSection();
+      }
+    }
+
+    prevPageBtn.addEventListener("click", goPrevPage);
+    bottomPrevBtn.addEventListener("click", goPrevPage);
+    nextPageBtn.addEventListener("click", goNextPage);
+    bottomNextBtn.addEventListener("click", goNextPage);
+
+    searchInDialedInput.addEventListener("input", () => {
+      currentPage = 1;
+      renderTreeSection();
+    });
+
+    mediaTypeFilter.addEventListener("change", () => {
+      currentPage = 1;
+      renderTreeSection();
+    });
+
+    // افزودن پیام یا ارسال‌کننده جدید برای شماره دایر‌شده
+    toggleComposerBtn.addEventListener("click", () => {
+      composerPanel.classList.toggle("open");
+    });
+
+    closeComposerBtn.addEventListener("click", () => {
+      composerPanel.classList.remove("open");
+    });
+
+    resetSampleDataBtn.addEventListener("click", () => {
+      receiverStore = buildDefaultReceiverData();
+      activeReceiverNumber = "0792928897";
+      dialNumberInput.value = activeReceiverNumber;
+      currentPage = 1;
+      saveStoreToLocal();
+      hideToast();
+      renderAll();
+      showToast("داده‌های نمونه بازنشانی شدند.");
+    });
+
+    saveNewMessageBtn.addEventListener("click", () => {
+      const targetReceiver = normalizePhone(dialNumberInput.value) || activeReceiverNumber;
+      const senderPhone = normalizePhone(document.getElementById("newSenderPhone").value) || "0790001122";
+      const senderName = document.getElementById("newSenderName").value.trim() || `مخاطب ${senderPhone}`;
+      const customBranch = document.getElementById("newBranchNum").value.trim();
+      const msgType = document.getElementById("newMsgType").value;
+      const msgText = document.getElementById("newMsgText").value.trim() || "پیام ثبت‌شده جدید";
+      const msgUrl = document.getElementById("newMsgUrl").value.trim();
+
+      if (!receiverStore[targetReceiver]) {
+        receiverStore[targetReceiver] = {
+          label: `شماره ${targetReceiver}`,
+          senders: []
+        };
+      }
+      activeReceiverNumber = targetReceiver;
+
+      const record = receiverStore[targetReceiver];
+      let senderEntry = record.senders.find((s) => s.senderPhone === senderPhone);
+      if (!senderEntry) {
+        senderEntry = {
+          senderPhone,
+          senderName,
+          collapsed: false,
+          messages: []
+        };
+        record.senders.push(senderEntry);
+      } else if (document.getElementById("newSenderName").value.trim()) {
+        senderEntry.senderName = senderName;
+      }
+
+      senderEntry.collapsed = false;
+      const branchNumberText = customBranch || String(senderEntry.messages.length + 1);
+
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const newMsgObj = {
+        branchNum: branchNumberText,
+        direction: "in",
+        time: timeStr,
+        type: msgType,
+        text: msgText
+      };
+
+      if (msgType === "image") {
+        newMsgObj.mediaUrl =
+          msgUrl || createSvgPreview(`تصویر شاخه ${branchNumberText}`, msgText, "#134e4a", "#0f294a", "#fbbf24");
+      } else if (msgType === "video") {
+        newMsgObj.mediaUrl = msgUrl || sampleVideoOne;
+        newMsgObj.poster = createSvgPreview(`ویدیو شاخه ${branchNumberText}`, "برای پخش کلیک کنید", "#0f294a", "#1c4478", "#c6922d");
+      } else if (msgType === "audio") {
+        newMsgObj.mediaUrl = msgUrl || sampleAudioUrl;
+      }
+
+      senderEntry.messages.push(newMsgObj);
+      saveStoreToLocal();
+
+      document.getElementById("newMsgText").value = "";
+      document.getElementById("newMsgUrl").value = "";
+      document.getElementById("newBranchNum").value = "";
+
+      renderAll();
+      showToast(`پیام در شاخه ${branchNumberText} زیر شماره ${targetReceiver} ثبت شد.`);
+    });
+
+    // بستن مودال با دکمه، کلیک روی پس‌زمینه یا کلید Escape
+    closeModalBtn.addEventListener("click", closeMediaModal);
+    mediaModal.addEventListener("click", (e) => {
+      if (e.target === mediaModal) {
+        closeMediaModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mediaModal.classList.contains("open")) {
+        closeMediaModal();
+      }
+    });
+
+    // مقداردهی اولیه
+    dialNumberInput.value = activeReceiverNumber;
+    renderAll();
+  </script>
+</body>
+</html>
