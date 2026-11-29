@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فرم ثبت ملک و ارسال به واتس‌اپ | دفتر راهنمای معاملات شکرالله ابراهیم خیل</title>
+  <style>
+    :root {
+      --navy: #0f2442;
+      --navy-light: #1a3a68;
+      --gold: #c89d3c;
+      --gold-soft: #f7f1e1;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --success-border: #a7f3d0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: Tahoma, "Vazirmatn", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy) 220px, var(--bg) 220px);
+      color: var(--text);
+      padding: 24px 14px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 36, 66, 0.14);
+      overflow: hidden;
+      border-top: 5px solid var(--gold);
+    }
+
+    .header {
+      background: var(--navy);
+      color: #fff;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .header .brand {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      color: #ffffff;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    form {
+      padding: 24px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--navy);
+      background: var(--gold-soft);
+      border-right: 4px solid var(--gold);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin: 20px 0 14px;
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(200, 157, 60, 0.2);
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .notice {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .actions {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .btn-submit, .btn-copy {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-submit {
+      border: none;
+      background: var(--navy);
+      color: var(--gold);
+    }
+
+    .btn-submit:hover {
+      background: var(--navy-light);
+    }
+
+    .btn-copy {
+      background: var(--gold-soft);
+      color: var(--navy);
+      border: 2px solid var(--gold);
+    }
+
+    .btn-copy:hover {
+      background: #efe3c2;
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      text-align: center;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="brand">دفتر راهنمای معاملات شکرالله ابراهیم خیل • ستاره اعتماد املاک</span>
+      <h1>فرم ثبت مشخصات ملک و ارسال به واتس‌اپ</h1>
+      <p>اطلاعات ملک را وارد کنید تا پیام آماده و منظم مستقیماً به واتس‌اپ ارسال یا کپی شود</p>
+    </div>
+
+    <form id="whatsappPropertyForm">
+      <div class="section-title">۱. نوع معامله و مشخصات ملک</div>
+      <div class="grid">
+        <div class="field">
+          <label for="dealType">نوع معامله *</label>
+          <select id="dealType" required>
+            <option value="">انتخاب کنید</option>
+            <option value="فروش">فروش</option>
+            <option value="خرید">خرید</option>
+            <option value="گرو / رهن">گرو / رهن</option>
+            <option value="کرایه / اجاره">کرایه / اجاره</option>
+            <option value="مشارکت در ساخت">مشارکت در ساخت</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="propertyType">نوع ملک *</label>
+          <select id="propertyType" required>
+            <option value="">انتخاب کنید</option>
+            <option value="حویلی / خانه مسکونی">حویلی / خانه مسکونی</option>
+            <option value="شهرک مسکونی">شهرک مسکونی</option>
+            <option value="آپارتمان">آپارتمان</option>
+            <option value="دوکان">دوکان</option>
+            <option value="مجتمع تجاری">مجتمع تجاری</option>
+            <option value="زمین">زمین</option>
+            <option value="باغچه">باغچه</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="price">قیمت / مبلغ پیشنهادی *</label>
+          <input type="text" id="price" placeholder="مثلاً: ۴۵,۰۰۰ دالر یا ۱,۲۰۰,۰۰۰ افغانی" required />
+        </div>
+      </div>
+
+      <div class="section-title">۲. موقعیت، نقشه و وضعیت عکس‌ها</div>
+      <div class="grid">
+        <div class="field">
+          <label for="province">ولایت *</label>
+          <input type="text" id="province" placeholder="مثلاً: کابل" required />
+        </div>
+
+        <div class="field">
+          <label for="district">ناحیه / منطقه / گذر *</label>
+          <input type="text" id="district" placeholder="مثلاً: ناحیه پنجم، خوشحال‌خان" required />
+        </div>
+
+        <div class="field">
+          <label for="area">مساحت (متر مربع یا بسوه)</label>
+          <input type="text" id="area" placeholder="مثلاً: ۳۰۰ متر مربع" />
+        </div>
+
+        <div class="field">
+          <label for="rooms">تعداد اتاق / منزل</label>
+          <input type="text" id="rooms" placeholder="مثلاً: ۴ اتاق، ۲ منزل" />
+        </div>
+
+        <div class="field">
+          <label for="mapLink">لینک موقعیت نقشه (اختیاری)</label>
+          <input type="url" id="mapLink" placeholder="https://maps.google.com/..." />
+        </div>
+
+        <div class="field">
+          <label for="photosStatus">وضعیت عکس‌های ملک *</label>
+          <select id="photosStatus" required>
+            <option value="">انتخاب کنید</option>
+            <option value="عکس‌ها آماده است و در واتس‌اپ فرستاده می‌شود">عکس‌ها آماده است و در واتس‌اپ فرستاده می‌شود</option>
+            <option value="عکس‌های جدید باید گرفته شود">عکس‌های جدید باید گرفته شود</option>
+            <option value="فعلاً عکس موجود نیست">فعلاً عکس موجود نیست</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top: 14px;">
+        <label for="description">توضیحات تکمیلی و امکانات</label>
+        <textarea id="description" placeholder="دسترسی به سرک عمومی، آب، برق، وضعیت تعمیر، شرایط معامله و..."></textarea>
+      </div>
+
+      <div class="section-title">۳. اطلاعات محرمانه ثبت در دفتر (غیرعمومی)</div>
+      <div class="grid">
+        <div class="field">
+          <label for="ownerName">نام صاحب ملک / مراجعه‌کننده *</label>
+          <input type="text" id="ownerName" placeholder="نام و تخلص" required />
+        </div>
+
+        <div class="field">
+          <label for="ownerPhone">شماره تماس مستقیم (برای پرونده دفتر) *</label>
+          <input type="tel" id="ownerPhone" placeholder="07XXXXXXXX" required />
+        </div>
+
+        <div class="field">
+          <label for="deedType">نوع قباله / سند</label>
+          <select id="deedType">
+            <option value="ذکر نشده">انتخاب کنید</option>
+            <option value="قباله شرعی">قباله شرعی</option>
+            <option value="سند عرفی / قولنامه">سند عرفی / قولنامه</option>
+            <option value="سند شهرکی">سند شهرکی</option>
+          </select>
+        </div>
+      </div>
+      <p class="notice">توجه: شماره تماس مالک و جزئیات سند صرفاً برای ثبت در دفتر و هماهنگی داخلی است و در نمایش عمومی منتشر نمی‌شود.</p>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit">ارسال مستقیم به واتس‌اپ</button>
+        <button type="button" id="copyMessageBtn" class="btn-copy">کپی کردن متن آماده واتس‌اپ</button>
+      </div>
+
+      <div id="statusMessage" class="status-msg"></div>
+    </form>
+  </div>
+
+  <script>
+    // شماره واتس‌اپ مقصد را با کد کشور بدون علامت + وارد کنید (مثلاً 93700000000)
+    const WHATSAPP_NUMBER = "93700000000";
+
+    const form = document.getElementById("whatsappPropertyForm");
+    const copyBtn = document.getElementById("copyMessageBtn");
+    const statusMessage = document.getElementById("statusMessage");
+
+    function showStatus(text) {
+      statusMessage.textContent = text;
+      statusMessage.style.display = "block";
+      setTimeout(() => {
+        statusMessage.style.display = "none";
+      }, 3500);
+    }
+
+    function buildWhatsAppMessage() {
+      const dealType = document.getElementById("dealType").value.trim() || "ذکر نشده";
+      const propertyType = document.getElementById("propertyType").value.trim() || "ذکر نشده";
+      const price = document.getElementById("price").value.trim() || "ذکر نشده";
+      const province = document.getElementById("province").value.trim() || "ذکر نشده";
+      const district = document.getElementById("district").value.trim() || "ذکر نشده";
+      const area = document.getElementById("area").value.trim() || "ذکر نشده";
+      const rooms = document.getElementById("rooms").value.trim() || "ذکر نشده";
+      const mapLink = document.getElementById("mapLink").value.trim() || "ثبت نشده";
+      const photosStatus = document.getElementById("photosStatus").value.trim() || "ذکر نشده";
+      const description = document.getElementById("description").value.trim() || "ندارد";
+      const ownerName = document.getElementById("ownerName").value.trim() || "ذکر نشده";
+      const ownerPhone = document.getElementById("ownerPhone").value.trim() || "ذکر نشده";
+      const deedType = document.getElementById("deedType").value.trim();
+
+      return (
+        `📌 *ثبت اطلاعات ملک جدید*\n` +
+        `━━━━━━━━━━━━━━\n` +
+        `🔹 *نوع معامله:* ${dealType}\n` +
+        `🔹 *نوع ملک:* ${propertyType}\n` +
+        `🔹 *قیمت:* ${price}\n` +
+        `🔹 *ولایت:* ${province}\n` +
+        `🔹 *منطقه:* ${district}\n` +
+        `🔹 *مساحت:* ${area}\n` +
+        `🔹 *اتاق / منزل:* ${rooms}\n` +
+        `🗺️ *لینک نقشه:* ${mapLink}\n` +
+        `📷 *وضعیت عکس‌ها:* ${photosStatus}\n` +
+        `🔹 *توضیحات:* ${description}\n` +
+        `━━━━━━━━━━━━━━\n` +
+        `🔒 *اطلاعات داخلی دفتر:*\n` +
+        `👤 *نام:* ${ownerName}\n` +
+        `📞 *شماره تماس:* ${ownerPhone}\n` +
+        `📄 *نوع سند:* ${deedType}`
+      );
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const message = buildWhatsAppMessage();
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    });
+
+    copyBtn.addEventListener("click", async function () {
+      const message = buildWhatsAppMessage();
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(message);
+        } else {
+          const tempTextarea = document.createElement("textarea");
+          tempTextarea.value = message;
+          tempTextarea.style.position = "fixed";
+          tempTextarea.style.opacity = "0";
+          document.body.appendChild(tempTextarea);
+          tempTextarea.focus();
+          tempTextarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempTextarea);
+        }
+        showStatus("متن آماده واتس‌اپ با موفقیت کپی شد.");
+      } catch (err) {
+        showStatus("امکان کپی خودکار وجود نداشت؛ لطفاً دوباره تلاش کنید.");
+      }
+    });
+  </script>
+</body>
+</html>
