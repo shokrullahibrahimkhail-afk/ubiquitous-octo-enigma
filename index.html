@@ -1,116 +1,58 @@
 
--- افزودن دو فیلد جدید بدون حذف اطلاعات قبلی
-ALTER TABLE public.property_ads
-ADD COLUMN IF NOT EXISTS region text,
-ADD COLUMN IF NOT EXISTS property_code text;
+ $('password').value
+ });
+ if(error){msg('ورود ناموفق: '+error.message,true);return;}
+ await verifyAdmin();
+ msg('ورود انجام شد.');
+};
 
--- تنظیمات شماره تماس دفتر
-CREATE TABLE IF NOT EXISTS public.office_settings (
-  id integer PRIMARY KEY CHECK (id = 1),
-  phones text[] NOT NULL DEFAULT ARRAY[
-    '0705875878',
-    '0792928897',
-    '0731364644',
-    '0777514602',
-    '0747789284'
-  ],
-  updated_at timestamptz DEFAULT now()
-);
+$('logoutBtn').onclick=async()=>{
+ await db.auth.signOut();
+ await verifyAdmin();
+ msg('از حساب خارج شدید.');
+};
 
-INSERT INTO public.office_settings (id)
-VALUES (1)
-ON CONFLICT (id) DO NOTHING;
+$('saveBtn').onclick=async()=>{
+ const required=['owner','ownerPhone','province','address','price'];
+ if(required.some(id=>!$(id).value.trim())){
+ msg('لطفاً معلومات ضروری را تکمیل کنید.',true);
+ return;
+ }
 
--- فعال‌سازی حفاظت دیتابیس
-ALTER TABLE public.property_ads ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.admin_users ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.office_settings ENABLE ROW LEVEL SECURITY;
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){msg('ابتدا وارد حساب مدیر شوید.',true);return;}
 
--- فقط مدیر مجاز به دیدن اطلاعات کامل ملک‌ها است
-REVOKE ALL ON public.property_ads FROM anon;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.property_ads TO authenticated;
-GRANT SELECT ON public.admin_users TO authenticated;
+ const row={
+ owner_name:$('owner').value.trim(),
+ phone:$('ownerPhone').value.trim(),
+ property_type:$('ptype').value,
+ deal_type:$('deal').value,
+ province:$('province').value.trim(),
+ region:$('region').value.trim(),
+ address:$('address').value.trim(),
+ price:$('price').value.trim(),
+ details:$('details').value.trim(),
+ property_code:$('propertyCode').value.trim(),
+ status:'pending'
+ };
 
--- مدیر فقط شناسه حساب خودش را می‌خواند
-DO $$
-BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies
-    WHERE schemaname = 'public'
-      AND tablename = 'admin_users'
-      AND policyname = 'st_admin_read_own'
-  ) THEN
-    CREATE POLICY st_admin_read_own
-    ON public.admin_users FOR SELECT TO authenticated
-    USING (user_id = auth.uid());
-  END IF;
+ const {error}=await db.from('property_ads').insert(row);
+ if(error){msg('ثبت ملک انجام نشد: '+error.message,true);return;}
 
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies
-    WHERE schemaname = 'public'
-      AND tablename = 'property_ads'
-      AND policyname = 'st_admin_manage_properties'
-  ) THEN
-    CREATE POLICY st_admin_manage_properties
-    ON public.property_ads FOR ALL TO authenticated
-    USING (
-      EXISTS (
-        SELECT 1 FROM public.admin_users
-        WHERE user_id = auth.uid()
-      )
-    )
-    WITH CHECK (
-      EXISTS (
-        SELECT 1 FROM public.admin_users
-        WHERE user_id = auth.uid()
-      )
-    );
-  END IF;
+ ['owner','ownerPhone','province','region','address','price','details','propertyCode']
+ .forEach(id=>$(id).value='');
 
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies
-    WHERE schemaname = 'public'
-      AND tablename = 'office_settings'
-      AND policyname = 'st_public_read_office_settings'
-  ) THEN
-    CREATE POLICY st_public_read_office_settings
-    ON public.office_settings FOR SELECT TO anon, authenticated
-    USING (true);
-  END IF;
+ msg('ملک ثبت شد و منتظر تأیید است.');
+ await loadAdminAds();
+};
 
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies
-    WHERE schemaname = 'public'
-      AND tablename = 'office_settings'
-      AND policyname = 'st_admin_manage_office_settings'
-  ) THEN
-    CREATE POLICY st_admin_manage_office_settings
-    ON public.office_settings FOR ALL TO authenticated
-    USING (
-      EXISTS (
-        SELECT 1 FROM public.admin_users
-        WHERE user_id = auth.uid()
-      )
-    )
-    WITH CHECK (
-      EXISTS (
-        SELECT 1 FROM public.admin_users
-        WHERE user_id = auth.uid()
-      )
-    );
-  END IF;
-END $$;
+db.auth.onAuthStateChange(()=>{
+ setTimeout(verifyAdmin,0);
+});
 
--- نمای عمومی: بدون شماره مالک و اطلاعات محرمانه
-CREATE OR REPLACE VIEW public.public_property_ads
-WITH (security_barrier = true) AS
-SELECT
-  id, property_type, deal_type, province,
-  region, address, price, details,
-  property_code, created_at
-FROM public.property_ads
-WHERE status = 'approved';
-
-GRANT SELECT ON public.public_property_ads TO anon, authenticated;
-GRANT SELECT ON public.office_settings TO anon, authenticated;
-GRANT INSERT, UPDATE, DELETE ON public.office_settings TO authenticated;
+loadPublic();
+loadPhones();
+verifyAdmin();
+</script>
+</body>
+</html>
