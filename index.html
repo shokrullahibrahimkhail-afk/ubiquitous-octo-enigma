@@ -155,7 +155,10 @@ hr{border:0;border-top:1px solid #ddd;margin:25px 0}
 <option>فروش</option><option>کرایه</option><option>گروی</option><option>بیع وفا</option>
 </select>
 </div>
-<div><label>ولایت</label><input id="province"></div>
+<div>
+<label>ولایت</label>
+<select id="province"><option value="">انتخاب ولایت</option></select>
+</div>
 <div><label>ساحه / ناحیه</label><input id="region"></div>
 <div><label>آدرس</label><input id="address"></div>
 <div><label>قیمت</label><input id="price"></div>
@@ -220,6 +223,29 @@ const $=id=>document.getElementById(id);
 
 let publicAds=[];
 let adminAds=[];
+
+const AFGHAN_PROVINCES=[
+"کابل","کاپیسا","پروان","پنجشیر","بغلان","بامیان",
+"دایکندی","غزنی","میدان وردک","لوگر","پکتیا","پکتیکا",
+"خوست","ننگرهار","لغمان","کنر","نورستان","بدخشان",
+"تخار","کندز","سمنگان","بلخ","جوزجان","سرپل",
+"فاریاب","بادغیس","هرات","فراه","نیمروز","هلمند",
+"قندهار","زابل","ارزگان","غور"
+];
+
+function fillProvinceOptions(){
+ const extra=[...new Set(publicAds.map(x=>String(x.province||'').trim()).filter(Boolean))]
+ .filter(p=>!AFGHAN_PROVINCES.includes(p));
+
+ const all=[...AFGHAN_PROVINCES,...extra];
+
+ const options=all.map(p=>
+ '<option value="'+esc(p)+'">'+esc(p)+'</option>'
+ ).join('');
+
+ $('province').innerHTML='<option value="">انتخاب ولایت</option>'+options;
+ $('searchProvince').innerHTML='<option value="">همه ولایت‌ها</option>'+options;
+}
 
 function msg(t,error=false){
  $('message').textContent=t;
@@ -386,9 +412,7 @@ async function loadPublic(){
   .order('created_at',{ascending:false}).limit(500);
  if(error){box.textContent='خطا در بارگذاری آگهی‌ها: '+error.message;return;}
  publicAds=data||[];
- const provinces=[...new Set(publicAds.map(x=>x.province).filter(Boolean))].sort();
- $('searchProvince').innerHTML='<option value="">همه ولایت‌ها</option>'+
-  provinces.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');
+ fillProvinceOptions();
  renderPublic();
 }
 
@@ -517,20 +541,4 @@ $('saveBtn').onclick=async()=>{
  };
  const {error}=await db.from('property_ads').insert(row);
  if(error){msg('ثبت ملک انجام نشد: '+error.message,true);return;}
- ['owner','ownerPhone','province','region','address','price','details','propertyCode'].forEach(id=>$(id).value='');
- msg('ملک ثبت شد و منتظر تأیید مدیریت است.');
- await loadAdminAds();
-};
-
-db.auth.onAuthStateChange(()=>{
- setTimeout(verifyAdmin,0);
-});
-
-loadPublic();
-loadPhones();
-loadSiteSettings();
-loadPublicAdvertisements();
-verifyAdmin();
-</script>
-</body>
-</html>
+ ['owner','ownerPhone','province','region','address','price','details','propertyCode'].forEach(id=
