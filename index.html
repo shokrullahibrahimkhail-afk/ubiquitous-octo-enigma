@@ -21,14 +21,15 @@ h2,h3{color:#145b43}
 .service{background:#edf4ef;padding:15px;border-radius:9px;text-align:center}
 label{font-weight:bold;display:block}
 input,select,textarea{width:100%;padding:11px;margin:5px 0 12px;border:1px solid #ccd8cf;border-radius:7px;font:inherit}
-button{background:#145b43;color:white;border:0;border-radius:7px;padding:11px 20px;font:inherit;cursor:pointer}
+button{background:#145b43;color:white;border:0;border-radius:7px;padding:11px 20px;font:inherit;cursor:pointer;margin:4px}
 button.red{background:#a33}
 button.gray{background:#68766f}
+button:disabled{opacity:.5;cursor:not-allowed}
 .property{border:1px solid #dce5de;border-radius:10px;padding:14px;margin:12px 0}
 .tag{background:#edf4ef;padding:3px 9px;border-radius:15px;margin:3px;display:inline-block}
 .hidden{display:none!important}
 .small{font-size:13px;color:#66756e}
-#message{font-weight:bold;margin:12px 0}
+#message{font-weight:bold;margin:12px 0;overflow-wrap:anywhere}
 .phones a{display:inline-block;margin:5px 9px;color:#145b43;direction:ltr}
 footer{background:#103e30;color:white;text-align:center;padding:22px}
 </style>
@@ -51,6 +52,7 @@ footer{background:#103e30;color:white;text-align:center;padding:22px}
 </nav>
 
 <main>
+
 <section class="panel" id="home">
 <h2>به ستاره اعتماد خوش آمدید</h2>
 <p>مرجع خرید، فروش، کرایه، گروی و بیع وفای خانه، آپارتمان، زمین، دکان و دفتر در افغانستان.</p>
@@ -70,8 +72,45 @@ footer{background:#103e30;color:white;text-align:center;padding:22px}
 </section>
 
 <section class="panel" id="listings">
-<h2>املاک تأییدشده</h2>
+<h2>جستجو و املاک تأییدشده</h2>
 <p class="small">شماره تماس مالکین و معلومات محرمانه در این قسمت نمایش داده نمی‌شود.</p>
+
+<div class="grid">
+<div>
+<label>جستجو در آدرس، ساحه یا توضیحات</label>
+<input id="searchText" placeholder="مثلاً پغمان">
+</div>
+<div>
+<label>ولایت</label>
+<select id="searchProvince">
+<option value="">همه ولایت‌ها</option>
+</select>
+</div>
+<div>
+<label>نوع ملک</label>
+<select id="searchType">
+<option value="">همه املاک</option>
+<option>خانه</option>
+<option>آپارتمان</option>
+<option>زمین</option>
+<option>دکان</option>
+<option>دفتر</option>
+</select>
+</div>
+<div>
+<label>نوع معامله</label>
+<select id="searchDeal">
+<option value="">همه معاملات</option>
+<option>فروش</option>
+<option>کرایه</option>
+<option>گروی</option>
+<option>بیع وفا</option>
+</select>
+</div>
+</div>
+
+<button id="searchBtn">جستجوی املاک</button>
+<button class="gray" id="clearSearchBtn">پاک کردن جستجو</button>
 <div id="publicListings">در حال بارگذاری...</div>
 </section>
 
@@ -88,6 +127,7 @@ footer{background:#103e30;color:white;text-align:center;padding:22px}
 
 <section class="panel" id="admin">
 <h2>پنل مدیریت اختصاصی شکرالله ابراهیم‌خیل</h2>
+
 <div id="loginBox">
 <label>ایمیل مدیر</label>
 <input id="email" type="email" placeholder="ایمیل حساب مدیریت">
@@ -104,20 +144,28 @@ footer{background:#103e30;color:white;text-align:center;padding:22px}
 <div class="grid">
 <div><label>نام مالک</label><input id="owner"></div>
 <div><label>شماره تماس مالک</label><input id="ownerPhone"></div>
-<div><label>نوع ملک</label>
+
+<div>
+<label>نوع ملک</label>
 <select id="ptype">
 <option>خانه</option><option>آپارتمان</option><option>زمین</option><option>دکان</option><option>دفتر</option>
-</select></div>
-<div><label>نوع معامله</label>
+</select>
+</div>
+
+<div>
+<label>نوع معامله</label>
 <select id="deal">
 <option>فروش</option><option>کرایه</option><option>گروی</option><option>بیع وفا</option>
-</select></div>
+</select>
+</div>
+
 <div><label>ولایت</label><input id="province"></div>
 <div><label>ساحه / ناحیه</label><input id="region"></div>
 <div><label>آدرس</label><input id="address"></div>
 <div><label>قیمت</label><input id="price"></div>
 <div><label>کد ملک</label><input id="propertyCode"></div>
 </div>
+
 <label>توضیحات ملک</label>
 <textarea id="details" rows="4"></textarea>
 <button id="saveBtn">ثبت ملک</button>
@@ -125,6 +173,7 @@ footer{background:#103e30;color:white;text-align:center;padding:22px}
 <h3>مدیریت آگهی‌ها</h3>
 <div id="adminListings">در حال بارگذاری...</div>
 </div>
+
 <div id="message"></div>
 </section>
 </main>
@@ -140,50 +189,112 @@ const SUPABASE_KEY='sb_publishable_RWgi1ayo8tCXSHDA_EiKuQ_v1PZESVX';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 
+let publicAds=[];
+
 function msg(t,error=false){
  $('message').textContent=t;
  $('message').style.color=error?'#a33':'#17613f';
 }
+
 function esc(v){
- return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return String(v??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function renderPublic(){
+ const q=$('searchText').value.trim().toLowerCase();
+ const province=$('searchProvince').value;
+ const type=$('searchType').value;
+ const deal=$('searchDeal').value;
+
+ const filtered=publicAds.filter(x=>{
+ const text=[
+ x.address,x.region,x.details,x.property_code,x.province
+ ].join(' ').toLowerCase();
+
+ return (!q||text.includes(q)) &&
+ (!province||x.province===province) &&
+ (!type||x.property_type===type) &&
+ (!deal||x.deal_type===deal);
+ });
+
+ const box=$('publicListings');
+
+ if(!filtered.length){
+ box.textContent='ملکی با این مشخصات پیدا نشد.';
+ return;
+ }
+
+ box.innerHTML=filtered.map(x=>`
+ <article class="property">
+ <h3>${esc(x.property_type)} — ${esc(x.deal_type)}</h3>
+ <span class="tag">${esc(x.province)}</span>
+ ${x.region?`<span class="tag">${esc(x.region)}</span>`:''}
+ <p>آدرس: ${esc(x.address)}</p>
+ <p>قیمت: ${esc(x.price)}</p>
+ <p>${esc(x.details)}</p>
+ ${x.property_code?`کد ملک: ${esc(x.property_code)}`:''}
+ </article>
+ `).join('');
 }
 
 async function loadPublic(){
  const box=$('publicListings');
- const {data,error}=await db.from('public_property_ads')
+
+ const {data,error}=await db
+ .from('public_property_ads')
  .select('id,property_type,deal_type,province,region,address,price,details,property_code,created_at')
- .order('created_at',{ascending:false}).limit(50);
- if(error){box.textContent='نمایش آگهی‌ها فعلاً ممکن نیست.';return;}
- if(!data?.length){box.textContent='هنوز ملک تأییدشده‌ای نشر نشده است.';return;}
- box.innerHTML=data.map(x=>`
- <article class="property">
- <h3>${esc(x.property_type)} — ${esc(x.deal_type)}</h3>
- <span class="tag">${esc(x.province)}</span>
- <span class="tag">${esc(x.region)}</span>
- <p>آدرس: ${esc(x.address)}</p>
- <p>قیمت: ${esc(x.price)}</p>
- <p>${esc(x.details)}</p>
- ${x.property_code?'کد ملک: '+esc(x.property_code):''}
- </article>`).join('');
+ .order('created_at',{ascending:false})
+ .limit(500);
+
+ if(error){
+ box.textContent='خطا در بارگذاری آگهی‌ها: '+error.message;
+ return;
+ }
+
+ publicAds=data||[];
+
+ const provinces=[...new Set(
+ publicAds.map(x=>x.province).filter(Boolean)
+ )].sort();
+
+ $('searchProvince').innerHTML=
+ '<option value="">همه ولایت‌ها</option>'+
+ provinces.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');
+
+ renderPublic();
 }
 
 async function loadPhones(){
- const {data}=await db.from('office_settings').select('phones').eq('id',1).maybeSingle();
+ const {data}=await db
+ .from('office_settings')
+ .select('phones')
+ .eq('id',1)
+ .maybeSingle();
+
  if(data?.phones?.length){
  $('officePhones').innerHTML=data.phones.map(p=>
- `<a href="tel:${esc(p)}">${esc(p)}</a>`).join(' ');
+ `<a href="tel:${esc(p)}">${esc(p)}</a>`
+ ).join(' ');
  }
 }
 
 async function verifyAdmin(){
  const {data:{user}}=await db.auth.getUser();
+
  if(!user){
  $('loginBox').classList.remove('hidden');
  $('adminBox').classList.add('hidden');
  return;
  }
- const {data,error}=await db.from('admin_users')
- .select('user_id').eq('user_id',user.id).maybeSingle();
+
+ const {data,error}=await db
+ .from('admin_users')
+ .select('user_id')
+ .eq('user_id',user.id)
+ .maybeSingle();
+
  if(error||!data){
  await db.auth.signOut();
  $('loginBox').classList.remove('hidden');
@@ -191,48 +302,124 @@ async function verifyAdmin(){
  msg('این حساب اجازه مدیریت سایت را ندارد.',true);
  return;
  }
+
  $('loginBox').classList.add('hidden');
  $('adminBox').classList.remove('hidden');
  $('adminWelcome').textContent='مدیر وارد شده: '+user.email;
+
  await loadAdminAds();
 }
 
 async function loadAdminAds(){
  const box=$('adminListings');
- const {data,error}=await db.from('property_ads')
- .select('*').order('created_at',{ascending:false}).limit(100);
- if(error){box.textContent='خطا: '+error.message;return;}
- if(!data?.length){box.textContent='هنوز ملکی ثبت نشده است.';return;}
+
+ const {data,error}=await db
+ .from('property_ads')
+ .select('*')
+ .order('created_at',{ascending:false})
+ .limit(100);
+
+ if(error){
+ box.textContent='خطا در دریافت آگهی‌ها: '+error.message;
+ return;
+ }
+
+ if(!data?.length){
+ box.textContent='هنوز ملکی ثبت نشده است.';
+ return;
+ }
+
  box.innerHTML=data.map(x=>`
  <article class="property">
  <h3>${esc(x.property_type)} — ${esc(x.deal_type)}</h3>
  <p>مالک: ${esc(x.owner_name)} | تماس: ${esc(x.phone)}</p>
  <p>${esc(x.province)}، ${esc(x.region)}، ${esc(x.address)}</p>
  <p>قیمت: ${esc(x.price)}</p>
+ <p>کد ملک: ${esc(x.property_code)}</p>
  <p>وضعیت: <b>${esc(x.status)}</b></p>
  <p>${esc(x.details)}</p>
- <button onclick="setStatus(${Number(x.id)},'approved')">تأیید و نشر</button>
- <button class="red" onclick="setStatus(${Number(x.id)},'rejected')">رد آگهی</button>
- </article>`).join('');
+ <button data-ad-id="${Number(x.id)}" data-ad-status="approved">تأیید و نشر</button>
+ <button class="red" data-ad-id="${Number(x.id)}" data-ad-status="rejected">رد آگهی</button>
+ </article>
+ `).join('');
 }
 
-window.setStatus=async(id,status)=>{
- const {error}=await db.from('property_ads').update({status}).eq('id',id);
- if(error){msg('خطا در تغییر وضعیت: '+error.message,true);return;}
- msg('وضعیت آگهی تغییر کرد.');
+async function setStatus(id,status,button){
+ if(button)button.disabled=true;
+
+ msg('در حال ذخیره وضعیت آگهی...');
+
+ const {data,error}=await db
+ .from('property_ads')
+ .update({status:status})
+ .eq('id',id)
+ .select('id,status')
+ .maybeSingle();
+
+ if(error){
+ msg('خطا در تغییر وضعیت: '+error.message,true);
+ if(button)button.disabled=false;
+ return;
+ }
+
+ if(!data){
+ msg('وضعیت تغییر نکرد. دسترسی مدیر یا تنظیمات دیتابیس باید بررسی شود.',true);
+ if(button)button.disabled=false;
+ return;
+ }
+
+ msg(status==='approved'?'آگهی تأیید و نشر شد.':'آگهی رد شد.');
+
  await loadAdminAds();
  await loadPublic();
+}
+
+$('adminListings').addEventListener('click',function(e){
+ const button=e.target.closest('button[data-ad-id]');
+ if(!button)return;
+
+ const id=Number(button.dataset.adId);
+ const status=button.dataset.adStatus;
+
+ if(!Number.isFinite(id)||!['approved','rejected'].includes(status)){
+ msg('اطلاعات دکمه درست نیست.',true);
+ return;
+ }
+
+ setStatus(id,status,button);
+});
+
+$('searchBtn').onclick=renderPublic;
+
+$('clearSearchBtn').onclick=()=>{
+ $('searchText').value='';
+ $('searchProvince').value='';
+ $('searchType').value='';
+ $('searchDeal').value='';
+ renderPublic();
 };
+
+['searchText','searchProvince','searchType','searchDeal'].forEach(id=>{
+ $(id).addEventListener(
+ id==='searchText'?'input':'change',
+ renderPublic
+ );
+});
 
 $('loginBtn').onclick=async()=>{
  msg('در حال ورود...');
+
  const {error}=await db.auth.signInWithPassword({
  email:$('email').value.trim(),
  password:$('password').value
  });
- if(error){msg('ورود ناموفق: '+error.message,true);return;}
+
+ if(error){
+ msg('ورود ناموفق: '+error.message,true);
+ return;
+ }
+
  await verifyAdmin();
- msg('ورود انجام شد.');
 };
 
 $('logoutBtn').onclick=async()=>{
@@ -243,12 +430,19 @@ $('logoutBtn').onclick=async()=>{
 
 $('saveBtn').onclick=async()=>{
  const required=['owner','ownerPhone','province','address','price'];
+
  if(required.some(id=>!$(id).value.trim())){
  msg('لطفاً معلومات ضروری را تکمیل کنید.',true);
  return;
  }
+
  const {data:{user}}=await db.auth.getUser();
- if(!user){msg('ابتدا وارد حساب مدیر شوید.',true);return;}
+
+ if(!user){
+ msg('ابتدا وارد حساب مدیر شوید.',true);
+ return;
+ }
+
  const row={
  owner_name:$('owner').value.trim(),
  phone:$('ownerPhone').value.trim(),
@@ -262,20 +456,31 @@ $('saveBtn').onclick=async()=>{
  property_code:$('propertyCode').value.trim(),
  status:'pending'
  };
+
  const {error}=await db.from('property_ads').insert(row);
- if(error){msg('ثبت ملک انجام نشد: '+error.message,true);return;}
- ['owner','ownerPhone','province','region','address','price','details','propertyCode']
- .forEach(id=>$(id).value='');
- msg('ملک ثبت شد و منتظر تأیید است.');
+
+ if(error){
+ msg('ثبت ملک انجام نشد: '+error.message,true);
+ return;
+ }
+
+ [
+ 'owner','ownerPhone','province','region',
+ 'address','price','details','propertyCode'
+ ].forEach(id=>$(id).value='');
+
+ msg('ملک ثبت شد و منتظر تأیید مدیریت است.');
  await loadAdminAds();
 };
 
 db.auth.onAuthStateChange(()=>{
  setTimeout(verifyAdmin,0);
 });
+
 loadPublic();
 loadPhones();
 verifyAdmin();
 </script>
+
 </body>
 </html>
