@@ -1,3 +1,4 @@
+
 name: Build Setare Etemad APK
 
 on:
@@ -13,6 +14,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
       - name: Create Android project
         run: |
@@ -54,14 +66,15 @@ jobs:
           android {
               namespace 'com.setareetemad.app'
               compileSdk 35
-compileOptions {
-    sourceCompatibility JavaVersion.VERSION_17
-    targetCompatibility JavaVersion.VERSION_17
-}
 
-kotlinOptions {
-    jvmTarget = '17'
-}
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+
+              kotlinOptions {
+                  jvmTarget = '17'
+              }
 
               defaultConfig {
                   applicationId 'com.setareetemad.app'
@@ -136,17 +149,6 @@ kotlinOptions {
               }
           }
           EOF
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
 
       - name: Build APK
         run: gradle -p android-app assembleDebug
