@@ -1,5 +1,5 @@
 
-name: Build Setare Etemad APK
+name: Build Setare Etemad APK Universal
 
 on:
   workflow_dispatch:
@@ -29,7 +29,6 @@ jobs:
       - name: Create Android project
         run: |
           mkdir -p android-app/app/src/main/java/com/setareetemad/app
-          mkdir -p android-app/app/src/main
 
           cat > android-app/settings.gradle <<'EOF'
           pluginManagement {
@@ -78,10 +77,10 @@ jobs:
 
               defaultConfig {
                   applicationId 'com.setareetemad.app'
-                  minSdk 23
+                  minSdk 21
                   targetSdk 35
-                  versionCode 1
-                  versionName '1.0'
+                  versionCode 2
+                  versionName '2.0'
               }
           }
           EOF
@@ -122,9 +121,11 @@ jobs:
 
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
+
                   webView = WebView(this)
                   webView.settings.javaScriptEnabled = true
                   webView.settings.domStorageEnabled = true
+
                   webView.webViewClient = object : WebViewClient() {
                       override fun shouldOverrideUrlLoading(
                           view: WebView,
@@ -138,23 +139,31 @@ jobs:
                           return true
                       }
                   }
+
                   webView.webChromeClient = WebChromeClient()
                   setContentView(webView)
-                  webView.loadUrl("https://shokrullahibrahimkhail-afk.github.io/ubiquitous-octo-enigma/")
+
+                  webView.loadUrl(
+                      "https://shokrullahibrahimkhail-afk.github.io/ubiquitous-octo-enigma/"
+                  )
               }
 
+              @Suppress("DEPRECATION")
               override fun onBackPressed() {
-                  if (webView.canGoBack()) webView.goBack()
-                  else super.onBackPressed()
+                  if (webView.canGoBack()) {
+                      webView.goBack()
+                  } else {
+                      super.onBackPressed()
+                  }
               }
           }
           EOF
 
-      - name: Build APK
+      - name: Build universal APK
         run: gradle -p android-app assembleDebug
 
-      - name: Save APK
+      - name: Upload universal APK
         uses: actions/upload-artifact@v4
         with:
-          name: Setare-Etemad-APK
+          name: Setare-Etemad-APK-Universal
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
