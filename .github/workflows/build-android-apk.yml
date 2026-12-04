@@ -79,26 +79,32 @@ jobs:
                   applicationId 'com.setareetemad.app'
                   minSdk 21
                   targetSdk 35
-                  versionCode 2
-                  versionName '2.0'
+                  versionCode 3
+                  versionName '3.0'
               }
           }
           EOF
 
           cat > android-app/app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
               <uses-permission android:name="android.permission.INTERNET"/>
+
               <application
                   android:theme="@android:style/Theme.Material.Light.NoActionBar"
                   android:label="ستاره اعتماد املاک"
-                  android:usesCleartextTraffic="false">
+                  android:usesCleartextTraffic="false"
+                  android:allowBackup="false">
+
                   <activity
                       android:name=".MainActivity"
                       android:exported="true">
+
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN"/>
                           <category android:name="android.intent.category.LAUNCHER"/>
                       </intent-filter>
+
                   </activity>
               </application>
           </manifest>
@@ -117,30 +123,44 @@ jobs:
           import android.net.Uri
 
           class MainActivity : Activity() {
+
               private lateinit var webView: WebView
 
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
 
                   webView = WebView(this)
+
                   webView.settings.javaScriptEnabled = true
                   webView.settings.domStorageEnabled = true
+                  webView.settings.allowFileAccess = false
+                  webView.settings.allowContentAccess = true
 
                   webView.webViewClient = object : WebViewClient() {
+
                       override fun shouldOverrideUrlLoading(
                           view: WebView,
                           request: WebResourceRequest
                       ): Boolean {
+
                           val url = request.url.toString()
-                          if (url.startsWith("https://shokrullahibrahimkhail-afk.github.io/")) {
+
+                          if (url.startsWith(
+                              "https://shokrullahibrahimkhail-afk.github.io/"
+                          )) {
                               return false
                           }
-                          startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+
+                          startActivity(
+                              Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                          )
+
                           return true
                       }
                   }
 
                   webView.webChromeClient = WebChromeClient()
+
                   setContentView(webView)
 
                   webView.loadUrl(
@@ -159,11 +179,16 @@ jobs:
           }
           EOF
 
-      - name: Build universal APK
-        run: gradle -p android-app assembleDebug
+      - name: Build APK
+        run: gradle -p android-app clean assembleDebug
 
-      - name: Upload universal APK
+      - name: Verify APK
+        run: |
+          test -s android-app/app/build/outputs/apk/debug/app-debug.apk
+          ls -lh android-app/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Setare-Etemad-APK-Universal
+          name: Setare-Etemad-APK-Version-3
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
