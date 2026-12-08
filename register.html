@@ -1,84 +1,235 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثبت ملک | ستاره اعتماد املاک</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef3ef;color:#1f2f26;font-family:Tahoma,Arial,sans-serif;line-height:1.85}
+header{background:linear-gradient(135deg,#0f4c37,#196b4e);color:#fff;text-align:center;padding:24px 14px;border-bottom:4px solid #c99d3e}
+header h1{margin:0;font-size:24px;letter-spacing:.2px}
+header p{margin:6px 0 2px;font-size:14px;opacity:.95}
+header strong{display:inline-block;margin-top:6px;font-size:13px;color:#f7df9c}
+main{max-width:860px;margin:20px auto;padding:0 14px 30px}
+.card{background:#fff;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 4px 16px rgba(15,76,55,.06);border:1px solid #e1ebe4}
+h2{color:#0f4c37;margin:0 0 8px;font-size:18px;border-bottom:1px solid #e7efe9;padding-bottom:8px}
+.desc{margin:0 0 14px;font-size:14px;color:#526359}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-weight:bold;font-size:14px;margin-top:4px;color:#23352b}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #c8d7cd;border-radius:9px;font:inherit;font-size:14px;margin-top:5px;background:#fcfdfb;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#196b4e;box-shadow:0 0 0 3px rgba(25,107,78,.12);background:#fff}
+textarea{resize:vertical;min-height:95px}
+.note{background:#fff9eb;border-right:4px solid #c99d3e;padding:12px 14px;border-radius:8px;font-size:13.5px;color:#59491e;margin:14px 0}
+button{width:100%;background:linear-gradient(135deg,#0f4c37,#196b4e);color:#fff;border:0;border-radius:10px;padding:14px 18px;font:inherit;font-size:15.5px;font-weight:bold;cursor:pointer;margin-top:6px;box-shadow:0 4px 12px rgba(15,76,55,.2)}
+button:hover{filter:brightness(1.05)}
+button:active{transform:translateY(1px)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:12px;font-size:13px;color:#607066}
+.meta a{color:#0f4c37;font-weight:bold;text-decoration:none}
+.meta a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+  <h1>ستاره اعتماد املاک</h1>
+  <p>دفتر رهنمای معاملات (شکرالله ابراهیم‌خیل)</p>
+  <strong>اعتماد شما، اعتبار ما</strong>
+</header>
+
+<main>
+<form id="propertyForm">
+  <section class="card">
+    <h2>مشخصات ملک</h2>
+    <p class="desc">معلومات ملک را وارد کنید و دکمه ارسال را بزنید تا گزارش منظم در واتساپ دفتر باز شود.</p>
+    <div class="grid">
+      <div>
+        <label for="deal">نوع معامله *</label>
+        <select id="deal">
+          <option value="">انتخاب کنید</option>
+          <option>فروش</option>
+          <option>خرید</option>
+          <option>کرایه</option>
+          <option>گروی</option>
+          <option>بیع وفا</option>
+          <option>شریک‌آباد</option>
+        </select>
+      </div>
+      <div>
+        <label for="type">نوع ملک *</label>
+        <select id="type">
+          <option value="">انتخاب کنید</option>
+          <option>خانه حویلی</option>
+          <option>آپارتمان</option>
+          <option>زمین</option>
+          <option>دوکان</option>
+          <option>سرای</option>
+          <option>باغچه</option>
+          <option>سایر</option>
+        </select>
+      </div>
+      <div>
+        <label for="province">ولایت *</label>
+        <select id="province">
+          <option value="">انتخاب ولایت</option>
+          <option>کابل</option><option>کاپیسا</option><option>پروان</option><option>پنجشیر</option>
+          <option>وردک</option><option>لوگر</option><option>غزنی</option><option>پکتیا</option>
+          <option>پکتیکا</option><option>خوست</option><option>ننگرهار</option><option>لغمان</option>
+          <option>کنر</option><option>نورستان</option><option>بدخشان</option><option>تخار</option>
+          <option>کندز</option><option>بغلان</option><option>سمنگان</option><option>بلخ</option>
+          <option>جوزجان</option><option>سرپل</option><option>فاریاب</option><option>بادغیس</option>
+          <option>هرات</option><option>فراه</option><option>نیمروز</option><option>هلمند</option>
+          <option>قندهار</option><option>زابل</option><option>ارزگان</option><option>دایکندی</option>
+          <option>بامیان</option><option>غور</option>
+        </select>
+      </div>
+      <div>
+        <label for="district">ولسوالی / ناحیه</label>
+        <input id="district" type="text" placeholder="مثلاً ناحیه ۱۴ یا پغمان">
+      </div>
+      <div>
+        <label for="address">آدرس دقیق *</label>
+        <input id="address" type="text" placeholder="سرک، کوچه یا نشانی">
+      </div>
+      <div>
+        <label for="area">مساحت</label>
+        <input id="area" type="text" placeholder="مثلاً ۳۰۰ متر مربع">
+      </div>
+      <div>
+        <label for="price">قیمت و واحد پول *</label>
+        <input id="price" type="text" placeholder="مثلاً ۱۲۰۰۰۰ دالر یا ۵۰۰۰۰ افغانی">
+      </div>
+      <div>
+        <label for="rooms">تعداد اتاق / منزل</label>
+        <input id="rooms" type="text" placeholder="اختیاری">
+      </div>
+      <div>
+        <label for="map">لینک نقشه (اختیاری)</label>
+        <input id="map" type="text" placeholder="لینک یا نشانی موقعیت">
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <label for="details">توضیحات ملک</label>
+      <textarea id="details" placeholder="وضعیت تعمیر، امکانات، راه موتررو و سایر جزئیات"></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>معلومات مالک / نماینده</h2>
+    <div class="grid">
+      <div>
+        <label for="owner">نام مالک یا نماینده *</label>
+        <input id="owner" type="text" placeholder="نام کامل">
+      </div>
+      <div>
+        <label for="phone">شماره تماس مالک *</label>
+        <input id="phone" type="tel" inputmode="tel" placeholder="شماره واتساپ یا تماس">
+      </div>
+      <div>
+        <label for="document">نوع سند ملک</label>
+        <select id="document">
+          <option>مشخص نشده</option>
+          <option>قباله شرعی</option>
+          <option>سند عرفی</option>
+          <option>استعلام</option>
+          <option>بدون سند</option>
+          <option>سایر</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="note">
+      معلومات مالک و نوع سند فقط برای بررسی دفتر ارسال می‌شود و در آگهی عمومی منتشر نمی‌گردد. از ارسال عکس اسناد حساس یا تذکره در پیام خودداری کنید.
+    </div>
+
+    <button type="submit">ارسال مشخصات به واتساپ دفتر</button>
+
+    <div class="meta">
+      <span>واتساپ دفتر: 0792928897</span>
+      <a href="./">بازگشت به صفحه اصلی</a>
+    </div>
+  </section>
+</form>
+</main>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+const OFFICE_NAME = "دفتر رهنمای معاملات (شکرالله ابراهیم‌خیل)";
+const OFFICE_WA_DISPLAY = "0792928897";
+const OFFICE_WA_NUMBER = "93792928897";
 
-  const OFFICE_WA_NUMBER = "93792928897";
-  const form = document.getElementById("propertyForm");
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
 
-  if (!form) return;
+function buildSection(title, rows) {
+  const header = [
+    "*" + title + "*",
+    "────────────────────────"
+  ];
+  const body = rows.map(([label, value]) => "• *" + label + ":* " + value);
+  return header.concat(body).join("\n");
+}
 
-  function val(id) {
-    const el = document.getElementById(id);
-    return el ? el.value.trim() : "";
-  }
+document.getElementById("propertyForm").addEventListener("submit", function (e) {
+  e.preventDefault();
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
+  const required = [
+    ["deal", "نوع معامله"],
+    ["type", "نوع ملک"],
+    ["province", "ولایت"],
+    ["address", "آدرس دقیق"],
+    ["price", "قیمت و واحد پول"],
+    ["owner", "نام مالک یا نماینده"],
+    ["phone", "شماره تماس مالک"]
+  ];
 
-    const required = [
-      ["deal", "نوع معامله"],
-      ["type", "نوع ملک"],
-      ["province", "ولایت"],
-      ["address", "آدرس دقیق"],
-      ["price", "قیمت و واحد پول"],
-      ["owner", "نام مالک یا نماینده"],
-      ["phone", "شماره تماس مالک"]
-    ];
-
-    for (const [id, label] of required) {
-      if (!val(id)) {
-        alert("لطفاً بخش «" + label + "» را تکمیل کنید.");
-        const el = document.getElementById(id);
-        if (el) {
-          el.focus();
-          el.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-          });
-        }
-        return;
-      }
-    }
-
-    const map = val("map");
-
-    if (map && !/^https?:\/\//i.test(map)) {
-      alert("لینک نقشه باید با https:// یا http:// شروع شود.");
-      document.getElementById("map").focus();
+  for (const [id, label] of required) {
+    if (!val(id)) {
+      alert("لطفاً «" + label + "» را وارد کنید.");
+      const target = document.getElementById(id);
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.focus();
       return;
     }
+  }
 
-    const lines = [
-      "🏡 آگهی املاک — ستاره اعتماد",
-      "━━━━━━━━━━━━━━━━━━━━",
-      "نوع معامله: " + val("deal"),
-      "نوع ملک: " + val("type"),
-      "ولایت: " + val("province"),
-      "ولسوالی: " + (val("district") || "ذکر نشده"),
-      "آدرس دقیق: " + val("address"),
-      "مساحت: " + (val("area") || "ذکر نشده"),
-      "اتاق: " + (val("rooms") || "ذکر نشده"),
-      "قیمت: " + val("price"),
-      "نقشه: " + (map || "ندارد"),
-      "توضیحات: " + (val("details") || "ندارد"),
-      "━━━━━━━━━━━━━━━━━━━━",
-      "اطلاعات خصوصی دفتر",
-      "نام مالک: " + val("owner"),
-      "شماره تماس: " + val("phone"),
-      "نوع سند: " + (val("document") || "ذکر نشده"),
-      "دفتر: شکرالله ابراهیم‌خیل",
-      "ستاره اعتماد — اعتماد شما، اعتبار ما"
-    ];
+  const officeHeader = [
+    "🏢 *" + OFFICE_NAME + "*",
+    "📞 *شماره واتساپ دفتر:* " + OFFICE_WA_DISPLAY,
+    "════════════════════════"
+  ].join("\n");
 
-    const url =
-      "https://wa.me/" +
-      OFFICE_WA_NUMBER +
-      "?text=" +
-      encodeURIComponent(lines.join("\n"));
+  const propertyRows = [
+    ["معامله", val("deal")],
+    ["نوع ملک", val("type")],
+    ["ولایت", val("province")],
+    ["ولسوالی / ناحیه", val("district") || "ثبت نشده"],
+    ["آدرس دقیق", val("address")],
+    ["مساحت", val("area") || "ثبت نشده"],
+    ["اتاق / منزل", val("rooms") || "ثبت نشده"],
+    ["قیمت", "*" + val("price") + "*"],
+    ["نقشه", val("map") || "ثبت نشده"],
+    ["توضیحات", val("details") || "ندارد"]
+  ];
 
-    window.location.href = url;
+  const officeRows = [
+    ["مالک / نماینده", val("owner")],
+    ["شماره تماس", val("phone")],
+    ["نوع سند", val("document")]
+  ];
 
-  });
+  const message = [
+    officeHeader,
+    "",
+    buildSection("جدول مشخصات ملک", propertyRows),
+    "",
+    buildSection("جدول بایگانی مالک", officeRows)
+  ].join("\n");
 
+  const url = "https://wa.me/" + OFFICE_WA_NUMBER + "?text=" + encodeURIComponent(message);
+  window.location.href = url;
+  this.reset();
 });
 </script>
+</body>
+</html>
