@@ -5,36 +5,81 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ثبت معاملات ملکیت | ستاره اعتماد املاک</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:12px;background:#edf3ee;color:#20382e;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+body{
+ margin:0;padding:12px;background:#edf3ee;color:#20382e;
+ font-family:Tahoma,Arial,sans-serif;line-height:1.9
+}
 .container{max-width:950px;margin:auto}
-header{background:#145b43;color:white;text-align:center;padding:18px;border-radius:12px;margin-bottom:15px}
+header{
+ background:#145b43;color:white;text-align:center;
+ padding:18px;border-radius:12px;margin-bottom:15px
+}
 header h2{margin:0;font-size:23px}
-header p{margin:4px 0 0;color:#f1d99c}
-.section{background:white;border:1px solid #d5e2d8;border-radius:12px;padding:15px;margin-bottom:14px}
-.section h3{margin:0 0 13px;color:#145b43;border-bottom:2px solid #c69b42;padding-bottom:7px;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+header p{margin:4px 0;color:#f1d99c}
+.section{
+ background:white;border:1px solid #d5e2d8;
+ border-radius:12px;padding:15px;margin-bottom:14px
+}
+.section h3{
+ margin:0 0 13px;color:#145b43;
+ border-bottom:2px solid #c69b42;padding-bottom:7px;font-size:18px
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px
+}
 .field{min-width:0}
-.field label,.location-part label{display:block;font-weight:bold;margin-bottom:4px;font-size:14px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #bdcfc2;border-radius:7px;background:#fff;font-family:Tahoma;font-size:14px;color:#20382e}
+.field label,.location-part label{
+ display:block;font-weight:bold;margin-bottom:4px;font-size:14px
+}
+input,select,textarea{
+ width:100%;padding:10px;border:1px solid #bdcfc2;
+ border-radius:7px;background:#fff;font-family:Tahoma;
+ font-size:14px;color:#20382e
+}
 textarea{min-height:75px;resize:vertical}
-.location-box{border:1px solid #d5e2d8;border-radius:9px;padding:10px;margin-top:10px}
+.location-box{
+ border:1px solid #d5e2d8;border-radius:9px;padding:10px;margin-top:10px
+}
 .location-title{font-weight:bold;color:#145b43;margin-bottom:8px}
-.location-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.location-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px
+}
 .location-part:last-child{grid-column:1/-1}
-.notice{background:#fff7e5;border:1px solid #e6c77e;padding:10px;border-radius:8px;color:#664b14;font-weight:bold;margin-top:12px}
-.warning{background:#fff0ed;border:2px solid #bd5142;color:#8a2117;padding:13px;border-radius:9px;font-weight:bold;margin:14px 0}
-button{border:0;border-radius:8px;padding:12px 18px;font-family:Tahoma;font-size:15px;font-weight:bold;cursor:pointer}
+.notice{
+ background:#fff7e5;border:1px solid #e6c77e;padding:10px;
+ border-radius:8px;color:#664b14;font-weight:bold;margin-top:12px
+}
+.warning{
+ background:#fff0ed;border:2px solid #bd5142;color:#8a2117;
+ padding:13px;border-radius:9px;font-weight:bold;margin:14px 0
+}
+button{
+ border:0;border-radius:8px;padding:12px 18px;
+ font-family:Tahoma;font-size:15px;font-weight:bold;cursor:pointer
+}
 .preview{background:#145b43;color:white}
 .whatsapp{background:#16864b;color:white}
 .clear{background:#e8ece9;color:#20382e}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
-#previewBox{display:none;white-space:pre-wrap;background:white;border:1px solid #b8cbbb;border-radius:9px;padding:13px;overflow-wrap:anywhere}
+.actions{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0
+}
+#previewBox{
+ display:none;white-space:pre-wrap;background:white;
+ border:1px solid #b8cbbb;border-radius:9px;
+ padding:13px;overflow-wrap:anywhere;margin-top:15px
+}
 .full{grid-column:1/-1}
-@media(max-width:600px){.grid,.location-grid{grid-template-columns:1fr}.actions{grid-template-columns:1fr}.section{padding:11px}}
+@media(max-width:600px){
+ .grid,.location-grid{grid-template-columns:1fr}
+ .actions{grid-template-columns:1fr}
+ .section{padding:11px}
+}
 </style>
 </head>
+
 <body>
 <div class="container">
 
@@ -61,6 +106,7 @@ button{border:0;border-radius:8px;padding:12px 18px;font-family:Tahoma;font-size
 <option>شریک‌آباد</option>
 </select>
 </div>
+
 <div class="field">
 <label>نوع ملکیت</label>
 <select name="نوع ملکیت" required>
@@ -78,6 +124,7 @@ button{border:0;border-radius:8px;padding:12px 18px;font-family:Tahoma;font-size
 
 <section class="section">
 <h3>۲ ـ مشخصات ملکیت در حال معامله</h3>
+
 <div class="grid">
 <div class="field">
 <label>مساحت ملکیت در حال معامله</label>
@@ -102,64 +149,87 @@ button{border:0;border-radius:8px;padding:12px 18px;font-family:Tahoma;font-size
 <div class="field"><label>تعداد اطاق‌ها</label><input name="تعداد اطاق‌ها"></div>
 <div class="field"><label>نمبر آپارتمان</label><input name="نمبر آپارتمان"></div>
 <div class="field"><label>قیمت به افغانی</label><input name="قیمت به افغانی"></div>
-<div class="field full"><label>شرط خاص</label><textarea name="شرط خاص"></textarea></div>
+<div class="field full">
+<label>شرط خاص</label>
+<textarea name="شرط خاص"></textarea>
+</div>
 </div>
 </section>
 
 <section class="section">
 <h3>۳ ـ مشخصات مالک</h3>
+
 <div class="grid">
 <div class="field"><label>اسم و تخلص مالک</label><input name="اسم و تخلص مالک" required></div>
 <div class="field"><label>اسم و تخلص پدر مالک</label><input name="اسم پدر مالک"></div>
 <div class="field"><label>اسم پدرکلان مالک</label><input name="اسم پدرکلان مالک"></div>
 <div class="field"><label>شماره تلفن مالک</label><input name="شماره تلفن مالک" type="tel" required></div>
 </div>
+
 <div id="ownerHome"></div>
 <div id="ownerNow"></div>
-<div class="notice">اسناد ضروری مالک: تصویر پشت و روی تذکره و یک قطعه عکس شخصی مالک را جداگانه به واتساپ دفتر ارسال کنید.</div>
+
+<div class="notice">
+اسناد ضروری مالک: تصویر پشت و روی تذکره و یک قطعه عکس شخصی مالک را جداگانه به واتساپ دفتر ارسال کنید.
+</div>
 </section>
 
 <section class="section">
 <h3>۴ ـ مشخصات شاهد مالک</h3>
+
 <div class="grid">
 <div class="field"><label>اسم و تخلص شاهد مالک</label><input name="اسم و تخلص شاهد مالک"></div>
 <div class="field"><label>اسم و تخلص پدر شاهد مالک</label><input name="اسم پدر شاهد مالک"></div>
 <div class="field"><label>اسم پدرکلان شاهد مالک</label><input name="اسم پدرکلان شاهد مالک"></div>
 <div class="field"><label>شماره تلفن شاهد مالک</label><input name="شماره تلفن شاهد مالک" type="tel"></div>
 </div>
+
 <div id="ownerWitnessHome"></div>
 <div id="ownerWitnessNow"></div>
-<div class="notice">اسناد ضروری شاهد مالک: تصویر پشت و روی تذکره شاهد را جداگانه به واتساپ دفتر ارسال کنید. عکس شخصی شاهد ضرورت نیست.</div>
+
+<div class="notice">
+اسناد ضروری شاهد مالک: تصویر پشت و روی تذکره شاهد را جداگانه به واتساپ دفتر ارسال کنید. عکس شخصی شاهد ضرورت نیست.
+</div>
 </section>
 
 <section class="section">
 <h3>۵ ـ مشخصات مشتری</h3>
+
 <div class="grid">
 <div class="field"><label>اسم و تخلص مشتری</label><input name="اسم و تخلص مشتری" required></div>
 <div class="field"><label>اسم و تخلص پدر مشتری</label><input name="اسم پدر مشتری"></div>
 <div class="field"><label>اسم پدرکلان مشتری</label><input name="اسم پدرکلان مشتری"></div>
 <div class="field"><label>شماره تلفن مشتری</label><input name="شماره تلفن مشتری" type="tel" required></div>
 </div>
+
 <div id="customerHome"></div>
 <div id="customerNow"></div>
-<div class="notice">اسناد ضروری مشتری: تصویر پشت و روی تذکره و یک قطعه عکس شخصی مشتری را جداگانه به واتساپ دفتر ارسال کنید.</div>
+
+<div class="notice">
+اسناد ضروری مشتری: تصویر پشت و روی تذکره و یک قطعه عکس شخصی مشتری را جداگانه به واتساپ دفتر ارسال کنید.
+</div>
 </section>
 
 <section class="section">
 <h3>۶ ـ مشخصات شاهد مشتری</h3>
+
 <div class="grid">
 <div class="field"><label>اسم و تخلص شاهد مشتری</label><input name="اسم و تخلص شاهد مشتری"></div>
 <div class="field"><label>اسم پدر شاهد مشتری</label><input name="اسم پدر شاهد مشتری"></div>
 <div class="field"><label>اسم پدرکلان شاهد مشتری</label><input name="اسم پدرکلان شاهد مشتری"></div>
 <div class="field"><label>شماره تلفن شاهد مشتری</label><input name="شماره تلفن شاهد مشتری" type="tel"></div>
 </div>
+
 <div id="customerWitnessHome"></div>
 <div id="customerWitnessNow"></div>
-<div class="notice">اسناد ضروری شاهد مشتری: تصویر پشت و روی تذکره شاهد را جداگانه به واتساپ دفتر ارسال کنید. عکس شخصی شاهد ضرورت نیست.</div>
+
+<div class="notice">
+اسناد ضروری شاهد مشتری: تصویر پشت و روی تذکره شاهد را جداگانه به واتساپ دفتر ارسال کنید. عکس شخصی شاهد ضرورت نیست.
+</div>
 </section>
 
 <div class="warning">
-توجه بسیار مهم: قباله سابق و فعلی، تصویر پشت و روی تذکره مالک، شاهد مالک، مشتری و شاهد مشتری، همچنان عکس مالک و مشتری باید حتماً به شکل جداگانه به همین شماره واتساپ ارسال گردد. در غیر آن فورم ناقص و باطل می‌باشد.
+توجه بسیار مهم: قباله سابق و فعلی، تصویر پشت و روی تذکره مالک، شاهد مالک، مشتری و شاهد مشتری، همچنان عکس مالک و مشتری باید حتماً به شکل جداگانه به همین واتساپ ارسال گردد. در غیر آن فورم ناقص و باطل می‌باشد.
 </div>
 
 <div class="actions">
@@ -175,6 +245,19 @@ button{border:0;border-radius:8px;padding:12px 18px;font-family:Tahoma;font-size
 </div>
 
 <script>
+const officeHeader = [
+"━━━━━━━━━━━━━━━━━━━━",
+"🏢 ستاره اعتماد املاک",
+"دفتر رهنمای معاملات شکرالله ابراهیم‌خیل",
+"📍 آدرس: کابل، سرک عمومی پغمان، ناحیه ۱۴، قریه برجک",
+"📞 شماره تماس دفتر: ۰۷۹۲۹۲۸۸۹۷",
+"🤝 اعتماد شما، اعتبار ما",
+"━━━━━━━━━━━━━━━━━━━━",
+"",
+"📋 ثبت معاملات ملکیت",
+""
+].join("\n");
+
 const provinces = [
 "کابل","کاپیسا","پروان","پنجشیر","بغلان","بامیان","دایکندی","غزنی",
 "میدان وردک","لوگر","پکتیا","پکتیکا","خوست","ننگرهار","لغمان","کنر",
@@ -228,10 +311,12 @@ const provinceDistricts = {
 
 function makeLocation(id,title){
  const host=document.getElementById(id);
+
  host.innerHTML=`
  <div class="location-box">
  <div class="location-title">${title}</div>
  <div class="location-grid">
+
  <div class="location-part">
  <label>ولایت</label>
  <select name="${title} ـ ولایت" class="province" required>
@@ -239,16 +324,19 @@ function makeLocation(id,title){
  ${provinces.map(p=>`<option value="${p}">${p}</option>`).join("")}
  </select>
  </div>
+
  <div class="location-part">
  <label>ولسوالی یا ناحیه</label>
  <select name="${title} ـ ولسوالی یا ناحیه" class="district" required>
  <option value="">ابتدا ولایت را انتخاب کنید</option>
  </select>
  </div>
+
  <div class="location-part">
  <label>گذر یا قریه</label>
  <input name="${title} ـ گذر یا قریه" placeholder="نام گذر یا قریه را بنویسید">
  </div>
+
  </div>
  </div>`;
 
@@ -258,13 +346,13 @@ function makeLocation(id,title){
  province.addEventListener("change",()=>{
   let items=provinceDistricts[province.value]||[];
 
-  // ناحیه‌های عددی کابل نیز در کنار ولسوالی‌های کابل نمایش داده می‌شوند.
   if(province.value==="کابل"){
    items=[...items,...kabulNahias];
   }
 
-  district.innerHTML='<option value="">انتخاب ولسوالی یا ناحیه</option>'+
-  [...new Set(items)].map(x=>`<option value="${x}">${x}</option>`).join("");
+  district.innerHTML=
+   '<option value="">انتخاب ولسوالی یا ناحیه</option>'+
+   [...new Set(items)].map(x=>`<option value="${x}">${x}</option>`).join("");
  });
 }
 
@@ -282,20 +370,21 @@ const form=document.getElementById("propertyForm");
 const draftKey="setare-etemad-property-draft";
 
 function collectMessage(){
- const lines=[
- "ستاره اعتماد املاک",
- "ثبت معاملات ملکیت",
- "اعتماد شما، اعتبار ما",
- ""
- ];
+ const lines=[officeHeader];
 
  [...form.querySelectorAll("input,select,textarea")].forEach(el=>{
   const value=(el.value||"").trim();
-  if(value)lines.push(el.name+" : "+value);
+  if(value){
+   lines.push(el.name+" : "+value);
+  }
  });
 
  lines.push("");
- lines.push("یادآوری: اسناد و تصاویر ضروری باید جداگانه به همین واتساپ ارسال شود.");
+ lines.push("━━━━━━━━━━━━━━━━━━━━");
+ lines.push("یادآوری مهم:");
+ lines.push("اسناد و تصاویر ضروری باید جداگانه به همین واتساپ ارسال شود.");
+ lines.push("━━━━━━━━━━━━━━━━━━━━");
+
  return lines.join("\n");
 }
 
@@ -308,19 +397,23 @@ function showPreview(){
 
 function saveDraft(){
  const data={};
+
  [...form.querySelectorAll("input,select,textarea")].forEach(el=>{
   data[el.name]=el.value;
  });
+
  localStorage.setItem(draftKey,JSON.stringify(data));
 }
 
 function loadDraft(){
  let data;
+
  try{
   data=JSON.parse(localStorage.getItem(draftKey)||"null");
  }catch(e){
   data=null;
  }
+
  if(!data)return;
 
  [...form.querySelectorAll("select.province")].forEach(el=>{
@@ -339,9 +432,12 @@ function loadDraft(){
 
 function sendWhatsApp(){
  if(!form.reportValidity())return;
+
  saveDraft();
+
  const message=collectMessage();
  const url="https://wa.me/93792928897?text="+encodeURIComponent(message);
+
  window.open(url,"_blank");
 }
 
@@ -360,6 +456,7 @@ function clearDraft(){
 
 form.addEventListener("input",saveDraft);
 form.addEventListener("change",saveDraft);
+
 loadDraft();
 </script>
 </body>
