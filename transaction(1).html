@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{
  margin:0;padding:12px;background:#edf3ee;color:#20382e;
- font-family:Tahoma,Arial,sans-serif;line-height:1.9
+ font-family:Tahoma,Arial,sans-serif;line-height:1.8
 }
 .container{max-width:950px;margin:auto}
 .header{
@@ -53,14 +53,12 @@ textarea{min-height:75px;resize:vertical}
 .bounds{
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px
 }
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.actions{display:block;margin:15px 0}
 button{
- border:0;border-radius:8px;padding:12px 8px;
- font-family:Tahoma;font-weight:bold;font-size:14px;cursor:pointer
+ border:0;border-radius:8px;padding:14px 8px;
+ font-family:Tahoma;font-weight:bold;font-size:16px;cursor:pointer
 }
-.send{background:#145b43;color:white}
-.copy{background:#c69b42;color:#172c20}
-.clear{background:#eee;color:#8b2525;width:100%}
+.send{background:#145b43;color:white;width:100%}
 .warning{
  background:#fff0f0;border:2px solid #d52d2d;color:#9e1717;
  border-radius:10px;padding:13px;margin-top:12px
@@ -69,9 +67,11 @@ button{
 .warning ol{margin:5px 0;padding-right:24px;font-weight:bold}
 .warning .important{font-size:15px;font-weight:bold}
 .preview{
- background:#f6f8f6;border:1px dashed #9aafa0;
- border-radius:9px;padding:12px;white-space:pre-wrap;
- overflow-wrap:anywhere;font-size:13px;min-height:60px
+ background:#f7faf7;border:1px solid #d5e2d8;
+ border-right:4px solid #145b43;border-radius:9px;
+ padding:12px;color:#20382e;font-size:13px;
+ line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;
+ max-height:450px;overflow:auto
 }
 .footer{text-align:center;color:#68776e;font-size:12px;margin:12px 0}
 @media(max-width:520px){
@@ -80,7 +80,7 @@ button{
  .bounds{grid-template-columns:1fr 1fr}
  input,select,textarea{font-size:13px;padding:9px 6px}
  .section{padding:10px}
- .actions{grid-template-columns:1fr}
+ .header h2{font-size:20px}
 }
 </style>
 </head>
@@ -209,7 +209,7 @@ button{
 </select>
 </div>
 <div class="field full"><label>گذر / قریه مالک</label><input name="گذر یا قریه مالک"></div>
-<div class="field full"><label>ولسوالی یا ناحیه دیگر مالک (در صورت نبودن در فهرست)</label><input name="ولسوالی یا ناحیه دیگر مالک"></div>
+<div class="field full"><label>ولسوالی یا ناحیه دیگر مالک</label><input name="ولسوالی یا ناحیه دیگر مالک"></div>
 </div>
 </div>
 
@@ -247,7 +247,7 @@ button{
 </select>
 </div>
 <div class="field full"><label>گذر / قریه مشتری</label><input name="گذر یا قریه مشتری"></div>
-<div class="field full"><label>ولسوالی یا ناحیه دیگر مشتری (در صورت نبودن در فهرست)</label><input name="ولسوالی یا ناحیه دیگر مشتری"></div>
+<div class="field full"><label>ولسوالی یا ناحیه دیگر مشتری</label><input name="ولسوالی یا ناحیه دیگر مشتری"></div>
 </div>
 </div>
 
@@ -268,9 +268,7 @@ button{
 
 <div class="warning">
 <h3>⚠️ اسناد و تصاویر الزامی</h3>
-<p class="important">
-موارد ذیل حتماً باید به‌صورت جداگانه به واتساپ دفتر ارسال گردد:
-</p>
+<p class="important">موارد ذیل حتماً باید به‌صورت جداگانه به واتساپ دفتر ارسال گردد:</p>
 <ol>
 <li>تصویر پشت و روی تذکره الکترونیکی مالک.</li>
 <li>عکس شخصی مالک.</li>
@@ -288,16 +286,15 @@ button{
 </div>
 
 <div class="section">
-<h3>۷ ـ پیش‌نمایش معلومات ثبت‌شده</h3>
-<div id="preview" class="preview">معلومات فورم پس از درج نمایش داده می‌شود.</div>
+<h3>۷ ـ نمایش خلاصه معلومات ثبت‌شده</h3>
+<div id="preview" class="preview">
+پس از درج معلومات، متن نهایی در این بخش نمایش داده می‌شود.
+</div>
 </div>
 
 <div class="actions">
-<button type="button" class="copy" id="copyBtn">کپی متن مرتب‌شده</button>
 <button type="submit" class="send">ارسال معلومات به واتساپ دفتر</button>
 </div>
-
-<button type="button" class="clear" id="clearBtn">پاک کردن تمام معلومات فورم</button>
 
 </form>
 
@@ -331,7 +328,7 @@ const districts = {
 "لغمان":["مهترلام","قرغه‌ای","علی‌نگار","علی‌شنگ","دولت‌شاه","بادپخ"],
 "کنر":["اسعدآباد","خاص‌کنر","مروره","نرنگ","سرکانی","دانگام","شیگل","چوکی"],
 "نورستان":["پارون","کامدیش","برگ‌متال","واما","دوآب","مندول","نورگرام"],
-"بدخشان":["فیض‌آباد","بهارک","جرم","کشُم","اشکاشم","واخان","شهدا","ارغنج‌خواه","کشم"],
+"بدخشان":["فیض‌آباد","بهارک","جرم","کشُم","اشکاشم","واخان","شهدا","ارغنج‌خواه"],
 "تخار":["تالقان","بنگی","چاه‌آب","دشت‌قلعه","فرخار","رستاق","خواجه‌غار","ورسج","ینگی‌قلعه"],
 "کندز":["کندز","علی‌آباد","خان‌آباد","امام‌صاحب","دشت ارچی","چهاردره","قلعه‌زال"],
 "بغلان":["پلخمری","بغلان مرکزی","دوشی","خنجان","اندراب","ده‌صلاح","نهرین","برکه","تاله‌وبرفک"],
@@ -361,7 +358,8 @@ function fillProvinces(){
  document.querySelectorAll(".province").forEach(select=>{
   provinces.forEach(p=>{
    const option=document.createElement("option");
-   option.value=p; option.textContent=p;
+   option.value=p;
+   option.textContent=p;
    select.appendChild(option);
   });
  });
@@ -369,21 +367,26 @@ function fillProvinces(){
 
 function updateDistrict(provinceSelect){
  const target=document.getElementById(provinceSelect.dataset.target);
- if(!target) return;
- const list=districts[provinceSelect.value] || [];
+ if(!target)return;
+ const list=districts[provinceSelect.value]||[];
  target.innerHTML='<option value="">انتخاب ولسوالی / ناحیه</option>';
  list.forEach(d=>{
   const option=document.createElement("option");
-  option.value=d; option.textContent=d;
+  option.value=d;
+  option.textContent=d;
   target.appendChild(option);
  });
  const other=document.createElement("option");
- other.value="سایر"; other.textContent="سایر";
+ other.value="سایر";
+ other.textContent="سایر";
  target.appendChild(other);
 }
 
 document.querySelectorAll(".province").forEach(select=>{
- select.addEventListener("change",()=>updateDistrict(select));
+ select.addEventListener("change",()=>{
+  updateDistrict(select);
+  saveDraft();
+ });
 });
 
 function getMessage(){
@@ -392,7 +395,7 @@ function getMessage(){
  message+="دفتر رهنمای معاملات شکرالله ابراهیم‌خیل\n";
  message+="اعتماد شما، اعتبار ما\n";
  message+="━━━━━━━━━━━━━━━━━━\n";
- message+="📋 معلومات ثبت معامله\n\n";
+ message+="📋 معلومات ثبت معامله\n";
 
  const groups=[
  ["معلومات معامله و ملکیت",[
@@ -423,7 +426,7 @@ function getMessage(){
   message+="\n🔹 "+group[0]+"\n";
   group[1].forEach(key=>{
    const value=(data.get(key)||"").toString().trim();
-   if(value) message+="• "+key+": "+value+"\n";
+   if(value)message+="• "+key+": "+value+"\n";
   });
  });
 
@@ -450,16 +453,19 @@ function refreshPreview(){
 function saveDraft(){
  const values={};
  form.querySelectorAll("input,select,textarea").forEach(el=>{
-  if(el.name) values[el.name]=el.value;
+  if(el.name)values[el.name]=el.value;
  });
- try{localStorage.setItem(draftKey,JSON.stringify(values));}catch(e){}
+ try{
+  localStorage.setItem(draftKey,JSON.stringify(values));
+ }catch(e){}
  refreshPreview();
 }
 
 function loadDraft(){
- let saved;
- try{saved=JSON.parse(localStorage.getItem(draftKey)||"{}");}
- catch(e){saved={};}
+ let saved={};
+ try{
+  saved=JSON.parse(localStorage.getItem(draftKey)||"{}");
+ }catch(e){}
 
  Object.keys(saved).forEach(name=>{
   const el=form.elements.namedItem(name);
@@ -471,7 +477,7 @@ function loadDraft(){
 
  Object.keys(saved).forEach(name=>{
   const el=form.elements.namedItem(name);
-  if(el) el.value=saved[name];
+  if(el)el.value=saved[name];
  });
  refreshPreview();
 }
@@ -479,43 +485,13 @@ function loadDraft(){
 form.addEventListener("input",saveDraft);
 form.addEventListener("change",saveDraft);
 
-document.getElementById("copyBtn").addEventListener("click",async()=>{
- const message=getMessage();
- try{
-  await navigator.clipboard.writeText(message);
-  alert("متن مرتب‌شده کاپی شد.");
- }catch(e){
-  const area=document.createElement("textarea");
-  area.value=message;
-  document.body.appendChild(area);
-  area.select();
-  document.execCommand("copy");
-  area.remove();
-  alert("متن کاپی شد.");
- }
-});
-
 form.addEventListener("submit",function(e){
  e.preventDefault();
- if(!form.reportValidity()) return;
+ if(!form.reportValidity())return;
  saveDraft();
  const message=getMessage();
  const url="https://wa.me/93792928897?text="+encodeURIComponent(message);
  window.location.href=url;
-});
-
-document.getElementById("clearBtn").addEventListener("click",()=>{
- if(!confirm("آیا مطمئن هستید که تمام معلومات پاک شود؟")) return;
- form.reset();
- localStorage.removeItem(draftKey);
- document.querySelectorAll(".province").forEach(select=>{
-  updateDistrict(select);
-  select.value="";
- });
- document.querySelectorAll(".district").forEach(select=>{
-  select.innerHTML='<option value="">ابتدا ولایت را انتخاب کنید</option>';
- });
- refreshPreview();
 });
 
 fillProvinces();
