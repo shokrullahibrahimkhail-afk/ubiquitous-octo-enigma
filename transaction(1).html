@@ -5,436 +5,318 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ثبت معاملات ملکیت | ستاره اعتماد املاک</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;padding:12px;background:#edf3ee;color:#20382e;
- font-family:Tahoma,Arial,sans-serif;line-height:1.8
-}
-.container{max-width:850px;margin:auto}
-.header{
- background:#145b43;color:white;text-align:center;
- padding:18px;border-radius:12px;margin-bottom:14px
-}
-.header h2{margin:0}
-.header p{margin:3px 0;color:#f5dfa7}
-.section{
- background:white;padding:14px;border-radius:11px;
- margin-bottom:14px;border:1px solid #dce7df
-}
-.section h3{
- color:#145b43;border-bottom:2px solid #c69b42;
- padding-bottom:7px;margin-top:0
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px
-}
+body{margin:0;padding:12px;background:#edf3ee;color:#20382e;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+.container{max-width:950px;margin:auto}
+header{background:#145b43;color:white;text-align:center;padding:18px;border-radius:12px;margin-bottom:15px}
+header h2{margin:0;font-size:23px}
+header p{margin:4px 0 0;color:#f1d99c}
+.section{background:white;border:1px solid #d5e2d8;border-radius:12px;padding:15px;margin-bottom:14px}
+.section h3{margin:0 0 13px;color:#145b43;border-bottom:2px solid #c69b42;padding-bottom:7px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .field{min-width:0}
-label{display:block;font-weight:bold;margin-bottom:5px;font-size:14px}
-input,textarea,select{
- width:100%;min-width:0;padding:10px;
- border:1px solid #cbd8ce;border-radius:7px;
- font-family:Tahoma;font-size:14px;background:white
-}
-textarea{min-height:65px;resize:vertical}
-.notice{
- background:#fff5df;border:2px solid #c69b42;
- color:#704c0d;padding:11px;border-radius:8px;
- margin:12px 0;font-weight:bold;font-size:14px
-}
-button{
- width:100%;padding:14px;border:0;border-radius:8px;
- font-family:Tahoma;font-size:16px;font-weight:bold;
- cursor:pointer;margin-top:10px
-}
-.preview-btn{background:#145b43;color:white}
-.send-btn{background:#16834f;color:white}
-.preview{
- white-space:pre-wrap;background:#f4f7f4;
- border:1px solid #dce7df;border-radius:8px;
- padding:12px;line-height:2;overflow-wrap:anywhere
-}
-.small{font-size:12px;color:#52675a}
-.location-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:8px
-}
-.location-grid input:last-child{
- grid-column:1/-1
-}
-@media(max-width:360px){
- .grid,.location-grid{gap:7px}
- input,textarea,select{padding:8px;font-size:12px}
- label{font-size:12px}
-}
+.field label,.location-part label{display:block;font-weight:bold;margin-bottom:4px;font-size:14px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #bdcfc2;border-radius:7px;background:#fff;font-family:Tahoma;font-size:14px;color:#20382e}
+textarea{min-height:75px;resize:vertical}
+.location-box{border:1px solid #d5e2d8;border-radius:9px;padding:10px;margin-top:10px}
+.location-title{font-weight:bold;color:#145b43;margin-bottom:8px}
+.location-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.location-part:last-child{grid-column:1/-1}
+.notice{background:#fff7e5;border:1px solid #e6c77e;padding:10px;border-radius:8px;color:#664b14;font-weight:bold;margin-top:12px}
+.warning{background:#fff0ed;border:2px solid #bd5142;color:#8a2117;padding:13px;border-radius:9px;font-weight:bold;margin:14px 0}
+button{border:0;border-radius:8px;padding:12px 18px;font-family:Tahoma;font-size:15px;font-weight:bold;cursor:pointer}
+.preview{background:#145b43;color:white}
+.whatsapp{background:#16864b;color:white}
+.clear{background:#e8ece9;color:#20382e}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+#previewBox{display:none;white-space:pre-wrap;background:white;border:1px solid #b8cbbb;border-radius:9px;padding:13px;overflow-wrap:anywhere}
+.full{grid-column:1/-1}
+@media(max-width:600px){.grid,.location-grid{grid-template-columns:1fr}.actions{grid-template-columns:1fr}.section{padding:11px}}
 </style>
 </head>
-
 <body>
 <div class="container">
-
-<div class="header">
+<header>
 <h2>ستاره اعتماد املاک</h2>
 <p>دفتر رهنمای معاملات شکرالله ابراهیم‌خیل</p>
 <p>اعتماد شما، اعتبار ما</p>
-</div>
+<strong>ثبت معاملات ملکیت</strong>
+</header>
 
 <form id="propertyForm">
 
-<div class="section">
-<h3>۱. مشخصات عمومی معامله</h3>
+<section class="section">
+<h3>۱ ـ مشخصات عمومی معامله</h3>
 <div class="grid">
 <div class="field">
 <label>نوع معامله</label>
 <select name="نوع معامله" required>
-<option value="">نوع معامله را انتخاب کنید</option>
-<option>خرید</option>
-<option>فروش</option>
-<option>گروی</option>
-<option>کرایه</option>
-<option>شریک‌آباد</option>
+<option value="">انتخاب کنید</option>
+<option>خرید</option><option>فروش</option><option>گروی</option><option>کرایه</option><option>شریک‌آباد</option>
 </select>
 </div>
 <div class="field">
 <label>نوع ملکیت</label>
 <select name="نوع ملکیت" required>
-<option value="">نوع ملکیت را انتخاب کنید</option>
-<option>خانه حویلی</option>
-<option>آپارتمان</option>
-<option>زمین</option>
-<option>دوکان</option>
-<option>سرای</option>
-<option>سایر</option>
+<option value="">انتخاب کنید</option>
+<option>خانه حویلی</option><option>آپارتمان</option><option>زمین</option><option>دوکان</option><option>سرای</option><option>سایر</option>
 </select>
 </div>
 </div>
-</div>
+</section>
 
-<div class="section">
-<h3>۲. مشخصات ملکیت در حال معامله</h3>
+<section class="section">
+<h3>۲ ـ مشخصات ملکیت در حال معامله</h3>
 <div class="grid">
+<div class="field"><label>مساحت ملکیت در حال معامله</label><input name="مساحت ملکیت در حال معامله" required></div>
+<div class="field"><label>مساحت کلی تمام زمین</label><input name="مساحت کلی تمام زمین"></div>
+</div>
+<div id="propertyLocation"></div>
+<div class="grid" style="margin-top:12px">
+<div class="field"><label>سمت شمال</label><input name="سمت شمال"></div>
+<div class="field"><label>سمت جنوب</label><input name="سمت جنوب"></div>
+<div class="field"><label>سمت شرق</label><input name="سمت شرق"></div>
+<div class="field"><label>سمت غرب</label><input name="سمت غرب"></div>
+<div class="field"><label>قسمت بالا مربوط کیست؟</label><input name="قسمت بالا"></div>
+<div class="field"><label>قسمت پایین مربوط کیست؟</label><input name="قسمت پایین"></div>
+<div class="field"><label>منزل چندم</label><input name="منزل چندم"></div>
+<div class="field"><label>تعداد اطاق‌ها</label><input name="تعداد اطاق‌ها"></div>
+<div class="field"><label>نمبر آپارتمان</label><input name="نمبر آپارتمان"></div>
+<div class="field"><label>قیمت به افغانی</label><input name="قیمت به افغانی"></div>
+<div class="field full"><label>شرط خاص</label><textarea name="شرط خاص"></textarea></div>
+</div>
+</section>
 
-<div class="field">
-<label>مساحت ملکیت در حال معامله</label>
-<input name="مساحت ملکیت در حال معامله" required>
-</div>
-<div class="field">
-<label>مساحت کلی تمام زمین</label>
-<input name="مساحت کلی تمام زمین" required>
-</div>
-
-<div class="field" style="grid-column:1/-1">
-<label>موقعیت ملکیت</label>
-<div class="location-grid" data-prefix="موقعیت ملکیت"></div>
-</div>
-
-<div class="field"><label>شمال</label><input name="شمال" required></div>
-<div class="field"><label>جنوب</label><input name="جنوب" required></div>
-<div class="field"><label>شرق</label><input name="شرق" required></div>
-<div class="field"><label>غرب</label><input name="غرب" required></div>
-<div class="field"><label>قسمت بالایی ملکیت مربوط کیست؟</label><input name="قسمت بالایی ملکیت" required></div>
-<div class="field"><label>قسمت پایین ملکیت مربوط کیست؟</label><input name="قسمت پایین ملکیت" required></div>
-<div class="field"><label>منزل چندم</label><input name="منزل چندم" required></div>
-<div class="field"><label>تعداد اطاق‌ها</label><input name="تعداد اطاق‌ها" required></div>
-<div class="field"><label>نمبر آپارتمان</label><input name="نمبر آپارتمان" required></div>
-<div class="field"><label>قیمت به افغانی</label><input name="قیمت به افغانی" required></div>
-
-<div class="field" style="grid-column:1/-1">
-<label>شرط خاص، در صورت موجود بودن</label>
-<textarea name="شرط خاص"></textarea>
-</div>
-</div>
-<div class="notice">
-اسناد ضروری: تصویر قباله سابق و قباله فعلی ملکیت را جداگانه به واتساپ دفتر ارسال کنید.
-</div>
-</div>
-
-<div class="section">
-<h3>۳. مشخصات مالک</h3>
+<section class="section">
+<h3>۳ ـ مشخصات مالک</h3>
 <div class="grid">
 <div class="field"><label>اسم و تخلص مالک</label><input name="اسم و تخلص مالک" required></div>
-<div class="field"><label>اسم و تخلص پدر</label><input name="اسم و تخلص پدر مالک" required></div>
-<div class="field"><label>اسم پدرکلان</label><input name="اسم پدرکلان مالک" required></div>
-<div class="field"><label>شماره تلفن</label><input name="شماره تلفن مالک" required></div>
+<div class="field"><label>اسم و تخلص پدر مالک</label><input name="اسم پدر مالک"></div>
+<div class="field"><label>اسم پدرکلان مالک</label><input name="اسم پدرکلان مالک"></div>
+<div class="field"><label>شماره تلفن مالک</label><input name="شماره تلفن مالک" type="tel" required></div>
+</div>
+<div id="ownerHome"></div>
+<div id="ownerNow"></div>
+<div class="notice">اسناد ضروری مالک: تصویر پشت و روی تذکره و یک قطعه عکس شخصی مالک را جداگانه به واتساپ دفتر ارسال کنید.</div>
+</section>
 
-<div class="field" style="grid-column:1/-1">
-<label>سکونت اصلی مالک</label>
-<div class="location-grid" data-prefix="سکونت اصلی مالک"></div>
-</div>
-<div class="field" style="grid-column:1/-1">
-<label>سکونت فعلی مالک</label>
-<div class="location-grid" data-prefix="سکونت فعلی مالک"></div>
-</div>
-</div>
-<div class="notice">
-تصویر پشت و روی تذکره الکترونیکی و یک قطعه عکس مالک را جداگانه در همین واتساپ ارسال کنید.
-</div>
-</div>
-
-<div class="section">
-<h3>۴. مشخصات یک نفر شاهد مالک</h3>
+<section class="section">
+<h3>۴ ـ مشخصات شاهد مالک</h3>
 <div class="grid">
-<div class="field"><label>اسم و تخلص</label><input name="اسم و تخلص شاهد مالک" required></div>
-<div class="field"><label>اسم و تخلص پدر</label><input name="اسم و تخلص پدر شاهد مالک" required></div>
-<div class="field"><label>اسم پدرکلان</label><input name="اسم پدرکلان شاهد مالک" required></div>
-<div class="field"><label>شماره تلفن شاهد</label><input name="شماره تلفن شاهد مالک" required></div>
+<div class="field"><label>اسم و تخلص شاهد مالک</label><input name="اسم و تخلص شاهد مالک"></div>
+<div class="field"><label>اسم و تخلص پدر شاهد مالک</label><input name="اسم پدر شاهد مالک"></div>
+<div class="field"><label>اسم پدرکلان شاهد مالک</label><input name="اسم پدرکلان شاهد مالک"></div>
+<div class="field"><label>شماره تلفن شاهد مالک</label><input name="شماره تلفن شاهد مالک" type="tel"></div>
+</div>
+<div id="ownerWitnessHome"></div>
+<div id="ownerWitnessNow"></div>
+<div class="notice">اسناد ضروری شاهد مالک: تصویر پشت و روی تذکره شاهد را جداگانه به واتساپ دفتر ارسال کنید. عکس شخصی شاهد ضرورت نیست.</div>
+</section>
 
-<div class="field" style="grid-column:1/-1">
-<label>سکونت اصلی شاهد مالک</label>
-<div class="location-grid" data-prefix="سکونت اصلی شاهد مالک"></div>
-</div>
-<div class="field" style="grid-column:1/-1">
-<label>سکونت فعلی شاهد مالک</label>
-<div class="location-grid" data-prefix="سکونت فعلی شاهد مالک"></div>
-</div>
-</div>
-<div class="notice">
-تصویر پشت و روی تذکره الکترونیکی شاهد مالک را جداگانه در همین واتساپ ارسال کنید. عکس شخصی شاهد ضرورت نیست.
-</div>
-</div>
-
-<div class="section">
-<h3>۵. مشخصات مشتری</h3>
+<section class="section">
+<h3>۵ ـ مشخصات مشتری</h3>
 <div class="grid">
 <div class="field"><label>اسم و تخلص مشتری</label><input name="اسم و تخلص مشتری" required></div>
-<div class="field"><label>اسم و تخلص پدر</label><input name="اسم و تخلص پدر مشتری" required></div>
-<div class="field"><label>اسم پدرکلان</label><input name="اسم پدرکلان مشتری" required></div>
-<div class="field"><label>شماره تلفن</label><input name="شماره تلفن مشتری" required></div>
+<div class="field"><label>اسم و تخلص پدر مشتری</label><input name="اسم پدر مشتری"></div>
+<div class="field"><label>اسم پدرکلان مشتری</label><input name="اسم پدرکلان مشتری"></div>
+<div class="field"><label>شماره تلفن مشتری</label><input name="شماره تلفن مشتری" type="tel" required></div>
+</div>
+<div id="customerHome"></div>
+<div id="customerNow"></div>
+<div class="notice">اسناد ضروری مشتری: تصویر پشت و روی تذکره و یک قطعه عکس شخصی مشتری را جداگانه به واتساپ دفتر ارسال کنید.</div>
+</section>
 
-<div class="field" style="grid-column:1/-1">
-<label>سکونت اصلی مشتری</label>
-<div class="location-grid" data-prefix="سکونت اصلی مشتری"></div>
-</div>
-<div class="field" style="grid-column:1/-1">
-<label>سکونت فعلی مشتری</label>
-<div class="location-grid" data-prefix="سکونت فعلی مشتری"></div>
-</div>
-</div>
-<div class="notice">
-تصویر پشت و روی تذکره الکترونیکی و یک قطعه عکس مشتری را جداگانه در همین واتساپ ارسال کنید.
-</div>
-</div>
-
-<div class="section">
-<h3>۶. مشخصات یک نفر شاهد مشتری</h3>
+<section class="section">
+<h3>۶ ـ مشخصات شاهد مشتری</h3>
 <div class="grid">
-<div class="field"><label>اسم و تخلص</label><input name="اسم و تخلص شاهد مشتری" required></div>
-<div class="field"><label>اسم و تخلص پدر</label><input name="اسم و تخلص پدر شاهد مشتری" required></div>
-<div class="field"><label>اسم پدرکلان</label><input name="اسم پدرکلان شاهد مشتری" required></div>
-<div class="field"><label>شماره تلفن شاهد</label><input name="شماره تلفن شاهد مشتری" required></div>
+<div class="field"><label>اسم و تخلص شاهد مشتری</label><input name="اسم و تخلص شاهد مشتری"></div>
+<div class="field"><label>اسم پدر شاهد مشتری</label><input name="اسم پدر شاهد مشتری"></div>
+<div class="field"><label>اسم پدرکلان شاهد مشتری</label><input name="اسم پدرکلان شاهد مشتری"></div>
+<div class="field"><label>شماره تلفن شاهد مشتری</label><input name="شماره تلفن شاهد مشتری" type="tel"></div>
+</div>
+<div id="customerWitnessHome"></div>
+<div id="customerWitnessNow"></div>
+<div class="notice">اسناد ضروری شاهد مشتری: تصویر پشت و روی تذکره شاهد را جداگانه به واتساپ دفتر ارسال کنید. عکس شخصی شاهد ضرورت نیست.</div>
+</section>
 
-<div class="field" style="grid-column:1/-1">
-<label>سکونت اصلی شاهد مشتری</label>
-<div class="location-grid" data-prefix="سکونت اصلی شاهد مشتری"></div>
-</div>
-<div class="field" style="grid-column:1/-1">
-<label>سکونت فعلی شاهد مشتری</label>
-<div class="location-grid" data-prefix="سکونت فعلی شاهد مشتری"></div>
-</div>
-</div>
-<div class="notice">
-تصویر پشت و روی تذکره الکترونیکی شاهد مشتری را جداگانه در همین واتساپ ارسال کنید. عکس شخصی شاهد ضرورت نیست.
-</div>
+<div class="warning">
+توجه بسیار مهم: قباله سابق و فعلی، تصویر پشت و روی تذکره مالک، شاهد مالک، مشتری و شاهد مشتری، همچنان عکس مالک و مشتری باید حتماً به شکل جداگانه به همین شماره واتساپ ارسال گردد. در غیر آن فورم ناقص و باطل می‌باشد.
 </div>
 
-<div class="section">
-<div class="notice">
-<strong>توجه بسیار مهم:</strong>
-تصویر قباله سابق و فعلی ملکیت، تصویر پشت و روی تذکره مالک، شاهد مالک، مشتری و شاهد مشتری، و عکس شخصی مالک و مشتری باید حتماً جداگانه به همین واتساپ ارسال شوند. در غیر آن فورم ناقص و باطل است.
+<div class="actions">
+<button type="button" class="preview" onclick="showPreview()">مشاهده خلاصه اطلاعات</button>
+<button type="button" class="whatsapp" onclick="sendWhatsApp()">ارسال فورم به واتساپ دفتر</button>
 </div>
-
-<p class="small">
-اطلاعات در سایت ذخیره نمی‌شود. پیش‌نویس اطلاعات فقط در گوشی شما نگهداری می‌شود.
-</p>
-
-<button type="button" class="preview-btn" onclick="showPreview()">
-مشاهده خلاصه اطلاعات
-</button>
-
-<div id="previewArea" style="display:none;margin-top:15px">
-<h3>خلاصه اطلاعات</h3>
-<div id="previewText" class="preview"></div>
-</div>
-
-<button type="button" class="send-btn" onclick="sendWhatsApp()">
-ارسال فورم به واتساپ دفتر
-</button>
-</div>
-
+<button type="button" class="clear" style="width:100%" onclick="clearDraft()">پاک‌کردن پیش‌نویس</button>
 </form>
+
+<div id="previewBox"></div>
 </div>
 
 <script>
-const form=document.getElementById("propertyForm");
-const storageKey="setare_etemad_property_draft";
-
-const provinceDistricts={
-"کابل":["بگرامی","چهارآسیاب","ده سبز","استالف","فرزه","گلدره","کلکان","قره‌باغ","شکردره","میربچه‌کوت","پغمان","موسهی","خاک جبار","سروبی"],
-"کاپیسا":["حصه اول کوهستان","حصه دوم کوهستان","محمود راقی","نجراب","تگاب","اله‌سای"],
-"پروان":["چاریکار","بگرام","جبل‌السراج","سالنگ","شینواری","سرخ پارسا","سیدخیل","غوربند","کوه صافی","شیخ‌علی"],
-"پنجشیر":["عنابه","بازارک","دره","پریان","خنج","رخه","شتل"],
-"وردک":["میدان شهر","بهسود","دایمیرداد","جغتو","جلریز","چک","سیدآباد","نرخ"],
-"لوگر":["پل علم","برکی برک","چرخ","خروار","خوشی","محمدآغه","ازره"],
-"غزنی":["غزنی","آب بند","اجرستان","اندر","جاغوری","خواجه عمری","ده یک","رشیدان","زنخان","قره باغ","مالستان","مقر","ناوه","گیرو","گیلان","واغظ"],
-"پکتیا":["گردیز","احمدآباد","زرمت","جانی‌خیل","سیدکرم","شواک","روحانی بابا","لجه منگل","میرزکه"],
-"پکتیکا":["شرنه","ارگون","برمل","خیرکوت","یوسف‌خیل","متاخان","نکه","گیان","زیروک","سروبی"],
-"خوست":["خوست","اسماعیل‌خیل و مندوزی","باک","تنی","ځاځی میدان","سپیره","قلندر","موسی‌خیل","نادرشاه‌کوت"],
-"ننگرهار":["جلال‌آباد","بهسود","بتی‌کوت","چپرهار","دره نور","دوربابا","رودات","سرخ‌رود","شینوار","کامه","کوت","گوشته","مهمنددره","نازیان","پچیراگام","اچین","حصارک","خوگیانی","لال‌پور"],
-"لغمان":["مهترلام","علینگار","علیشنگ","قرغه‌ای","دولت‌شاه","بادپخ"],
-"کنر":["اسعدآباد","برکنر","چپه‌دره","دانگام","دره‌پیچ","خاص کنر","مروره","نرنگ","نورگل","شیگل","سرکانی","غازی‌آباد"],
-"نورستان":["پارون","برگ‌متال","کامدیش","دوآب","مندول","نورگرام","واما"],
-"بدخشان":["فیض‌آباد","ارغنجخواه","ارگو","بهارک","درایم","اشکاشم","جرم","خاش","خواهان","کشم","کوف‌آب","کران و منجان","مایمی","نسی","شغنان","شهر بزرگ","واخان","وردوج","یاوان","یفتل پایین"],
-"تخار":["تالقان","بهارک","بنگی","چاه‌آب","چال","درقد","دشت‌قلعه","فرخار","خواجه بهاوالدین","خواجه غار","رستاق","ورسج","یَنگی قلعه"],
-"کندز":["کندز","علی‌آباد","امام صاحب","خان‌آباد","قلعه‌زال","چهاردره","دشت ارچی"],
-"بغلان":["پلخمری","اندراب","بغلان مرکزی","بغلان جدید","برکه","ده صلاح","دوشی","فرنگ و غارو","خوست و فرنگ","نهرین","تاله و برفک"],
-"سمنگان":["ایبک","حضرت سلطان","خرم و سارباغ","روی دوآب","دره‌صوف بالا","دره‌صوف پایین","فیروزنخچیر"],
-"بلخ":["مزارشریف","بلخ","دهدادی","چمتال","چهارکنت","کشنده","مارمل","شولگره","شورتپه","زاری","کلدار","خلم","نهرشاهی"],
-"جوزجان":["شبرغان","آقچه","درزاب","فیض‌آباد","خانقاه","خواجه دوکوه","مردیان","منگجک","قرقین","خم‌آب"],
-"فاریاب":["میمنه","المار","اندخوی","بلچراغ","دولت‌آباد","گرزیوان","خواجه سبزپوش","پشتون‌کوت","قرم‌قل","قیصار","شیرین‌تگاب","خرمای ساد"],
-"سرپل":["سرپل","بلخاب","گوسفندی","کوهستانات","سانچارک","سوزمه‌قلعه","صیاد"],
-"غور":["فیروزکوه","دولت‌یار","دولینه","چهارصده","لعل و سرجنگل","پسابند","ساغر","شهرک","تیوره","تولک"],
-"دایکندی":["نیلی","اشترلی","خدیر","کجران","گیزاب","میرامور","سنگ‌تخت و بندر","شهرستان"],
-"بامیان":["بامیان","کهمرد","پنجاب","سیغان","شیبر","ورس","یکاولنگ"],
-"هرات":["هرات","انجیل","گذره","کرخ","کشک","کشک کهنه","غوریان","گلران","ادرسکن","اوبه","پشتون زرغون","شیندند","زنده‌جان","چشت شریف","فارسی","کوه زور","رباط سنگی"],
-"فراه":["فراه","بالابلوک","بکواه","گلستان","خاک سفید","پرچمن","پشت‌رود","قلعه‌کاه","شیب‌کوه","اناردره"],
-"بادغیس":["قلعه‌نو","آب‌کمری","بالامرغاب","جوند","قادس","مقر","دره بوم"],
-"نیمروز":["زرنج","چخانسور","چهاربرجک","کنگ","خاشرود"],
-"هلمند":["لشکرگاه","باغران","گرشک","نادعلی","ناوه","نوزاد","موسی‌قلعه","سنگین","کجکی","مارجه","خانشین","دیشو","ریگ"],
-"قندهار":["قندهار","ارغنداب","ارغستان","دامان","دند","غورک","خاکریز","میوند","پنجوایی","شاه‌ولی‌کوت","شورابک","سپین‌بولدک","ژیری","معروف","ریگستان","تخت‌پل"],
-"زابل":["قلات","ارغنداب","دایچوپان","میزان","نوبهار","شاه‌جوی","شملزی","شینکی","ترنک و جلدک"],
-"ارزگان":["ترینکوت","چوره","دهراوود","خاص ارزگان","شهید حساس","گیزاب"]
-};
-
-const provinces=[
-"کابل","کاپیسا","پروان","پنجشیر","وردک","لوگر","غزنی","پکتیا",
-"پکتیکا","خوست","ننگرهار","لغمان","کنر","نورستان","بدخشان",
-"تخار","کندز","بغلان","سمنگان","بلخ","جوزجان","فاریاب","سرپل",
-"غور","دایکندی","بامیان","هرات","فراه","بادغیس","نیمروز",
-"هلمند","قندهار","زابل","ارزگان"
+const provinces = [
+"کابل","کاپیسا","پروان","پنجشیر","بغلان","بامیان","دایکندی","غزنی",
+"میدان وردک","لوگر","پکتیا","پکتیکا","خوست","ننگرهار","لغمان","کنر",
+"نورستان","بدخشان","تخار","کندز","سمنگان","بلخ","جوزجان","فاریاب",
+"سرپل","غور","هرات","فراه","نیمروز","هلمند","قندهار","زابل","ارزگان","بادغیس"
 ];
 
-function makeOption(value,text){
- const option=document.createElement("option");
- option.value=value;
- option.textContent=text;
- return option;
-}
+const kabulNahias = [
+"ناحیه اول","ناحیه دوم","ناحیه سوم","ناحیه چهارم","ناحیه پنجم","ناحیه ششم",
+"ناحیه هفتم","ناحیه هشتم","ناحیه نهم","ناحیه دهم","ناحیه یازدهم",
+"ناحیه دوازدهم","ناحیه سیزدهم","ناحیه چهاردهم","ناحیه پانزدهم",
+"ناحیه شانزدهم","ناحیه هفدهم","ناحیه هجدهم","ناحیه نوزدهم",
+"ناحیه بیستم","ناحیه بیست‌ویکم","ناحیه بیست‌ودوم"
+];
 
-function setupLocation(box){
- const prefix=box.dataset.prefix;
+const provinceDistricts = {
+"کابل":["بگرامی","چهارآسیاب","ده سبز","استالف","فرزه","گلدره","کلکان","قره‌باغ","شکردره","میربچه‌کوت","پغمان","موسهی","خاک جبار","سروبی",...kabulNahias],
+"کاپیسا":["حصه اول کوهستان","حصه دوم کوهستان","کوه‌بند","محمود راقی","نجراب","تگاب","اله‌سای"],
+"پروان":["چاریکار","بگرام","جبل‌السراج","سالنگ","شینواری","سیاه‌گرد","سرخ پارسا","شیخ‌علی","غوربند"],
+"پنجشیر":["عنابه","بازارک","پریان","دره","حصه اول","خنج","رخـه","شتل"],
+"بغلان":["پلخمری","بغلان مرکزی","دوشی","ده‌صلاح","اندراب","خوست و فرنگ","خنجان","نهرین","برکه","تاله و برفک","فرنگ و غارو"],
+"بامیان":["بامیان","کهمرد","سیغان","شیبر","یکاولنگ اول","یکاولنگ دوم","پنجاب","ورس"],
+"دایکندی":["نیلی","اشترلی","بندر","خدیر","کجران","گیزاب","میرامور","سنگ‌تخت و بندر","شهرستان"],
+"غزنی":["غزنی","آب‌بند","اجرستان","اندر","ده‌یک","جاغوری","جغتو","خواجه عمری","گیلان","مالستان","ناوه","ناور","قره‌باغ","رشیدان","زنخان","واغظ"],
+"میدان وردک":["میدان‌شهر","بهسود اول","بهسود دوم","دایمیرداد","جغتو","جلریز","چک","سیدآباد","نرخ"],
+"لوگر":["پل علم","ازره","برکی برک","چرخ","خروار","خوشی","محمدآغه"],
+"پکتیا":["گردیز","احمدآباد","جانی‌خیل","زرمت","سیدکرم","شواک","ځاځي آریوب","لجه منگل","روحانی بابا","وزی ځدراڼ"],
+"پکتیکا":["شرنه","برمل","اورگون","زیروک","سروبی","گیان","متاخان","یوسف‌خیل","یحيی‌خیل","وازه‌خواه"],
+"خوست":["خوست","باک","تنی","جاجی میدان","اسماعیل‌خیل و مندوزی","قلندر","موسی‌خیل","نادرشاه‌کوت","صبری","شمل","سپیره"],
+"ننگرهار":["جلال‌آباد","اچین","بتی‌کوت","بهسود","چپرهار","دره نور","دوربابا","ده‌بالا","خوگیانی","رودات","سرخ‌رود","شینوار","غنی‌خیل","کامه","کوزکنر","لال‌پور","مهمنددره","نازیان","پچیر و آگام","حصارک"],
+"لغمان":["مهترلام","علینگار","علیشنگ","دولت‌شاه","قرغه‌ای"],
+"کنر":["اسعدآباد","برکنر","چپه‌دره","دانگام","خاص کنر","دره‌پیچ","سرکانی","شیگل و شلتن","مروره","نرنگ","نورگل","وته‌پور"],
+"نورستان":["پارون","برگ‌متال","دوآب","کامدیش","مندول","نورگرام","واما"],
+"بدخشان":["فیض‌آباد","ارغنجخواه","ارگو","بهارک","درایم","درواز","درواز بالا","اشکاشم","جرم","خاش","خواهان","کشم","کوهستان","کوف‌آب","مایمی","نسی","راغستان","شهری بزرگ","شغنان","شکی","شیوه","وردوج","یاوان","یمگان"],
+"تخار":["تالقان","بنگی","چاه‌آب","چال","درقد","دشت‌قلعه","فرخار","خواجه بهاوالدین","خواجه غار","نمک‌آب","رستاق","ورسج","ینگی‌قلعه"],
+"کندز":["کندز","علی‌آباد","امام صاحب","خان‌آباد","قلعه‌زال","چهاردره","دشت ارچی"],
+"سمنگان":["ایبک","حضرت سلطان","خرم و سارباغ","روی دوآب","دره صوف بالا","دره صوف پایین","فیروزنخچیر"],
+"بلخ":["مزارشریف","بلخ","چمتال","چارکنت","دولت‌آباد","دهدادی","کلدار","خلم","مارمل","نهرشاهی","شولگره","شورتپه","زاری"],
+"جوزجان":["شبرغان","آقچه","درزاب","فیض‌آباد","خم‌آب","خانقاه","خواجه دوکوه","مردیان","منگجک","قرقین"],
+"فاریاب":["میمنه","المار","اندخوی","بلچراغ","دولت‌آباد","گرزیوان","خواجه سبزپوش","پشتون‌کوت","قرمقول","قیصار","شیرین‌تگاب"],
+"سرپل":["سرپل","بلخاب","گوسفندی","کوهستانات","سانچارک","سوزمه‌قلعه","صیاد"],
+"غور":["فیروزکوه","چهارصده","دولینه","دولت‌یار","لعل و سرجنگل","پسابند","ساغر","شهرک","تیوره","تولک"],
+"هرات":["هرات","انجیل","ادرسکن","اوبه","پشتون زرغون","چشت شریف","زنده‌جان","غوریان","فراه","کرخ","کوهسان","کشک","کشک کهنه","گلران","گذره"],
+"فراه":["فراه","بالابلوک","بکواه","پرچمن","پشت‌رود","خاک سفید","شیب‌کوه","قلعه کاه","لاش و جوین","اناردره"],
+"نیمروز":["زرنج","چهاربرجک","چخانسور","کنگ","خاشرود"],
+"هلمند":["لشکرگاه","باغران","گرشک","دیشو","نادعلی","نهرسراج","نوزاد","موسی‌قلعه","واشیر","سنگین","کجکی","خانشین","مارجه"],
+"قندهار":["قندهار","ارغنداب","ارغستان","دامان","غورک","خاکریز","معروف","میوند","پنجوایی","ریگ","شاه‌ولی‌کوت","شورابک","سپین‌بولدک","ژیری"],
+"زابل":["قلات","ارغنداب","دایچوپان","میزان","نوبهار","شاه‌جوی","شمل‌زی","ترنک و جلدک","اتغر","کاکر"],
+"ارزگان":["ترینکوت","چوره","دهراوود","خاص ارزگان","شهید حساس","گیزاب"],
+"بادغیس":["قلعه نو","آب‌کمری","بالامرغاب","جوند","قادس","مقر","دره بوم"]
+};
 
- const province=document.createElement("select");
- province.name=prefix+" ولایت";
- province.required=true;
- province.appendChild(makeOption("","ولایت را انتخاب کنید"));
- provinces.forEach(p=>province.appendChild(makeOption(p,p)));
-
- const district=document.createElement("select");
- district.name=prefix+" ولسوالی یا ناحیه";
- district.required=true;
- district.appendChild(makeOption("","ابتدا ولایت را انتخاب کنید"));
-
- const village=document.createElement("input");
- village.name=prefix+" گذر یا قریه";
- village.placeholder="گذر یا قریه";
- village.required=true;
-
- box.appendChild(province);
- box.appendChild(district);
- box.appendChild(village);
-
+function makeLocation(id,title){
+ const host=document.getElementById(id);
+ host.innerHTML=`
+ <div class="location-box">
+ <div class="location-title">${title}</div>
+ <div class="location-grid">
+ <div class="location-part">
+ <label>ولایت</label>
+ <select name="${title} ـ ولایت" class="province" required>
+ <option value="">انتخاب ولایت</option>
+ ${provinces.map(p=>`<option>${p}</option>`).join("")}
+ </select>
+ </div>
+ <div class="location-part">
+ <label>ولسوالی یا ناحیه</label>
+ <select name="${title} ـ ولسوالی یا ناحیه" class="district" required>
+ <option value="">ابتدا ولایت را انتخاب کنید</option>
+ </select>
+ </div>
+ <div class="location-part">
+ <label>گذر یا قریه</label>
+ <input name="${title} ـ گذر یا قریه" placeholder="نام گذر یا قریه را بنویسید">
+ </div>
+ </div>
+ </div>`;
+ const province=host.querySelector(".province");
+ const district=host.querySelector(".district");
  province.addEventListener("change",()=>{
-  district.innerHTML="";
-  district.appendChild(makeOption("","ولسوالی یا ناحیه را انتخاب کنید"));
-  const list=provinceDistricts[province.value]||[];
-  list.forEach(name=>district.appendChild(makeOption(name,name)));
-  district.appendChild(makeOption("سایر","سایر"));
-  saveDraft();
+  const items=provinceDistricts[province.value]||[];
+  district.innerHTML='<option value="">انتخاب ولسوالی یا ناحیه</option>'+
+  [...new Set(items)].map(x=>`<option>${x}</option>`).join("");
  });
 }
 
-document.querySelectorAll(".location-grid").forEach(setupLocation);
+makeLocation("propertyLocation","موقعیت ملکیت در حال معامله");
+makeLocation("ownerHome","سکونت اصلی مالک");
+makeLocation("ownerNow","سکونت فعلی مالک");
+makeLocation("ownerWitnessHome","سکونت اصلی شاهد مالک");
+makeLocation("ownerWitnessNow","سکونت فعلی شاهد مالک");
+makeLocation("customerHome","سکونت اصلی مشتری");
+makeLocation("customerNow","سکونت فعلی مشتری");
+makeLocation("customerWitnessHome","سکونت اصلی شاهد مشتری");
+makeLocation("customerWitnessNow","سکونت فعلی شاهد مشتری");
 
-function getMessage(){
- let message="ستاره اعتماد املاک\nاعتماد شما، اعتبار ما\n\n";
+const form=document.getElementById("propertyForm");
 
- document.querySelectorAll("#propertyForm .section").forEach(section=>{
-  const heading=section.querySelector("h3");
-  if(!heading)return;
-
-  message+="--- "+heading.textContent+" ---\n";
-
-  section.querySelectorAll("input,select,textarea").forEach(field=>{
-   if(!field.name)return;
-   const label=field.closest(".field")?.querySelector("label");
-   const title=label?label.textContent:field.name;
-   message+=title+": "+(field.value||"ذکر نشده")+"\n";
-  });
-  message+="\n";
+function collectMessage(){
+ const lines=["ستاره اعتماد املاک","ثبت معاملات ملکیت","اعتماد شما، اعتبار ما",""];
+ const elements=[...form.querySelectorAll("input,select,textarea")];
+ elements.forEach(el=>{
+  const label=el.name;
+  const value=(el.value||"").trim();
+  if(value) lines.push(label+" : "+value);
  });
+ lines.push("","یادآوری: اسناد و تصاویر ضروری باید جداگانه به همین واتساپ ارسال شود.");
+ return lines.join("\n");
+}
 
- message+="اسناد و تصاویر ضروری:\n";
- message+="تصویر قباله سابق و فعلی ملکیت\n";
- message+="تصویر پشت و روی تذکره و یک قطعه عکس مالک\n";
- message+="تصویر پشت و روی تذکره شاهد مالک\n";
- message+="تصویر پشت و روی تذکره و یک قطعه عکس مشتری\n";
- message+="تصویر پشت و روی تذکره شاهد مشتری\n";
- return message;
+function showPreview(){
+ const box=document.getElementById("previewBox");
+ box.style.display="block";
+ box.textContent=collectMessage();
+ box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function sendWhatsApp(){
+ if(!form.reportValidity()) return;
+ localStorage.setItem("setareEt emadDraft",JSON.stringify(Object.fromEntries(new FormData(form))));
+ const message=collectMessage();
+ const url="https://wa.me/93792928897?text="+encodeURIComponent(message);
+ window.open(url,"_blank");
 }
 
 function saveDraft(){
  const data={};
- new FormData(form).forEach((value,key)=>data[key]=value);
- try{
-  localStorage.setItem(storageKey,JSON.stringify(data));
- }catch(e){}
+ [...form.querySelectorAll("input,select,textarea")].forEach(el=>data[el.name]=el.value);
+ localStorage.setItem("setareEt emadDraft",JSON.stringify(data));
 }
 
 function loadDraft(){
- try{
-  const data=JSON.parse(localStorage.getItem(storageKey)||"{}");
+ let data;
+ try{data=JSON.parse(localStorage.getItem("setareEt emadDraft")||"null")}catch(e){}
+ if(!data)return;
+ [...form.querySelectorAll("input,select,textarea")].forEach(el=>{
+  if(el.tagName==="SELECT" && el.classList.contains("province")){
+   const value=data[el.name];
+   if(value){el.value=value;el.dispatchEvent(new Event("change"));}
+  }
+ });
+ [...form.querySelectorAll("input,select,textarea")].forEach(el=>{
+  if(el.tagName==="SELECT" && el.classList.contains("district")) return;
+  if(data[el.name]!==undefined)el.value=data[el.name];
+ });
+ [...form.querySelectorAll("select.district")].forEach(el=>{
+  if(data[el.name]!==undefined)el.value=data[el.name];
+ });
+}
 
-  Object.keys(data).forEach(key=>{
-   const field=form.elements.namedItem(key);
-   if(!field)return;
-
-   if(field.tagName==="SELECT" && key.endsWith("ولسوالی یا ناحیه")){
-    const provinceKey=key.replace("ولسوالی یا ناحیه","ولایت");
-    const province=form.elements.namedItem(provinceKey);
-    if(province){
-     province.value=data[provinceKey]||"";
-     province.dispatchEvent(new Event("change"));
-    }
-   }
-   field.value=data[key];
-  });
- }catch(e){}
+function clearDraft(){
+ if(confirm("آیا پیش‌نویس ذخیره‌شده پاک شود؟")){
+  localStorage.removeItem("setareEt emadDraft");
+  form.reset();
+  [...form.querySelectorAll("select.district")].forEach(el=>el.innerHTML='<option value="">ابتدا ولایت را انتخاب کنید</option>');
+  document.getElementById("previewBox").style.display="none";
+ }
 }
 
 form.addEventListener("input",saveDraft);
 form.addEventListener("change",saveDraft);
 loadDraft();
-
-function showPreview(){
- if(!form.reportValidity())return;
- saveDraft();
- document.getElementById("previewText").textContent=getMessage();
- document.getElementById("previewArea").style.display="block";
- document.getElementById("previewArea").scrollIntoView({behavior:"smooth"});
-}
-
-function sendWhatsApp(){
- if(!form.reportValidity())return;
- saveDraft();
- const message=getMessage();
- const url="https://wa.me/93792928897?text="+encodeURIComponent(message);
- window.open(url,"_blank");
-}
 </script>
-
 </body>
 </html>
