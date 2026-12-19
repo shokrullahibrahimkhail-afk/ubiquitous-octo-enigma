@@ -1,49 +1,373 @@
-function findDistrictField(province) {
-  let parent = province.parentElement;
 
-  while (parent && parent !== document.body) {
-    const provinces = parent.querySelectorAll(".province");
-    const districts = parent.querySelectorAll(".district");
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثبت معاملات ملکیت | ستاره اعتماد املاک</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:#edf3ee;color:#20382e;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.container{max-width:850px;margin:auto}
+.header{background:#145b43;color:white;text-align:center;padding:18px;border-radius:12px;margin-bottom:14px}
+.header h2{margin:0}
+.header p{margin:3px 0;color:#f5dfa7}
+.section{background:white;padding:14px;border-radius:11px;margin-bottom:14px;border:1px solid #dce7df}
+.section h3{color:#145b43;border-bottom:2px solid #c69b42;padding-bottom:7px;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0}
+label{display:block;font-weight:bold;margin-bottom:5px;font-size:14px}
+input,select,textarea{width:100%;min-width:0;padding:10px;border:1px solid #cbd8ce;border-radius:7px;font-family:Tahoma;font-size:14px;background:white;color:#20382e}
+textarea{min-height:65px;resize:vertical}
+.notice{background:#fff5df;border:2px solid #c69b42;color:#704c0d;padding:11px;border-radius:8px;margin:12px 0;font-weight:bold;font-size:14px}
+button{width:100%;padding:14px;border:0;border-radius:8px;font-family:Tahoma;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+.preview-btn{background:#145b43;color:white}
+.send-btn{background:#16834f;color:white}
+.preview{white-space:pre-wrap;background:#f4f7f4;border:1px solid #dce7df;border-radius:8px;padding:12px;line-height:2;overflow-wrap:anywhere}
+.small{font-size:12px;color:#52675a}
+.full{grid-column:1/-1}
+@media(max-width:360px){
+.grid{gap:7px}
+input,select,textarea{padding:8px;font-size:12px}
+label{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="container">
 
-    if (provinces.length === 1 && districts.length === 1) {
-      return districts[0];
-    }
+<div class="header">
+<h2>ستاره اعتماد املاک</h2>
+<p>دفتر رهنمای معاملات شکرالله ابراهیم‌خیل</p>
+<p>اعتماد شما، اعتبار ما</p>
+</div>
 
-    parent = parent.parentElement;
-  }
+<form id="propertyForm">
 
-  return null;
+<div class="section">
+<h3>۱. مشخصات عمومی معامله</h3>
+<div class="grid">
+<div class="field">
+<label>نوع معامله</label>
+<select name="نوع معامله" required>
+<option value="">انتخاب کنید</option>
+<option>خرید</option>
+<option>فروش</option>
+<option>گروی</option>
+<option>کرایه</option>
+<option>شریک‌آباد</option>
+</select>
+</div>
+<div class="field">
+<label>نوع ملکیت</label>
+<select name="نوع ملکیت" required>
+<option value="">انتخاب کنید</option>
+<option>خانه حویلی</option>
+<option>آپارتمان</option>
+<option>زمین</option>
+<option>دوکان</option>
+<option>سرای</option>
+<option>سایر</option>
+</select>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h3>۲. مشخصات ملکیت در حال معامله</h3>
+<div class="grid">
+
+<div class="field"><label>مساحت ملکیت در حال معامله</label><input name="مساحت ملکیت در حال معامله" required></div>
+<div class="field"><label>مساحت کلی تمام زمین</label><input name="مساحت کلی تمام زمین" required></div>
+
+<div class="field"><label>ولایت ملکیت</label><select name="ولایت ملکیت" class="province" required><option value="">ولایت را انتخاب کنید</option></select></div>
+<div class="field"><label>ولسوالی یا ناحیه ملکیت</label><select name="ولسوالی یا ناحیه ملکیت" class="district" required><option value="">ابتدا ولایت را انتخاب کنید</option></select></div>
+<div class="field full"><label>گذر یا قریه ملکیت</label><input name="گذر یا قریه ملکیت" required></div>
+
+<div class="field"><label>شمال</label><input name="شمال" required></div>
+<div class="field"><label>جنوب</label><input name="جنوب" required></div>
+<div class="field"><label>شرق</label><input name="شرق" required></div>
+<div class="field"><label>غرب</label><input name="غرب" required></div>
+
+<div class="field"><label>قسمت بالایی ملکیت مربوط کیست؟</label><input name="قسمت بالایی ملکیت" required></div>
+<div class="field"><label>قسمت پایینی ملکیت مربوط کیست؟</label><input name="قسمت پایینی ملکیت" required></div>
+
+<div class="field"><label>منزل چندم</label><input name="منزل چندم" required></div>
+<div class="field"><label>تعداد اطاق‌ها</label><input name="تعداد اطاق‌ها" required></div>
+<div class="field"><label>نمبر آپارتمان</label><input name="نمبر آپارتمان" required></div>
+<div class="field"><label>قیمت به افغانی</label><input name="قیمت به افغانی" required></div>
+
+<div class="field full">
+<label>اسناد قباله سابق و فعلی</label>
+<input name="اسناد قباله سابق و فعلی" placeholder="تصویر قباله سابق و فعلی جداگانه ارسال شود">
+</div>
+<div class="field full">
+<label>شرط خاص، در صورت موجود بودن</label>
+<textarea name="شرط خاص"></textarea>
+</div>
+</div>
+<div class="notice">
+اسناد ضروری: تصویر قباله سابق و قباله فعلی ملکیت را جداگانه به واتساپ دفتر ارسال کنید.
+</div>
+</div>
+
+<div class="section">
+<h3>۳. مشخصات مالک</h3>
+<div class="grid">
+<div class="field"><label>اسم و تخلص مالک</label><input name="اسم و تخلص مالک" required></div>
+<div class="field"><label>اسم و تخلص پدر</label><input name="اسم و تخلص پدر مالک" required></div>
+<div class="field"><label>اسم پدرکلان</label><input name="اسم پدرکلان مالک" required></div>
+<div class="field"><label>شماره تلفن</label><input name="شماره تلفن مالک" type="tel" required></div>
+
+<div class="field"><label>سکونت اصلی - ولایت</label><select name="ولایت اصلی مالک" class="province" required><option value="">ولایت را انتخاب کنید</option></select></div>
+<div class="field"><label>سکونت اصلی - ولسوالی یا ناحیه</label><select name="ولسوالی اصلی مالک" class="district" required><option value="">ابتدا ولایت را انتخاب کنید</option></select></div>
+<div class="field full"><label>سکونت اصلی - گذر یا قریه</label><input name="گذر اصلی مالک" required></div>
+
+<div class="field"><label>سکونت فعلی - ولایت</label><select name="ولایت فعلی مالک" class="province" required><option value="">ولایت را انتخاب کنید</option></select></div>
+<div class="field"><label>سکونت فعلی - ولسوالی یا ناحیه</label><select name="ولسوالی فعلی مالک" class="district" required><option value="">ابتدا ولایت را انتخاب کنید</option></select></div>
+<div class="field full"><label>سکونت فعلی - گذر یا قریه</label><input name="گذر فعلی مالک" required></div>
+</div>
+<div class="notice">تصویر پشت و روی تذکره الکترونیکی و یک قطعه عکس مالک را جداگانه در همین واتساپ ارسال کنید.</div>
+</div>
+
+<div class="section">
+<h3>۴. مشخصات یک نفر شاهد مالک</h3>
+<div class="grid">
+<div class="field"><label>اسم و تخلص</label><input name="اسم و تخلص شاهد مالک" required></div>
+<div class="field"><label>اسم و تخلص پدر</label><input name="اسم و تخلص پدر شاهد مالک" required></div>
+<div class="field"><label>اسم پدرکلان</label><input name="اسم پدرکلان شاهد مالک" required></div>
+<div class="field"><label>شماره تلفن شاهد</label><input name="شماره تلفن شاهد مالک" type="tel" required></div>
+
+<div class="field"><label>سکونت اصلی - ولایت</label><select name="ولایت اصلی شاهد مالک" class="province" required><option value="">ولایت را انتخاب کنید</option></select></div>
+<div class="field"><label>سکونت اصلی - ولسوالی یا ناحیه</label><select name="ولسوالی اصلی شاهد مالک" class="district" required><option value="">ابتدا ولایت را انتخاب کنید</option></select></div>
+<div class="field full"><label>سکونت اصلی - گذر یا قریه</label><input name="گذر اصلی شاهد مالک" required></div>
+
+<div class="field"><label>سکونت فعلی - ولایت</label><select name="ولایت فعلی شاهد مالک" class="province" required><option value="">ولایت را انتخاب کنید</option></select></div>
+<div class="field"><label>سکونت فعلی - ولسوالی یا ناحیه</label><select name="ولسوالی فعلی شاهد مالک" class="district" required><option value="">ابتدا ولایت را انتخاب کنید</option></select></div>
+<div class="field full"><label>سکونت فعلی - گذر یا قریه</label><input name="گذر فعلی شاهد مالک" required></div>
+</div>
+<div class="notice">تصویر پشت و روی تذکره الکترونیکی شاهد مالک را جداگانه در همین واتساپ ارسال کنید. عکس شخصی شاهد ضرورت نیست.</div>
+</div>
+
+<div class="section">
+<h3>۵. مشخصات مشتری</h3>
+<div class="grid">
+<div class="field"><label>اسم و تخلص مشتری</label><input name="اسم و تخلص مشتری" required></div>
+<div class="field"><label>اسم و تخلص پدر</label><input name="اسم و تخلص پدر مشتری" required></div>
+<div class="field"><label>اسم پدرکلان</label><input name="اسم پدرکلان مشتری" required></div>
+<div class="field"><label>شماره تلفن</label><input name="شماره تلفن مشتری" type="tel" required></div>
+
+<div class="field"><label>سکونت اصلی - ولایت</label><select name="ولایت اصلی مشتری" class="province" required><option value="">ولایت را انتخاب کنید</option></select></div>
+<div class="field"><label>سکونت اصلی - ولسوالی یا ناحیه</label><select name="ولسوالی اصلی مشتری" class="district" required><option value="">ابتدا ولایت را انتخاب کنید</option></select></div>
+<div class="field full"><label>سکونت اصلی - گذر یا قریه</label><input name="گذر اصلی مشتری" required></div>
+
+<div class="field"><label>سکونت فعلی - ولایت</label><select name="ولایت فعلی مشتری" class="province" required><option value="">ولایت را انتخاب کنید</option></select></div>
+<div class="field"><label>سکونت فعلی - ولسوالی یا ناحیه</label><select name="ولسوالی فعلی مشتری" class="district" required><option value="">ابتدا ولایت را انتخاب کنید</option></select></div>
+<div class="field full"><label>سکونت فعلی - گذر یا قریه</label><input name="گذر فعلی مشتری" required></div>
+</div>
+<div class="notice">تصویر پشت و روی تذکره الکترونیکی و یک قطعه عکس مشتری را جداگانه در همین واتساپ ارسال کنید.</div>
+</div>
+
+<div class="section">
+<h3>۶. مشخصات یک نفر شاهد مشتری</h3>
+<div class="grid">
+<div class="field"><label>اسم و تخلص</label><input name="اسم و تخلص شاهد مشتری" required></div>
+<div class="field"><label>اسم و تخلص پدر</label><input name="اسم و تخلص پدر شاهد مشتری" required></div>
+<div class="field"><label>اسم پدرکلان</label><input name="اسم پدرکلان شاهد مشتری" required></div>
+<div class="field"><label>شماره تلفن شاهد</label><input name="شماره تلفن شاهد مشتری" type="tel" required></div>
+
+<div class="field"><label>سکونت اصلی - ولایت</label><select name="ولایت اصلی شاهد مشتری" class="province" required><option value="">ولایت را انتخاب کنید</option></select></div>
+<div class="field"><label>سکونت اصلی - ولسوالی یا ناحیه</label><select name="ولسوالی اصلی شاهد مشتری" class="district" required><option value="">ابتدا ولایت را انتخاب کنید</option></select></div>
+<div class="field full"><label>سکونت اصلی - گذر یا قریه</label><input name="گذر اصلی شاهد مشتری" required></div>
+
+<div class="field"><label>سکونت فعلی - ولایت</label><select name="ولایت فعلی شاهد مشتری" class="province" required><option value="">ولایت را انتخاب کنید</option></select></div>
+<div class="field"><label>سکونت فعلی - ولسوالی یا ناحیه</label><select name="ولسوالی فعلی شاهد مشتری" class="district" required><option value="">ابتدا ولایت را انتخاب کنید</option></select></div>
+<div class="field full"><label>سکونت فعلی - گذر یا قریه</label><input name="گذر فعلی شاهد مشتری" required></div>
+</div>
+<div class="notice">تصویر پشت و روی تذکره الکترونیکی شاهد مشتری را جداگانه در همین واتساپ ارسال کنید. عکس شخصی شاهد ضرورت نیست.</div>
+</div>
+
+<div class="section">
+<div class="notice">
+<strong>توجه بسیار مهم:</strong><br>
+تصویر قباله سابق و فعلی ملکیت، تصویر پشت و روی تذکره مالک، شاهد مالک، مشتری و شاهد مشتری، و عکس شخصی مالک و مشتری باید حتماً جداگانه به همین واتساپ ارسال شوند. در غیر آن فورم ناقص و باطل است.
+</div>
+
+<p class="small">اطلاعات در سایت ذخیره نمی‌شود. پیش‌نویس اطلاعات فقط در گوشی شما نگهداری می‌شود.</p>
+
+<button type="button" class="preview-btn" onclick="showPreview()">مشاهده خلاصه اطلاعات</button>
+
+<div id="previewArea" style="display:none;margin-top:15px">
+<h3>خلاصه اطلاعات</h3>
+<div id="previewText" class="preview"></div>
+</div>
+
+<button type="button" class="send-btn" onclick="sendWhatsApp()">ارسال فورم به واتساپ دفتر</button>
+</div>
+
+</form>
+</div>
+
+<script>
+const form=document.getElementById("propertyForm");
+const storageKey="setare_etemad_property_draft";
+
+const provinces=[
+"کابل","کاپیسا","پروان","پنجشیر","وردک","لوگر","غزنی",
+"پکتیا","پکتیکا","خوست","ننگرهار","لغمان","کنر","نورستان",
+"بدخشان","تخار","کندز","بغلان","سمنگان","بلخ","جوزجان",
+"فاریاب","سرپل","غور","دایکندی","بامیان","هرات","فراه",
+"بادغیس","نیمروز","هلمند","قندهار","زابل","ارزگان"
+];
+
+const aliases={
+"وردک":"میدان وردک",
+"ارزگان":"اورزگان"
+};
+
+function normalize(value){
+return (value||"").replace(/\s+/g,"").replace(/ي/g,"ی").replace(/ك/g,"ک").trim();
 }
 
-document.querySelectorAll(".province").forEach(province => {
-  const district = findDistrictField(province);
-
-  if (!district) return;
-
-  function updateDistricts() {
-    district.innerHTML =
-      '<option value="">ولسوالی یا ناحیه را انتخاب کنید</option>';
-
-    const list = provinceDistricts[province.value] || [];
-
-    list.forEach(name => {
-      const option = document.createElement("option");
-      option.value = name;
-      option.textContent = name;
-      district.appendChild(option);
-    });
-
-    if (list.length === 0) {
-      const option = document.createElement("option");
-      option.value = "سایر";
-      option.textContent = "سایر";
-      district.appendChild(option);
-    }
-  }
-
-  province.addEventListener("change", updateDistricts);
-
-  if (province.value) {
-    updateDistricts();
-  }
+document.querySelectorAll(".province").forEach(select=>{
+provinces.forEach(province=>{
+const option=document.createElement("option");
+option.value=province;
+option.textContent=province;
+select.appendChild(option);
 });
+});
+
+let districtData={};
+
+async function loadDistrictData(){
+const url="https://raw.githubusercontent.com/openafg/afghanistan-provinces-districts-villages/master/provinces-and-districts.json";
+try{
+const response=await fetch(url);
+if(!response.ok)throw new Error("دریافت فهرست ولسوالی‌ها ناموفق بود");
+const data=await response.json();
+
+data.forEach(item=>{
+const provinceName=item.nameFa||item.name;
+districtData[normalize(provinceName)]=(item.districts||[])
+.map(d=>d.nameFa||d.name)
+.filter(Boolean);
+});
+}catch(error){
+console.error(error);
+}
+}
+
+function fillDistrict(provinceSelect, districtSelect, selectedValue=""){
+const provinceName=aliases[provinceSelect.value]||provinceSelect.value;
+const list=districtData[normalize(provinceName)]||[];
+
+districtSelect.innerHTML='<option value="">ولسوالی یا ناحیه را انتخاب کنید</option>';
+
+list.forEach(name=>{
+const option=document.createElement("option");
+option.value=name;
+option.textContent=name;
+districtSelect.appendChild(option);
+});
+
+if(!list.length){
+const option=document.createElement("option");
+option.value="";
+option.textContent="فهرست ولسوالی‌ها بارگذاری نشد";
+districtSelect.appendChild(option);
+}
+
+if(selectedValue){
+districtSelect.value=selectedValue;
+}
+}
+
+document.querySelectorAll(".province").forEach(provinceSelect=>{
+const districtSelect=provinceSelect.closest(".field").nextElementSibling.querySelector(".district");
+
+provinceSelect.addEventListener("change",()=>{
+fillDistrict(provinceSelect,districtSelect);
+});
+});
+
+function saveDraft(){
+const data={};
+form.querySelectorAll("input,select,textarea").forEach(field=>{
+if(field.name)data[field.name]=field.value;
+});
+localStorage.setItem(storageKey,JSON.stringify(data));
+}
+
+async function restoreDraft(){
+try{
+const data=JSON.parse(localStorage.getItem(storageKey)||"{}");
+
+form.querySelectorAll(".province").forEach(select=>{
+if(data[select.name])select.value=data[select.name];
+});
+
+form.querySelectorAll(".province").forEach(select=>{
+const district=select.closest(".field").nextElementSibling.querySelector(".district");
+fillDistrict(select,district,data[district.name]||"");
+});
+
+form.querySelectorAll("input,textarea").forEach(field=>{
+if(data[field.name]!==undefined)field.value=data[field.name];
+});
+}catch(error){}
+}
+
+form.addEventListener("input",saveDraft);
+form.addEventListener("change",saveDraft);
+
+function getMessage(){
+let message="ستاره اعتماد املاک\nثبت معاملات ملکیت\nاعتماد شما، اعتبار ما\n\n";
+
+const sections=document.querySelectorAll(".section");
+
+sections.forEach(section=>{
+const heading=section.querySelector("h3");
+if(!heading)return;
+
+message+="--- "+heading.textContent+" ---\n";
+
+section.querySelectorAll("input,select,textarea").forEach(field=>{
+if(!field.name)return;
+message+=field.name+": "+(field.value.trim()||"ذکر نشده")+"\n";
+});
+
+message+="\n";
+});
+
+message+="اسناد و تصاویر ضروری که باید جداگانه ارسال شوند:\n";
+message+="۱. تصویر قباله سابق و فعلی ملکیت\n";
+message+="۲. تصویر پشت و روی تذکره و یک قطعه عکس مالک\n";
+message+="۳. تصویر پشت و روی تذکره شاهد مالک\n";
+message+="۴. تصویر پشت و روی تذکره و یک قطعه عکس مشتری\n";
+message+="۵. تصویر پشت و روی تذکره شاهد مشتری\n";
+message+="عکس شخصی شاهدان ضرورت نیست.\n";
+
+return message;
+}
+
+function showPreview(){
+if(!form.reportValidity())return;
+saveDraft();
+document.getElementById("previewText").textContent=getMessage();
+document.getElementById("previewArea").style.display="block";
+document.getElementById("previewArea").scrollIntoView({behavior:"smooth"});
+}
+
+function sendWhatsApp(){
+if(!form.reportValidity())return;
+saveDraft();
+const message=getMessage();
+const url="https://wa.me/93792928897?text="+encodeURIComponent(message);
+window.open(url,"_blank");
+}
+
+loadDistrictData().then(restoreDraft);
+</script>
+</body>
+</html>
