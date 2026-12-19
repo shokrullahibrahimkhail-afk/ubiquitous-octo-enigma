@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثبت معاملات ملکی | ستاره اعتماد املاک</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#20342b;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{background:#145b43;color:white;text-align:center;padding:22px 12px;border-bottom:4px solid #c69b42}
+header h1{margin:0;font-size:23px}header p{margin:5px 0}
+main{max-width:850px;margin:18px auto;padding:0 12px}
+form,.notice{background:white;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px #0000000c}
+h2{font-size:18px;color:#145b43;border-bottom:1px solid #dce7df;padding-bottom:8px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8cf;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:75px;resize:vertical}.field{margin-bottom:10px}
+button{width:100%;background:#145b43;color:#fff;border:0;border-radius:9px;padding:14px;font: bold 17px Tahoma;cursor:pointer}
+.notice{border:2px solid #c62828;color:#a31313;background:#fff7f7}
+.notice h2{color:#b00020;border-color:#efb6bd}.notice ol{padding-right:24px;font-weight:bold}
+.notice strong{font-size:17px}.small{font-size:13px;color:#607168}
+</style>
+</head>
+<body>
+<header>
+<h1>ستاره اعتماد املاک</h1>
+<p>دفتر رهنمای معاملات شکرالله ابراهیم‌خیل</p>
+<strong>اعتماد شما، اعتبار ما</strong>
+</header>
+<main>
+<form id="dealForm">
+<h2>۱. مشخصات معامله و ملکیت</h2>
+<div class="grid">
+<div class="field"><label>نوع معامله *</label><select name="نوع معامله" required><option value="">انتخاب کنید</option><option>خرید</option><option>فروش</option><option>کرایه</option><option>گروی</option><option>بیع وفا</option><option>شریک‌آباد</option></select></div>
+<div class="field"><label>نوع ملکیت *</label><select name="نوع ملکیت" required><option value="">انتخاب کنید</option><option>آپارتمان</option><option>زمین</option><option>خانه حویلی</option><option>دوکان</option><option>سرای</option><option>باغ</option><option>سایر</option></select></div>
+<div class="field"><label>ولایت</label><input name="ولایت"></div>
+<div class="field"><label>ولسوالی</label><input name="ولسوالی"></div>
+<div class="field"><label>ناحیه</label><input name="ناحیه"></div>
+<div class="field"><label>گذر</label><input name="گذر"></div>
+<div class="field"><label>قریه</label><input name="قریه"></div>
+<div class="field"><label>آدرس دقیق / کوچه و نمبر خانه</label><input name="آدرس دقیق/کوچه و نمبر خانه"></div>
+<div class="field"><label>قیمت (افغانی)</label><input name="قیمت" inputmode="decimal"></div>
+</div>
+<h2>۲. مشخصات اختصاصی ملکیت (اختیاری)</h2>
+<div class="grid">
+<div class="field"><label>مساحت ملکیت</label><input name="مساحت ملکیت"></div>
+<div class="field"><label>مساحت کلی زمین</label><input name="مساحت کلی زمین"></div>
+<div class="field"><label>اسناد / قباله</label><input name="اسناد/قباله"></div>
+<div class="field"><label>سابقه و وضعیت فعلی</label><input name="سابقه و وضعیت فعلی"></div>
+<div class="field"><label>حد شمالی</label><input name="حد شمالی"></div>
+<div class="field"><label>حد جنوبی</label><input name="حد جنوبی"></div>
+<div class="field"><label>حد شرقی</label><input name="حد شرقی"></div>
+<div class="field"><label>حد غربی</label><input name="حد غربی"></div>
+<div class="field"><label>ملکیت قسمت بالایی / پایینی</label><input name="قسمت بالایی/پایینی"></div>
+<div class="field"><label>منزل چندم</label><input name="منزل چندم"></div>
+<div class="field"><label>تعداد اتاق‌ها</label><input name="تعداد اتاق‌ها"></div>
+<div class="field"><label>نمبر آپارتمان / دوکان</label><input name="نمبر آپارتمان/دوکان"></div>
+</div>
+<div class="field"><label>شرایط خاص و توضیحات</label><textarea name="شرایط خاص و توضیحات"></textarea></div>
+
+<h2>۳. مشخصات مالک</h2><div class="grid">
+<div class="field"><label>اسم و تخلص مالک</label><input name="اسم و تخلص مالک"></div><div class="field"><label>اسم پدر مالک</label><input name="اسم پدر مالک"></div>
+<div class="field"><label>اسم پدرکلان مالک</label><input name="اسم پدرکلان مالک"></div><div class="field"><label>سکونت اصلی مالک</label><input name="سکونت اصلی مالک"></div>
+<div class="field"><label>سکونت فعلی مالک</label><input name="سکونت فعلی مالک"></div><div class="field"><label>شماره تلفن مالک</label><input name="شماره تلفن مالک" inputmode="tel"></div>
+</div>
+<h2>۴. مشخصات شاهد مالک</h2><div class="grid">
+<div class="field"><label>اسم و تخلص شاهد مالک</label><input name="اسم و تخلص شاهد مالک"></div><div class="field"><label>اسم پدر شاهد مالک</label><input name="اسم پدر شاهد مالک"></div>
+<div class="field"><label>اسم پدرکلان شاهد مالک</label><input name="اسم پدرکلان شاهد مالک"></div><div class="field"><label>سکونت اصلی شاهد مالک</label><input name="سکونت اصلی شاهد مالک"></div>
+<div class="field"><label>سکونت فعلی شاهد مالک</label><input name="سکونت فعلی شاهد مالک"></div><div class="field"><label>شماره تلفن شاهد مالک</label><input name="شماره تلفن شاهد مالک" inputmode="tel"></div>
+</div>
+<h2>۵. مشخصات مشتری</h2><div class="grid">
+<div class="field"><label>اسم و تخلص مشتری</label><input name="اسم و تخلص مشتری"></div><div class="field"><label>اسم پدر مشتری</label><input name="اسم پدر مشتری"></div>
+<div class="field"><label>اسم پدرکلان مشتری</label><input name="اسم پدرکلان مشتری"></div><div class="field"><label>سکونت اصلی مشتری</label><input name="سکونت اصلی مشتری"></div>
+<div class="field"><label>سکونت فعلی مشتری</label><input name="سکونت فعلی مشتری"></div><div class="field"><label>شماره تلفن مشتری</label><input name="شماره تلفن مشتری" inputmode="tel"></div>
+</div>
+<h2>۶. مشخصات شاهد مشتری</h2><div class="grid">
+<div class="field"><label>اسم و تخلص شاهد مشتری</label><input name="اسم و تخلص شاهد مشتری"></div><div class="field"><label>اسم پدر شاهد مشتری</label><input name="اسم پدر شاهد مشتری"></div>
+<div class="field"><label>اسم پدرکلان شاهد مشتری</label><input name="اسم پدرکلان شاهد مشتری"></div><div class="field"><label>سکونت اصلی شاهد مشتری</label><input name="سکونت اصلی شاهد مشتری"></div>
+<div class="field"><label>سکونت فعلی شاهد مشتری</label><input name="سکونت فعلی شاهد مشتری"></div><div class="field"><label>شماره تلفن شاهد مشتری</label><input name="شماره تلفن شاهد مشتری" inputmode="tel"></div>
+</div>
+<div class="notice">
+<h2>⚠️ اسناد و تصاویر الزامی</h2>
+<strong>تمام تصاویر و اسناد ذیل را حتماً به‌صورت جداگانه به واتساپ دفتر ارسال کنید؛ در غیر آن فورم ناقص، غیرقابل استفاده و باطل محسوب می‌شود.</strong>
+<ol>
+<li>تصویر پشت و روی تذکره الکترونیکی مالک.</li>
+<li>یک قطعه عکس شخصی مالک.</li>
+<li>تصویر پشت و روی تذکره شاهد مالک.</li>
+<li>یک قطعه عکس شاهد مالک.</li>
+<li>تصویر پشت و روی تذکره مشتری.</li>
+<li>یک قطعه عکس شخصی مشتری.</li>
+<li>تصویر پشت و روی تذکره شاهد مشتری.</li>
+<li>یک قطعه عکس شاهد مشتری.</li>
+</ol>
+<strong>شماره واتساپ دفتر: 0792928897</strong>
+</div>
+<button type="submit">ارسال مشخصات به واتساپ دفتر</button>
+<p class="small">این فورم اطلاعات را در سایت ذخیره نمی‌کند؛ با زدن دکمه، متن مشخصات برای ارسال در واتساپ آماده می‌شود.</p>
+</form>
+</main>
+<script>
+document.getElementById('dealForm').addEventListener('submit',function(e){
+e.preventDefault();
+const data=new FormData(this);let msg='📋 ثبت مشخصات معامله ملکی - ستاره اعتماد املاک\n\n';
+for(const [k,v] of data.entries()){if(String(v).trim())msg+=k+': '+v+'\n';}
+msg+='\n⚠️ اسناد و تصاویر هشت‌گانه ذکرشده باید جداگانه به واتساپ دفتر ارسال شوند؛ در غیر آن فورم ناقص و باطل است.';
+window.location.href='https://wa.me/93792928897?text='+encodeURIComponent(msg);
+});
+</script>
+</body>
+</html>
