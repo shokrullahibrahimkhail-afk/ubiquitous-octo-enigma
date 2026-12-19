@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -5,30 +6,129 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ثبت معاملات ملکی | ستاره اعتماد املاک</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#20342b;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-header{background:#145b43;color:white;text-align:center;padding:22px 12px;border-bottom:4px solid #c69b42}
-header h1{margin:0;font-size:23px}header p{margin:5px 0}
-main{max-width:850px;margin:18px auto;padding:0 12px}
-form,.notice{background:white;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px #0000000c}
-h2{font-size:18px;color:#145b43;border-bottom:1px solid #dce7df;padding-bottom:8px;margin-top:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-label{display:block;font-weight:bold;font-size:14px;margin-bottom:4px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8cf;border-radius:8px;font:inherit;background:#fff}
-textarea{min-height:75px;resize:vertical}.field{margin-bottom:10px}
-button{width:100%;background:#145b43;color:#fff;border:0;border-radius:9px;padding:14px;font:bold 17px Tahoma;cursor:pointer}
-.notice{border:2px solid #c62828;color:#a31313;background:#fff7f7}
-.notice h2{color:#b00020;border-color:#efb6bd}.notice ol{padding-right:24px;font-weight:bold}
-.notice strong{font-size:17px}.small{font-size:13px;color:#607168}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#edf3ee;color:#20382e;
+ font-family:Tahoma,Arial,sans-serif;line-height:2;
+ font-size:16px;
+}
+header{
+ background:linear-gradient(135deg,#0d4936,#187454);
+ color:white;text-align:center;padding:30px 14px;
+ border-bottom:5px solid #c69b42;
+ box-shadow:0 4px 15px #0002;
+}
+header h1{margin:0;font-size:30px;font-weight:900}
+header p{margin:8px 0;font-size:18px;font-weight:bold}
+header strong{display:inline-block;color:#ffe09a;font-size:18px;margin-top:5px}
+main{max-width:900px;margin:25px auto;padding:0 13px}
+form,.notice,.preview-box{
+ background:#fff;border-radius:17px;padding:22px;
+ margin-bottom:19px;box-shadow:0 5px 22px #173d2b12;
+ border:1px solid #e1eae3;
+}
+h2{
+ font-size:20px;font-weight:900;color:#145b43;
+ background:#edf5ef;border-right:6px solid #c69b42;
+ border-radius:8px;padding:11px 14px;margin:25px 0 18px;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:14px;
+}
+.field{margin-bottom:12px}
+label{
+ display:block;font-weight:900;font-size:16px;
+ margin-bottom:7px;color:#29483a;
+}
+input,select,textarea{
+ width:100%;padding:13px;border:1px solid #bdcfc2;
+ border-radius:10px;font:inherit;font-size:16px;
+ font-weight:600;background:#fbfdfb;color:#20382e;
+}
+input:focus,select:focus,textarea:focus{
+ outline:none;border-color:#19835b;background:white;
+ box-shadow:0 0 0 3px #19835b18;
+}
+textarea{min-height:100px;resize:vertical}
+.actions{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin-top:18px;
+}
+button{
+ width:100%;background:linear-gradient(135deg,#145b43,#19835b);
+ color:white;border:0;border-radius:11px;padding:16px 12px;
+ font:bold 17px Tahoma;cursor:pointer;
+ box-shadow:0 3px 9px #145b4325;
+}
+button:active{transform:scale(.98)}
+button.secondary{
+ background:linear-gradient(135deg,#315b48,#23493c);
+ border:1px solid #c69b42;
+}
+button.ghost{
+ background:#eef4ef;color:#29483a;
+ border:1px solid #cbd8cf;padding:14px;
+ font-size:16px;margin-top:12px;box-shadow:none;
+}
+.notice{
+ border:3px solid #d52d38;
+ background:linear-gradient(135deg,#fff8f8,#fff0f0);
+ color:#991b1b;
+}
+.notice h2{
+ color:#b00020;background:#ffe5e7;
+ border-right-color:#c62828;
+}
+.notice strong{
+ display:block;font-size:18px;font-weight:900;line-height:2.1;
+}
+.notice ol{padding-right:27px;font-size:17px;font-weight:900}
+.notice li{padding:4px 0}
+.preview-box{background:#f7fbf8;border:1px solid #cbded1}
+pre.wa-preview{
+ white-space:pre-wrap;word-break:break-word;
+ background:white;border:1px dashed #91b5a0;
+ border-radius:12px;padding:16px;
+ font-family:Tahoma,Arial,sans-serif;
+ font-size:15px;line-height:2.1;font-weight:600;
+ color:#244638;margin-top:12px;
+}
+.status{
+ margin-top:12px;font-weight:900;font-size:16px;
+ color:#145b43;min-height:28px;text-align:center;
+}
+.small{
+ font-size:14px;color:#68796f;text-align:center;
+ margin-top:17px;font-weight:600;
+}
+@media(max-width:600px){
+ header{padding:25px 10px}
+ header h1{font-size:27px}
+ header p{font-size:17px}
+ main{margin:14px auto;padding:0 9px}
+ form,.notice,.preview-box{padding:15px;border-radius:13px}
+ .grid{grid-template-columns:1fr;gap:8px}
+ .actions{grid-template-columns:1fr}
+ h2{font-size:19px}
+ label{font-size:16px}
+ input,select,textarea{font-size:16px;padding:13px}
+ .notice strong{font-size:17px}
+ .notice ol{font-size:16px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>ستاره اعتماد املاک</h1>
+<h1>🏛 ستاره اعتماد املاک</h1>
 <p>دفتر رهنمای معاملات شکرالله ابراهیم‌خیل</p>
 <strong>اعتماد شما، اعتبار ما</strong>
 </header>
+
 <main>
 <form id="dealForm">
+
 <h2>۱. مشخصات معامله و ملکیت</h2>
 <div class="grid">
 <div class="field"><label>نوع معامله *</label><select name="نوع معامله" required><option value="">انتخاب کنید</option><option>خرید</option><option>فروش</option><option>کرایه</option><option>گروی</option><option>بیع وفا</option><option>شریک‌آباد</option></select></div>
@@ -40,7 +140,7 @@ button{width:100%;background:#145b43;color:#fff;border:0;border-radius:9px;paddi
 <div class="field"><label>قیمت (افغانی)</label><input name="قیمت" inputmode="decimal"></div>
 </div>
 
-<h2>۲. مشخصات اختصاصی و حدود شش‌گانه ملکیت (اختیاری)</h2>
+<h2>۲. مشخصات اختصاصی و حدود شش‌گانه ملکیت</h2>
 <div class="grid">
 <div class="field"><label>مساحت ملکیت</label><input name="مساحت ملکیت"></div>
 <div class="field"><label>مساحت کلی زمین</label><input name="مساحت کلی زمین"></div>
@@ -50,8 +150,8 @@ button{width:100%;background:#145b43;color:#fff;border:0;border-radius:9px;paddi
 <div class="field"><label>حد جنوب</label><input name="حد جنوب"></div>
 <div class="field"><label>حد شرق</label><input name="حد شرق"></div>
 <div class="field"><label>حد غرب</label><input name="حد غرب"></div>
-<div class="field"><label>حد بالا</label><input name="حد بالا"></div>
-<div class="field"><label>حد پایین</label><input name="حد پایین"></div>
+<div class="field"><label>حد بالا (منزل بالایی آپارتمان)</label><input name="حد بالا"></div>
+<div class="field"><label>حد پایین (منزل پایینی آپارتمان)</label><input name="حد پایین"></div>
 <div class="field"><label>تعداد اتاق‌ها</label><input name="تعداد اتاق‌ها"></div>
 <div class="field"><label>نمبر آپارتمان / دوکان</label><input name="نمبر آپارتمان/دوکان"></div>
 </div>
@@ -114,93 +214,171 @@ button{width:100%;background:#145b43;color:#fff;border:0;border-radius:9px;paddi
 </ol>
 <strong>شماره واتساپ دفتر: 0792928897</strong>
 </div>
-<button type="submit">ارسال مشخصات به واتساپ دفتر</button>
-<p class="small">این فورم اطلاعات را در سایت ذخیره نمی‌کند؛ با زدن دکمه، متن مشخصات برای ارسال در واتساپ آماده می‌شود.</p>
+
+<div class="preview-box">
+<h2>📋 پیش‌نمایش متن مرتب‌شده واتساپ</h2>
+<pre id="waPreview" class="wa-preview"></pre>
+</div>
+
+<div class="actions">
+<button type="submit">📲 ارسال مشخصات به واتساپ دفتر</button>
+<button type="button" id="copyBtn" class="secondary">کپی متن مرتب‌شده</button>
+</div>
+
+<button type="button" id="clearDraftBtn" class="ghost">پاک‌سازی فورم و پیش‌نویس</button>
+<div id="statusMsg" class="status"></div>
+<p class="small">این فورم اطلاعات را در سایت ذخیره نمی‌کند؛ پیش‌نویس فقط در حافظه همین گوشی نگهداری می‌شود.</p>
+
 </form>
 </main>
+
 <script>
-document.getElementById('dealForm').addEventListener('submit',function(e){
-e.preventDefault();
-const d=new FormData(this);
-const g=(k)=>(d.get(k)||'').toString().trim();
-const line=(label,val)=>val?`• ${label}: ${val}\n`:'';
-const joinAddr=(a,b,c)=>[a,b,c].filter(Boolean).join(' / ');
+const form=document.getElementById('dealForm');
+const preview=document.getElementById('waPreview');
+const statusMsg=document.getElementById('statusMsg');
+const DRAFT_KEY='setara_deal_draft_v1';
 
-const propAddr=joinAddr(g('ولایت ملکیت'),g('ولسوالی/ناحیه ملکیت'),g('گذر/قریه ملکیت'));
-const ownerAddr=joinAddr(g('ولایت مالک'),g('ولسوالی/ناحیه مالک'),g('گذر/قریه مالک'));
-const clientAddr=joinAddr(g('ولایت مشتری'),g('ولسوالی/ناحیه مشتری'),g('گذر/قریه مشتری'));
+function buildMessage(){
+ const d=new FormData(form);
+ const g=k=>(d.get(k)||'').toString().trim();
+ const line=(label,val)=>val?`• ${label}: ${val}\n`:'';
+ const joinAddr=(a,b,c)=>[a,b,c].filter(Boolean).join(' / ');
 
-let msg='🏛 *ستاره اعتماد املاک*\n';
-msg+='دفتر رهنمای معاملات شکرالله ابراهیم‌خیل\n';
-msg+='📋 *فورم ثبت معامله ملکی*\n';
-msg+='────────────────────\n';
+ const propAddr=joinAddr(g('ولایت ملکیت'),g('ولسوالی/ناحیه ملکیت'),g('گذر/قریه ملکیت'));
+ const ownerAddr=joinAddr(g('ولایت مالک'),g('ولسوالی/ناحیه مالک'),g('گذر/قریه مالک'));
+ const clientAddr=joinAddr(g('ولایت مشتری'),g('ولسوالی/ناحیه مشتری'),g('گذر/قریه مشتری'));
 
-let sec1='';
-sec1+=line('نوع معامله',g('نوع معامله'));
-sec1+=line('نوع ملکیت',g('نوع ملکیت'));
-sec1+=line('آدرس ملکیت',propAddr);
-sec1+=line('منزل چندم',g('منزل چندم'));
-sec1+=line('قیمت (افغانی)',g('قیمت'));
-if(sec1)msg+='🏠 *مشخصات معامله و ملکیت*\n'+sec1+'\n';
+ let msg='🏛 *ستاره اعتماد املاک*\n';
+ msg+='دفتر رهنمای معاملات شکرالله ابراهیم‌خیل\n';
+ msg+='📋 *فورم ثبت معامله ملکی*\n';
+ msg+='────────────────────\n';
 
-let sec2='';
-sec2+=line('مساحت ملکیت',g('مساحت ملکیت'));
-sec2+=line('مساحت کلی زمین',g('مساحت کلی زمین'));
-sec2+=line('اسناد / قباله',g('اسناد/قباله'));
-sec2+=line('سابقه و وضعیت',g('سابقه و وضعیت فعلی'));
-sec2+=line('تعداد اتاق‌ها',g('تعداد اتاق‌ها'));
-sec2+=line('نمبر آپارتمان/دوکان',g('نمبر آپارتمان/دوکان'));
-const bounds=[
+ let sec1='';
+ sec1+=line('نوع معامله',g('نوع معامله'));
+ sec1+=line('نوع ملکیت',g('نوع ملکیت'));
+ sec1+=line('آدرس ملکیت',propAddr);
+ sec1+=line('منزل چندم',g('منزل چندم'));
+ sec1+=line('قیمت (افغانی)',g('قیمت'));
+ if(sec1)msg+='🏠 *مشخصات معامله و ملکیت*\n'+sec1+'\n';
+
+ let sec2='';
+ sec2+=line('مساحت ملکیت',g('مساحت ملکیت'));
+ sec2+=line('مساحت کلی زمین',g('مساحت کلی زمین'));
+ sec2+=line('اسناد / قباله',g('اسناد/قباله'));
+ sec2+=line('سابقه و وضعیت',g('سابقه و وضعیت فعلی'));
+ sec2+=line('تعداد اتاق‌ها',g('تعداد اتاق‌ها'));
+ sec2+=line('نمبر آپارتمان/دوکان',g('نمبر آپارتمان/دوکان'));
+
+ const bounds=[
   g('حد شمال')?`شمال: ${g('حد شمال')}`:'',
   g('حد جنوب')?`جنوب: ${g('حد جنوب')}`:'',
   g('حد شرق')?`شرق: ${g('حد شرق')}`:'',
   g('حد غرب')?`غرب: ${g('حد غرب')}`:'',
   g('حد بالا')?`بالا: ${g('حد بالا')}`:'',
   g('حد پایین')?`پایین: ${g('حد پایین')}`:''
-].filter(Boolean);
-if(bounds.length)sec2+=`• حدود شش‌گانه: ${bounds.join(' | ')}\n`;
-sec2+=line('توضیحات',g('شرایط خاص و توضیحات'));
-if(sec2)msg+='📐 *مشخصات اختصاصی و حدود*\n'+sec2+'\n';
+ ].filter(Boolean);
 
-let sec3='';
-sec3+=line('نام',g('اسم و تخلص مالک'));
-sec3+=line('ولد',g('اسم پدر مالک'));
-sec3+=line('ولدیت',g('اسم پدرکلان مالک'));
-sec3+=line('آدرس',ownerAddr);
-sec3+=line('تلفن',g('شماره تلفن مالک'));
-if(sec3)msg+='👤 *مشخصات مالک*\n'+sec3+'\n';
+ if(bounds.length)sec2+=`• حدود شش‌گانه: ${bounds.join(' | ')}\n`;
+ sec2+=line('توضیحات',g('شرایط خاص و توضیحات'));
+ if(sec2)msg+='📐 *مشخصات اختصاصی و حدود*\n'+sec2+'\n';
 
-let sec4='';
-sec4+=line('نام',g('اسم و تخلص شاهد مالک'));
-sec4+=line('ولد',g('اسم پدر شاهد مالک'));
-sec4+=line('ولدیت',g('اسم پدرکلان شاهد مالک'));
-sec4+=line('سکونت اصلی',g('سکونت اصلی شاهد مالک'));
-sec4+=line('سکونت فعلی',g('سکونت فعلی شاهد مالک'));
-sec4+=line('تلفن',g('شماره تلفن شاهد مالک'));
-if(sec4)msg+='🧾 *شاهد مالک*\n'+sec4+'\n';
+ let sec3='';
+ sec3+=line('نام',g('اسم و تخلص مالک'));
+ sec3+=line('ولد',g('اسم پدر مالک'));
+ sec3+=line('ولدیت',g('اسم پدرکلان مالک'));
+ sec3+=line('آدرس',ownerAddr);
+ sec3+=line('تلفن',g('شماره تلفن مالک'));
+ if(sec3)msg+='👤 *مشخصات مالک*\n'+sec3+'\n';
 
-let sec5='';
-sec5+=line('نام',g('اسم و تخلص مشتری'));
-sec5+=line('ولد',g('اسم پدر مشتری'));
-sec5+=line('ولدیت',g('اسم پدرکلان مشتری'));
-sec5+=line('آدرس',clientAddr);
-sec5+=line('تلفن',g('شماره تلفن مشتری'));
-if(sec5)msg+='🤝 *مشخصات مشتری*\n'+sec5+'\n';
+ let sec4='';
+ sec4+=line('نام',g('اسم و تخلص شاهد مالک'));
+ sec4+=line('ولد',g('اسم پدر شاهد مالک'));
+ sec4+=line('ولدیت',g('اسم پدرکلان شاهد مالک'));
+ sec4+=line('سکونت اصلی',g('سکونت اصلی شاهد مالک'));
+ sec4+=line('سکونت فعلی',g('سکونت فعلی شاهد مالک'));
+ sec4+=line('تلفن',g('شماره تلفن شاهد مالک'));
+ if(sec4)msg+='🧾 *شاهد مالک*\n'+sec4+'\n';
 
-let sec6='';
-sec6+=line('نام',g('اسم و تخلص شاهد مشتری'));
-sec6+=line('ولد',g('اسم پدر شاهد مشتری'));
-sec6+=line('ولدیت',g('اسم پدرکلان شاهد مشتری'));
-sec6+=line('سکونت اصلی',g('سکونت اصلی شاهد مشتری'));
-sec6+=line('سکونت فعلی',g('سکونت فعلی شاهد مشتری'));
-sec6+=line('تلفن',g('شماره تلفن شاهد مشتری'));
-if(sec6)msg+='🧾 *شاهد مشتری*\n'+sec6+'\n';
+ let sec5='';
+ sec5+=line('نام',g('اسم و تخلص مشتری'));
+ sec5+=line('ولد',g('اسم پدر مشتری'));
+ sec5+=line('ولدیت',g('اسم پدرکلان مشتری'));
+ sec5+=line('آدرس',clientAddr);
+ sec5+=line('تلفن',g('شماره تلفن مشتری'));
+ if(sec5)msg+='🤝 *مشخصات مشتری*\n'+sec5+'\n';
 
-msg+='────────────────────\n';
-msg+='⚠️ *یادآوری مهم:* اسناد و تصاویر هشت‌گانه را حتماً جداگانه به واتساپ دفتر (0792928897) ارسال کنید؛ در غیر آن فورم ناقص و باطل است.';
+ let sec6='';
+ sec6+=line('نام',g('اسم و تخلص شاهد مشتری'));
+ sec6+=line('ولد',g('اسم پدر شاهد مشتری'));
+ sec6+=line('ولدیت',g('اسم پدرکلان شاهد مشتری'));
+ sec6+=line('سکونت اصلی',g('سکونت اصلی شاهد مشتری'));
+ sec6+=line('سکونت فعلی',g('سکونت فعلی شاهد مشتری'));
+ sec6+=line('تلفن',g('شماره تلفن شاهد مشتری'));
+ if(sec6)msg+='🧾 *شاهد مشتری*\n'+sec6+'\n';
 
-window.location.href='https://wa.me/93792928897?text='+encodeURIComponent(msg);
+ msg+='────────────────────\n';
+ msg+='⚠️ *یادآوری مهم:* اسناد و تصاویر هشت‌گانه را حتماً جداگانه به واتساپ دفتر (0792928897) ارسال کنید؛ در غیر آن فورم ناقص و باطل است.';
+ return msg;
+}
+
+function saveDraft(){
+ const obj={};
+ new FormData(form).forEach((v,k)=>{obj[k]=v;});
+ try{localStorage.setItem(DRAFT_KEY,JSON.stringify(obj));}catch(e){}
+}
+
+function loadDraft(){
+ try{
+  const raw=localStorage.getItem(DRAFT_KEY);
+  if(!raw)return;
+  const obj=JSON.parse(raw);
+  Object.entries(obj).forEach(([k,v])=>{
+   const el=form.elements.namedItem(k);
+   if(el)el.value=v;
+  });
+ }catch(e){}
+}
+
+function refresh(){
+ preview.textContent=buildMessage();
+ saveDraft();
+}
+
+form.addEventListener('input',refresh);
+form.addEventListener('change',refresh);
+
+document.getElementById('copyBtn').addEventListener('click',async function(){
+ const txt=buildMessage();
+ try{
+  await navigator.clipboard.writeText(txt);
+  statusMsg.textContent='✅ متن مرتب‌شده کپی شد؛ می‌توانید در واتساپ بچسبانید.';
+ }catch(e){
+  const ta=document.createElement('textarea');
+  ta.value=txt;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  ta.remove();
+  statusMsg.textContent='✅ متن مرتب‌شده کپی شد.';
+ }
 });
+
+document.getElementById('clearDraftBtn').addEventListener('click',function(){
+ form.reset();
+ try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
+ refresh();
+ statusMsg.textContent='🗑️ فورم و پیش‌نویس پاک شد.';
+});
+
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ const msg=buildMessage();
+ window.location.href='https://wa.me/93792928897?text='+encodeURIComponent(msg);
+});
+
+loadDraft();
+refresh();
 </script>
+
 </body>
 </html>
