@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -246,16 +245,13 @@ button{
 
 <script>
 const officeHeader = [
-"━━━━━━━━━━━━━━━━━━━━",
+"━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
 "🏢 ستاره اعتماد املاک",
 "دفتر رهنمای معاملات شکرالله ابراهیم‌خیل",
 "📍 آدرس: کابل، سرک عمومی پغمان، ناحیه ۱۴، قریه برجک",
-"📞 شماره تماس دفتر: ۰۷۹۲۹۲۸۸۹۷",
-"🤝 اعتماد شما، اعتبار ما",
-"━━━━━━━━━━━━━━━━━━━━",
-"",
-"📋 ثبت معاملات ملکیت",
-""
+"☎️ شماره تماس دفتر: ۰۷۹۲۹۲۸۸۹۷",
+"✦ اعتماد شما، اعتبار ما ✦",
+"━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 ].join("\n");
 
 const provinces = [
@@ -370,20 +366,46 @@ const form=document.getElementById("propertyForm");
 const draftKey="setare-etemad-property-draft";
 
 function collectMessage(){
- const lines=[officeHeader];
+ const lines=[
+  officeHeader,
+  "",
+  "📋 مشخصات ثبت‌شده معامله",
+  "------------------------------"
+ ];
 
- [...form.querySelectorAll("input,select,textarea")].forEach(el=>{
-  const value=(el.value||"").trim();
-  if(value){
-   lines.push(el.name+" : "+value);
-  }
+ const sections=[...form.querySelectorAll(".section")];
+
+ sections.forEach(section=>{
+  const heading=section.querySelector("h3");
+
+  lines.push("");
+  lines.push("━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+  lines.push(heading ? heading.innerText : "مشخصات");
+  lines.push("------------------------------");
+
+  [...section.querySelectorAll("input,select,textarea")].forEach(el=>{
+   const name=el.name || "مشخصات";
+   const value=(el.value||"").trim() || "—";
+   lines.push(name+" : "+value);
+  });
  });
 
  lines.push("");
- lines.push("━━━━━━━━━━━━━━━━━━━━");
- lines.push("یادآوری مهم:");
- lines.push("اسناد و تصاویر ضروری باید جداگانه به همین واتساپ ارسال شود.");
- lines.push("━━━━━━━━━━━━━━━━━━━━");
+ lines.push("━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+ lines.push("📌 یادآوری بسیار مهم اسناد");
+ lines.push("------------------------------");
+ lines.push("۱ ـ قباله سابق و فعلی ملکیت باید جداگانه ارسال شود.");
+ lines.push("۲ ـ تصویر پشت و روی تذکره مالک باید ارسال شود.");
+ lines.push("۳ ـ تصویر پشت و روی تذکره شاهد مالک باید ارسال شود.");
+ lines.push("۴ ـ تصویر پشت و روی تذکره مشتری باید ارسال شود.");
+ lines.push("۵ ـ تصویر پشت و روی تذکره شاهد مشتری باید ارسال شود.");
+ lines.push("۶ ـ یک قطعه عکس شخصی مالک باید ارسال شود.");
+ lines.push("۷ ـ یک قطعه عکس شخصی مشتری باید ارسال شود.");
+ lines.push("۸ ـ عکس شخصی شاهدان ضرورت نیست.");
+ lines.push("");
+ lines.push("تمام اسناد و تصاویر باید جداگانه به همین واتساپ دفتر ارسال گردد.");
+ lines.push("در غیر آن فورم ناقص و باطل می‌باشد.");
+ lines.push("━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
 
  return lines.join("\n");
 }
