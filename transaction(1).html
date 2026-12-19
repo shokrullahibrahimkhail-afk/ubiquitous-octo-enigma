@@ -58,8 +58,16 @@ button{
  padding:12px;line-height:2;overflow-wrap:anywhere
 }
 .small{font-size:12px;color:#52675a}
+.location-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px
+}
+.location-grid input:last-child{
+ grid-column:1/-1
+}
 @media(max-width:360px){
- .grid{gap:7px}
+ .grid,.location-grid{gap:7px}
  input,textarea,select{padding:8px;font-size:12px}
  label{font-size:12px}
 }
@@ -91,7 +99,6 @@ button{
 <option>شریک‌آباد</option>
 </select>
 </div>
-
 <div class="field">
 <label>نوع ملکیت</label>
 <select name="نوع ملکیت" required>
@@ -115,14 +122,13 @@ button{
 <label>مساحت ملکیت در حال معامله</label>
 <input name="مساحت ملکیت در حال معامله" required>
 </div>
-
 <div class="field">
 <label>مساحت کلی تمام زمین</label>
 <input name="مساحت کلی تمام زمین" required>
 </div>
 
 <div class="field" style="grid-column:1/-1">
-<label>موقعیت ملکیت: ولایت، ولسوالی یا ناحیه، گذر یا قریه</label>
+<label>موقعیت ملکیت</label>
 <div class="location-grid" data-prefix="موقعیت ملکیت"></div>
 </div>
 
@@ -130,7 +136,6 @@ button{
 <div class="field"><label>جنوب</label><input name="جنوب" required></div>
 <div class="field"><label>شرق</label><input name="شرق" required></div>
 <div class="field"><label>غرب</label><input name="غرب" required></div>
-
 <div class="field"><label>قسمت بالایی ملکیت مربوط کیست؟</label><input name="قسمت بالایی ملکیت" required></div>
 <div class="field"><label>قسمت پایین ملکیت مربوط کیست؟</label><input name="قسمت پایین ملکیت" required></div>
 <div class="field"><label>منزل چندم</label><input name="منزل چندم" required></div>
@@ -143,7 +148,6 @@ button{
 <textarea name="شرط خاص"></textarea>
 </div>
 </div>
-
 <div class="notice">
 اسناد ضروری: تصویر قباله سابق و قباله فعلی ملکیت را جداگانه به واتساپ دفتر ارسال کنید.
 </div>
@@ -161,7 +165,6 @@ button{
 <label>سکونت اصلی مالک</label>
 <div class="location-grid" data-prefix="سکونت اصلی مالک"></div>
 </div>
-
 <div class="field" style="grid-column:1/-1">
 <label>سکونت فعلی مالک</label>
 <div class="location-grid" data-prefix="سکونت فعلی مالک"></div>
@@ -184,7 +187,6 @@ button{
 <label>سکونت اصلی شاهد مالک</label>
 <div class="location-grid" data-prefix="سکونت اصلی شاهد مالک"></div>
 </div>
-
 <div class="field" style="grid-column:1/-1">
 <label>سکونت فعلی شاهد مالک</label>
 <div class="location-grid" data-prefix="سکونت فعلی شاهد مالک"></div>
@@ -207,7 +209,6 @@ button{
 <label>سکونت اصلی مشتری</label>
 <div class="location-grid" data-prefix="سکونت اصلی مشتری"></div>
 </div>
-
 <div class="field" style="grid-column:1/-1">
 <label>سکونت فعلی مشتری</label>
 <div class="location-grid" data-prefix="سکونت فعلی مشتری"></div>
@@ -230,7 +231,6 @@ button{
 <label>سکونت اصلی شاهد مشتری</label>
 <div class="location-grid" data-prefix="سکونت اصلی شاهد مشتری"></div>
 </div>
-
 <div class="field" style="grid-column:1/-1">
 <label>سکونت فعلی شاهد مشتری</label>
 <div class="location-grid" data-prefix="سکونت فعلی شاهد مشتری"></div>
@@ -272,7 +272,7 @@ button{
 const form=document.getElementById("propertyForm");
 const storageKey="setare_etemad_property_draft";
 
-const provinceDistricts = {
+const provinceDistricts={
 "کابل":["بگرامی","چهارآسیاب","ده سبز","استالف","فرزه","گلدره","کلکان","قره‌باغ","شکردره","میربچه‌کوت","پغمان","موسهی","خاک جبار","سروبی"],
 "کاپیسا":["حصه اول کوهستان","حصه دوم کوهستان","محمود راقی","نجراب","تگاب","اله‌سای"],
 "پروان":["چاریکار","بگرام","جبل‌السراج","سالنگ","شینواری","سرخ پارسا","سیدخیل","غوربند","کوه صافی","شیخ‌علی"],
@@ -310,11 +310,11 @@ const provinceDistricts = {
 };
 
 const provinces=[
-"کابل","کاپیسا","پروان","پنجشیر","وردک","لوگر","غزنی",
-"پکتیا","پکتیکا","خوست","ننگرهار","لغمان","کنر","نورستان",
-"بدخشان","تخار","کندز","بغلان","سمنگان","بلخ","جوزجان",
-"فاریاب","سرپل","غور","دایکندی","بامیان","هرات","فراه",
-"بادغیس","نیمروز","هلمند","قندهار","زابل","ارزگان"
+"کابل","کاپیسا","پروان","پنجشیر","وردک","لوگر","غزنی","پکتیا",
+"پکتیکا","خوست","ننگرهار","لغمان","کنر","نورستان","بدخشان",
+"تخار","کندز","بغلان","سمنگان","بلخ","جوزجان","فاریاب","سرپل",
+"غور","دایکندی","بامیان","هرات","فراه","بادغیس","نیمروز",
+"هلمند","قندهار","زابل","ارزگان"
 ];
 
 function makeOption(value,text){
@@ -328,14 +328,12 @@ function setupLocation(box){
  const prefix=box.dataset.prefix;
 
  const province=document.createElement("select");
- province.className="province";
  province.name=prefix+" ولایت";
  province.required=true;
  province.appendChild(makeOption("","ولایت را انتخاب کنید"));
  provinces.forEach(p=>province.appendChild(makeOption(p,p)));
 
  const district=document.createElement("select");
- district.className="district";
  district.name=prefix+" ولسوالی یا ناحیه";
  district.required=true;
  district.appendChild(makeOption("","ابتدا ولایت را انتخاب کنید"));
@@ -355,6 +353,7 @@ function setupLocation(box){
   const list=provinceDistricts[province.value]||[];
   list.forEach(name=>district.appendChild(makeOption(name,name)));
   district.appendChild(makeOption("سایر","سایر"));
+  saveDraft();
  });
 }
 
@@ -370,12 +369,10 @@ function getMessage(){
   message+="--- "+heading.textContent+" ---\n";
 
   section.querySelectorAll("input,select,textarea").forEach(field=>{
+   if(!field.name)return;
    const label=field.closest(".field")?.querySelector("label");
-   if(label){
-    message+=label.textContent+": "+(field.value||"ذکر نشده")+"\n";
-   }else if(field.name){
-    message+=field.name+": "+(field.value||"ذکر نشده")+"\n";
-   }
+   const title=label?label.textContent:field.name;
+   message+=title+": "+(field.value||"ذکر نشده")+"\n";
   });
   message+="\n";
  });
@@ -392,7 +389,9 @@ function getMessage(){
 function saveDraft(){
  const data={};
  new FormData(form).forEach((value,key)=>data[key]=value);
- localStorage.setItem(storageKey,JSON.stringify(data));
+ try{
+  localStorage.setItem(storageKey,JSON.stringify(data));
+ }catch(e){}
 }
 
 function loadDraft(){
@@ -403,11 +402,11 @@ function loadDraft(){
    const field=form.elements.namedItem(key);
    if(!field)return;
 
-   if(field.classList.contains("district")){
-    const provinceName=key.replace(" ولسوالی یا ناحیه"," ولایت");
-    const province=form.elements.namedItem(provinceName);
+   if(field.tagName==="SELECT" && key.endsWith("ولسوالی یا ناحیه")){
+    const provinceKey=key.replace("ولسوالی یا ناحیه","ولایت");
+    const province=form.elements.namedItem(provinceKey);
     if(province){
-     province.value=data[provinceName]||"";
+     province.value=data[provinceKey]||"";
      province.dispatchEvent(new Event("change"));
     }
    }
