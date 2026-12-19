@@ -37,6 +37,7 @@ button{border:0;border-radius:8px;padding:12px 18px;font-family:Tahoma;font-size
 </head>
 <body>
 <div class="container">
+
 <header>
 <h2>ستاره اعتماد املاک</h2>
 <p>دفتر رهنمای معاملات شکرالله ابراهیم‌خیل</p>
@@ -53,14 +54,23 @@ button{border:0;border-radius:8px;padding:12px 18px;font-family:Tahoma;font-size
 <label>نوع معامله</label>
 <select name="نوع معامله" required>
 <option value="">انتخاب کنید</option>
-<option>خرید</option><option>فروش</option><option>گروی</option><option>کرایه</option><option>شریک‌آباد</option>
+<option>خرید</option>
+<option>فروش</option>
+<option>گروی</option>
+<option>کرایه</option>
+<option>شریک‌آباد</option>
 </select>
 </div>
 <div class="field">
 <label>نوع ملکیت</label>
 <select name="نوع ملکیت" required>
 <option value="">انتخاب کنید</option>
-<option>خانه حویلی</option><option>آپارتمان</option><option>زمین</option><option>دوکان</option><option>سرای</option><option>سایر</option>
+<option>خانه حویلی</option>
+<option>آپارتمان</option>
+<option>زمین</option>
+<option>دوکان</option>
+<option>سرای</option>
+<option>سایر</option>
 </select>
 </div>
 </div>
@@ -69,10 +79,18 @@ button{border:0;border-radius:8px;padding:12px 18px;font-family:Tahoma;font-size
 <section class="section">
 <h3>۲ ـ مشخصات ملکیت در حال معامله</h3>
 <div class="grid">
-<div class="field"><label>مساحت ملکیت در حال معامله</label><input name="مساحت ملکیت در حال معامله" required></div>
-<div class="field"><label>مساحت کلی تمام زمین</label><input name="مساحت کلی تمام زمین"></div>
+<div class="field">
+<label>مساحت ملکیت در حال معامله</label>
+<input name="مساحت ملکیت در حال معامله" required>
 </div>
+<div class="field">
+<label>مساحت کلی تمام زمین</label>
+<input name="مساحت کلی تمام زمین">
+</div>
+</div>
+
 <div id="propertyLocation"></div>
+
 <div class="grid" style="margin-top:12px">
 <div class="field"><label>سمت شمال</label><input name="سمت شمال"></div>
 <div class="field"><label>سمت جنوب</label><input name="سمت جنوب"></div>
@@ -148,7 +166,9 @@ button{border:0;border-radius:8px;padding:12px 18px;font-family:Tahoma;font-size
 <button type="button" class="preview" onclick="showPreview()">مشاهده خلاصه اطلاعات</button>
 <button type="button" class="whatsapp" onclick="sendWhatsApp()">ارسال فورم به واتساپ دفتر</button>
 </div>
+
 <button type="button" class="clear" style="width:100%" onclick="clearDraft()">پاک‌کردن پیش‌نویس</button>
+
 </form>
 
 <div id="previewBox"></div>
@@ -163,18 +183,17 @@ const provinces = [
 ];
 
 const kabulNahias = [
-"ناحیه اول","ناحیه دوم","ناحیه سوم","ناحیه چهارم","ناحیه پنجم","ناحیه ششم",
-"ناحیه هفتم","ناحیه هشتم","ناحیه نهم","ناحیه دهم","ناحیه یازدهم",
-"ناحیه دوازدهم","ناحیه سیزدهم","ناحیه چهاردهم","ناحیه پانزدهم",
-"ناحیه شانزدهم","ناحیه هفدهم","ناحیه هجدهم","ناحیه نوزدهم",
-"ناحیه بیستم","ناحیه بیست‌ویکم","ناحیه بیست‌ودوم"
+"ناحیه ۱","ناحیه ۲","ناحیه ۳","ناحیه ۴","ناحیه ۵","ناحیه ۶",
+"ناحیه ۷","ناحیه ۸","ناحیه ۹","ناحیه ۱۰","ناحیه ۱۱",
+"ناحیه ۱۲","ناحیه ۱۳","ناحیه ۱۴","ناحیه ۱۵","ناحیه ۱۶",
+"ناحیه ۱۷","ناحیه ۱۸","ناحیه ۱۹","ناحیه ۲۰","ناحیه ۲۱","ناحیه ۲۲"
 ];
 
 const provinceDistricts = {
-"کابل":["بگرامی","چهارآسیاب","ده سبز","استالف","فرزه","گلدره","کلکان","قره‌باغ","شکردره","میربچه‌کوت","پغمان","موسهی","خاک جبار","سروبی",...kabulNahias],
+"کابل":["بگرامی","چهارآسیاب","ده سبز","استالف","فرزه","گلدره","کلکان","قره‌باغ","شکردره","میربچه‌کوت","پغمان","موسهی","خاک جبار","سروبی"],
 "کاپیسا":["حصه اول کوهستان","حصه دوم کوهستان","کوه‌بند","محمود راقی","نجراب","تگاب","اله‌سای"],
 "پروان":["چاریکار","بگرام","جبل‌السراج","سالنگ","شینواری","سیاه‌گرد","سرخ پارسا","شیخ‌علی","غوربند"],
-"پنجشیر":["عنابه","بازارک","پریان","دره","حصه اول","خنج","رخـه","شتل"],
+"پنجشیر":["عنابه","بازارک","پریان","دره","حصه اول","خنج","رخه","شتل"],
 "بغلان":["پلخمری","بغلان مرکزی","دوشی","ده‌صلاح","اندراب","خوست و فرنگ","خنجان","نهرین","برکه","تاله و برفک","فرنگ و غارو"],
 "بامیان":["بامیان","کهمرد","سیغان","شیبر","یکاولنگ اول","یکاولنگ دوم","پنجاب","ورس"],
 "دایکندی":["نیلی","اشترلی","بندر","خدیر","کجران","گیزاب","میرامور","سنگ‌تخت و بندر","شهرستان"],
@@ -197,7 +216,7 @@ const provinceDistricts = {
 "فاریاب":["میمنه","المار","اندخوی","بلچراغ","دولت‌آباد","گرزیوان","خواجه سبزپوش","پشتون‌کوت","قرمقول","قیصار","شیرین‌تگاب"],
 "سرپل":["سرپل","بلخاب","گوسفندی","کوهستانات","سانچارک","سوزمه‌قلعه","صیاد"],
 "غور":["فیروزکوه","چهارصده","دولینه","دولت‌یار","لعل و سرجنگل","پسابند","ساغر","شهرک","تیوره","تولک"],
-"هرات":["هرات","انجیل","ادرسکن","اوبه","پشتون زرغون","چشت شریف","زنده‌جان","غوریان","فراه","کرخ","کوهسان","کشک","کشک کهنه","گلران","گذره"],
+"هرات":["هرات","انجیل","ادرسکن","اوبه","پشتون زرغون","چشت شریف","زنده‌جان","غوریان","کرخ","کوهسان","کشک","کشک کهنه","گلران","گذره"],
 "فراه":["فراه","بالابلوک","بکواه","پرچمن","پشت‌رود","خاک سفید","شیب‌کوه","قلعه کاه","لاش و جوین","اناردره"],
 "نیمروز":["زرنج","چهاربرجک","چخانسور","کنگ","خاشرود"],
 "هلمند":["لشکرگاه","باغران","گرشک","دیشو","نادعلی","نهرسراج","نوزاد","موسی‌قلعه","واشیر","سنگین","کجکی","خانشین","مارجه"],
@@ -217,7 +236,7 @@ function makeLocation(id,title){
  <label>ولایت</label>
  <select name="${title} ـ ولایت" class="province" required>
  <option value="">انتخاب ولایت</option>
- ${provinces.map(p=>`<option>${p}</option>`).join("")}
+ ${provinces.map(p=>`<option value="${p}">${p}</option>`).join("")}
  </select>
  </div>
  <div class="location-part">
@@ -232,12 +251,20 @@ function makeLocation(id,title){
  </div>
  </div>
  </div>`;
+
  const province=host.querySelector(".province");
  const district=host.querySelector(".district");
+
  province.addEventListener("change",()=>{
-  const items=provinceDistricts[province.value]||[];
+  let items=provinceDistricts[province.value]||[];
+
+  // ناحیه‌های عددی کابل نیز در کنار ولسوالی‌های کابل نمایش داده می‌شوند.
+  if(province.value==="کابل"){
+   items=[...items,...kabulNahias];
+  }
+
   district.innerHTML='<option value="">انتخاب ولسوالی یا ناحیه</option>'+
-  [...new Set(items)].map(x=>`<option>${x}</option>`).join("");
+  [...new Set(items)].map(x=>`<option value="${x}">${x}</option>`).join("");
  });
 }
 
@@ -252,16 +279,23 @@ makeLocation("customerWitnessHome","سکونت اصلی شاهد مشتری");
 makeLocation("customerWitnessNow","سکونت فعلی شاهد مشتری");
 
 const form=document.getElementById("propertyForm");
+const draftKey="setare-etemad-property-draft";
 
 function collectMessage(){
- const lines=["ستاره اعتماد املاک","ثبت معاملات ملکیت","اعتماد شما، اعتبار ما",""];
- const elements=[...form.querySelectorAll("input,select,textarea")];
- elements.forEach(el=>{
-  const label=el.name;
+ const lines=[
+ "ستاره اعتماد املاک",
+ "ثبت معاملات ملکیت",
+ "اعتماد شما، اعتبار ما",
+ ""
+ ];
+
+ [...form.querySelectorAll("input,select,textarea")].forEach(el=>{
   const value=(el.value||"").trim();
-  if(value) lines.push(label+" : "+value);
+  if(value)lines.push(el.name+" : "+value);
  });
- lines.push("","یادآوری: اسناد و تصاویر ضروری باید جداگانه به همین واتساپ ارسال شود.");
+
+ lines.push("");
+ lines.push("یادآوری: اسناد و تصاویر ضروری باید جداگانه به همین واتساپ ارسال شود.");
  return lines.join("\n");
 }
 
@@ -272,44 +306,54 @@ function showPreview(){
  box.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
+function saveDraft(){
+ const data={};
+ [...form.querySelectorAll("input,select,textarea")].forEach(el=>{
+  data[el.name]=el.value;
+ });
+ localStorage.setItem(draftKey,JSON.stringify(data));
+}
+
+function loadDraft(){
+ let data;
+ try{
+  data=JSON.parse(localStorage.getItem(draftKey)||"null");
+ }catch(e){
+  data=null;
+ }
+ if(!data)return;
+
+ [...form.querySelectorAll("select.province")].forEach(el=>{
+  if(data[el.name]){
+   el.value=data[el.name];
+   el.dispatchEvent(new Event("change"));
+  }
+ });
+
+ [...form.querySelectorAll("input,select,textarea")].forEach(el=>{
+  if(data[el.name]!==undefined){
+   el.value=data[el.name];
+  }
+ });
+}
+
 function sendWhatsApp(){
- if(!form.reportValidity()) return;
- localStorage.setItem("setareEt emadDraft",JSON.stringify(Object.fromEntries(new FormData(form))));
+ if(!form.reportValidity())return;
+ saveDraft();
  const message=collectMessage();
  const url="https://wa.me/93792928897?text="+encodeURIComponent(message);
  window.open(url,"_blank");
 }
 
-function saveDraft(){
- const data={};
- [...form.querySelectorAll("input,select,textarea")].forEach(el=>data[el.name]=el.value);
- localStorage.setItem("setareEt emadDraft",JSON.stringify(data));
-}
-
-function loadDraft(){
- let data;
- try{data=JSON.parse(localStorage.getItem("setareEt emadDraft")||"null")}catch(e){}
- if(!data)return;
- [...form.querySelectorAll("input,select,textarea")].forEach(el=>{
-  if(el.tagName==="SELECT" && el.classList.contains("province")){
-   const value=data[el.name];
-   if(value){el.value=value;el.dispatchEvent(new Event("change"));}
-  }
- });
- [...form.querySelectorAll("input,select,textarea")].forEach(el=>{
-  if(el.tagName==="SELECT" && el.classList.contains("district")) return;
-  if(data[el.name]!==undefined)el.value=data[el.name];
- });
- [...form.querySelectorAll("select.district")].forEach(el=>{
-  if(data[el.name]!==undefined)el.value=data[el.name];
- });
-}
-
 function clearDraft(){
  if(confirm("آیا پیش‌نویس ذخیره‌شده پاک شود؟")){
-  localStorage.removeItem("setareEt emadDraft");
+  localStorage.removeItem(draftKey);
   form.reset();
-  [...form.querySelectorAll("select.district")].forEach(el=>el.innerHTML='<option value="">ابتدا ولایت را انتخاب کنید</option>');
+
+  [...form.querySelectorAll("select.district")].forEach(el=>{
+   el.innerHTML='<option value="">ابتدا ولایت را انتخاب کنید</option>';
+  });
+
   document.getElementById("previewBox").style.display="none";
  }
 }
